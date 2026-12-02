@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>يومي | MY DAILY — خطوات صغيرة كل يوم تصنع فرقًا كبيرًا</title>
+
+  <!-- خطوط عربية عصرية وواضحة: IBM Plex Sans Arabic & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            beige: {
+              50: '#F8F5F1',
+              100: '#F4EFEA',
+              200: '#EAE2D9',
+              300: '#DDD1C4',
+            },
+            mauve: {
+              50: '#F7F4F9',
+              100: '#EDE7F1',
+              200: '#D9CEE1',
+              300: '#BDAAC9',
+              400: '#A88EB8',
+              500: '#8B7599',
+              600: '#7A6388',
+              700: '#5E4B6B',
+              800: '#463750',
+              900: '#312638',
+            }
+          },
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', '"Tajawal"', 'sans-serif'],
+            display: ['"Tajawal"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(94, 75, 107, 0.06)',
+            'card': '0 2px 12px -1px rgba(139, 117, 153, 0.08)',
+            'float': '0 10px 30px -5px rgba(94, 75, 107, 0.16)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* تنسيقات مخصصة للهوية البصرية والهدوء البصري */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #FAF8F5;
+      color: #362E3B;
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* شريط تمرير ناعم */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4EFEA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D9CEE1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8B7599;
+    }
+
+    /* انتقالات سلسة */
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* حلقة التقدم الدائرية */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* شريط التنقل السفلي للجوال مع دعم النوتش في الآيفون */
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+    }
+
+    /* إخفاء شريط التمرير الأفقي في التبويبات */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-[#362E3B] min-h-screen flex flex-col lg:flex-row selection:bg-mauve-200 selection:text-mauve-900">
+
+  <!-- ==================== الشريط الجانبي للكمبيوتر (Desktop Sidebar) ==================== -->
+  <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-beige-100/90 backdrop-blur-md border-l border-beige-200 z-30">
+    <!-- الشعار والهوية -->
+    <div class="p-6 border-b border-beige-200/80">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-mauve-500 to-mauve-700 flex items-center justify-center text-white shadow-soft shrink-0">
+          <!-- أيقونة شعار يومي -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-xl text-mauve-800 tracking-tight leading-tight">يومي <span class="text-xs font-medium text-mauve-500 mr-1">| MY DAILY</span></h1>
+          <p class="text-[11px] text-mauve-600/80 mt-0.5 leading-snug">خطوات صغيرة كل يوم تصنع فرقًا كبيرًا</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- روابط التنقل -->
+    <nav id="desktop-nav" class="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto">
+      <!-- يتم حقن الأزرار عبر JS -->
+    </nav>
+
+    <!-- بطاقة النسخ الاحتياطي والإعدادات السريعة أسفل الشريط الجانبي -->
+    <div class="p-4 m-4 rounded-2xl bg-ivory border border-beige-200 shadow-card">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-semibold text-mauve-700 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          حفظ تلقائي نشط
+        </span>
+        <button onclick="openBackupModal()" class="text-xs font-medium text-mauve-600 hover:text-mauve-800 underline">
+          إدارة البيانات
+        </button>
+      </div>
+      <p class="text-[11px] text-stone-500 leading-relaxed">
+        بياناتك محفوظة محليًا على جهازك بخصوصية تامة.
+      </p>
+    </div>
+  </aside>
+
+  <!-- ==================== الهيدر العلوي للجوال والتابلت (Mobile Header) ==================== -->
+  <header class="lg:hidden sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-beige-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-mauve-500 to-mauve-700 flex items-center justify-center text-white shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-display font-bold text-base text-mauve-800 leading-none">يومي <span class="text-[10px] font-normal text-mauve-500">MY DAILY</span></h1>
+        <p class="text-[10px] text-mauve-600 mt-0.5">خطوات صغيرة كل يوم تصنع فرقًا كبيرًا</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- زر التذكيرات السريع -->
+      <button onclick="switchTab('reminders')" class="relative p-2.5 rounded-xl bg-beige-100 text-mauve-700 hover:bg-mauve-100 transition" aria-label="التذكيرات">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg>
+        <span id="mobile-reminder-badge" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
+      </button>
+      <!-- زر النسخ الاحتياطي والإعدادات -->
+      <button onclick="openBackupModal()" class="p-2.5 rounded-xl bg-beige-100 text-mauve-700 hover:bg-mauve-100 transition" aria-label="النسخ الاحتياطي والبيانات">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== المحتوى الرئيسي (Main Workspace) ==================== -->
+  <main class="flex-1 lg:mr-72 pb-24 lg:pb-10">
+    <!-- شريط علوي للكمبيوتر يضم البحث السريع والنسخ الاحتياطي -->
+    <div class="hidden lg:flex items-center justify-between px-8 py-4 border-b border-beige-200/70 bg-ivory/80 backdrop-blur-sm sticky top-0 z-20">
+      <div class="flex items-center gap-3 text-sm text-stone-500">
+        <span id="topbar-date" class="font-medium text-mauve-700"></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openTaskModal()" class="px-4 py-2 rounded-xl bg-mauve-600 hover:bg-mauve-700 text-white text-sm font-medium shadow-sm transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          مهمة سريعة
+        </button>
+        <button onclick="openBackupModal()" class="px-3.5 py-2 rounded-xl bg-beige-100 hover:bg-beige-200 text-mauve-800 text-sm font-medium transition flex items-center gap-2 border border-beige-200">
+          <svg class="w-4 h-4 text-mauve-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+          النسخ الاحتياطي
+        </button>
+      </div>
+    </div>
+
+    <!-- حاوية الأقسام الديناميكية -->
+    <div id="app-content" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 lg:pt-8">
+      <!-- يتم حقن محتوى القسم النشط هنا -->
+    </div>
+  </main>
+
+  <!-- ==================== شريط التنقل السفلي للجوال (Mobile Bottom Bar) ==================== -->
+  <nav id="mobile-nav" class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-beige-200 z-30 safe-bottom shadow-[0_-4px_20px_rgba(94,75,107,0.06)]">
+    <div class="grid grid-cols-6 items-center px-1 pt-1.5 pb-1" id="mobile-nav-items">
+      <!-- يتم حقن عناصر التنقل السفلية هنا -->
+    </div>
+  </nav>
+
+  <!-- ==================== النوافذ المنبثقة (Modals) ==================== -->
+
+  <!-- 1. نافذة إضافة / تعديل مهمة -->
+  <div id="task-modal" class="hidden fixed inset-0 z-50 bg-mauve-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-ivory w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-beige-200 shadow-float p-6 fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+        <h3 id="task-modal-title" class="font-display font-bold text-lg text-mauve-800">إضافة مهمة جديدة</h3>
+        <button onclick="closeModal('task-modal')" class="p-2 rounded-xl text-stone-400 hover:bg-beige-100 hover:text-stone-700">✕</button>
+      </div>
+      <form id="task-form" onsubmit="saveTask(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="task-id" />
+        <div>
+          <label class="block text-xs font-semibold text-mauve-800 mb-1.5">اسم المهمة <span class="text-rose-500">*</span></label>
+          <input type="text" id="task-title" required placeholder="مثال: مراجعة خطة الأسبوع، قراءة 20 صفحة..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 focus:ring-2 focus:ring-mauve-200 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-mauve-800 mb-1.5">وصف مختصر (اختياري)</label>
+          <textarea id="task-desc" rows="2" placeholder="أضف تفاصيل أو ملاحظات إضافية..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 focus:ring-2 focus:ring-mauve-200 outline-none text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">التاريخ</label>
+            <input type="date" id="task-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">الوقت (اختياري)</label>
+            <input type="time" id="task-time" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">الأولوية</label>
+            <select id="task-priority" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm">
+              <option value="high">عالية 🔴</option>
+              <option value="medium" selected>متوسطة 🟡</option>
+              <option value="low">منخفضة 🟢</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">التصنيف</label>
+            <select id="task-category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm">
+              <option value="شخصي">شخصي</option>
+              <option value="عمل">عمل</option>
+              <option value="صحة">صحة وعناية</option>
+              <option value="تعلم">تعلم وتطوير</option>
+              <option value="منزل">منزل وعائلة</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-beige-200">
+          <button type="button" onclick="closeModal('task-modal')" class="px-4 py-2.5 rounded-xl bg-beige-100 text-stone-700 text-sm font-medium hover:bg-beige-200">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-mauve-600 text-white text-sm font-semibold hover:bg-mauve-700 shadow-sm">حفظ المهمة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. نافذة إضافة / تعديل عادة -->
+  <div id="habit-modal" class="hidden fixed inset-0 z-50 bg-mauve-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-ivory w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-beige-200 shadow-float p-6 fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+        <h3 id="habit-modal-title" class="font-display font-bold text-lg text-mauve-800">إضافة عادة يومية</h3>
+        <button onclick="closeModal('habit-modal')" class="p-2 rounded-xl text-stone-400 hover:bg-beige-100 hover:text-stone-700">✕</button>
+      </div>
+      <form id="habit-form" onsubmit="saveHabit(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="habit-id" />
+        <div>
+          <label class="block text-xs font-semibold text-mauve-800 mb-1.5">اسم العادة <span class="text-rose-500">*</span></label>
+          <input type="text" id="habit-title" required placeholder="مثال: شرب 8 أكواب ماء، المشي 30 دقيقة..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">الأيقونة</label>
+            <select id="habit-icon" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm">
+              <option value="💧">💧 شرب الماء</option>
+              <option value="🚶‍♀️">🚶‍♀️ المشي والرياضة</option>
+              <option value="📖">📖 القراءة</option>
+              <option value="✨">✨ العناية بالبشرة والشعر</option>
+              <option value="🌙">🌙 النوم مبكرًا</option>
+              <option value="☀️">☀️ الاستيقاظ مبكرًا</option>
+              <option value="🧠">🧠 التعلم وتطوير المهارات</option>
+              <option value="🤲">🤲 العبادات والأذكار</option>
+              <option value="🌿">🌿 عادة صحية عامة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">التصنيف</label>
+            <select id="habit-category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm">
+              <option value="صحة">صحة ولياقة</option>
+              <option value="روحانيات">عبادات وأذكار</option>
+              <option value="عناية">عناية شخصية</option>
+              <option value="تطوير">قراءة وتعلم</option>
+              <option value="نمط حياة">نمط حياة ونوم</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-beige-200">
+          <button type="button" onclick="closeModal('habit-modal')" class="px-4 py-2.5 rounded-xl bg-beige-100 text-stone-700 text-sm font-medium hover:bg-beige-200">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-mauve-600 text-white text-sm font-semibold hover:bg-mauve-700 shadow-sm">حفظ العادة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. نافذة إضافة / تعديل هدف -->
+  <div id="goal-modal" class="hidden fixed inset-0 z-50 bg-mauve-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-ivory w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-beige-200 shadow-float p-6 fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+        <h3 id="goal-modal-title" class="font-display font-bold text-lg text-mauve-800">إضافة هدف جديد</h3>
+        <button onclick="closeModal('goal-modal')" class="p-2 rounded-xl text-stone-400 hover:bg-beige-100 hover:text-stone-700">✕</button>
+      </div>
+      <form id="goal-form" onsubmit="saveGoal(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="goal-id" />
+        <div>
+          <label class="block text-xs font-semibold text-mauve-800 mb-1.5">عنوان الهدف <span class="text-rose-500">*</span></label>
+          <input type="text" id="goal-title" required placeholder="مثال: إتقان اللغة الإنجليزية، قراءة 12 كتابًا..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">مجال الهدف</label>
+            <select id="goal-category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm">
+              <option value="شخصي">شخصي</option>
+              <option value="مهني">مهني</option>
+              <option value="صحي">صحي</option>
+              <option value="تعليمي">تعليمي</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">الحالة</label>
+            <select id="goal-status" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm">
+              <option value="active">جاري العمل عليه</option>
+              <option value="completed">مكتمل</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">تاريخ البداية</label>
+            <input type="date" id="goal-start" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">تاريخ النهاية المستهدف</label>
+            <input type="date" id="goal-end" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-beige-200">
+          <button type="button" onclick="closeModal('goal-modal')" class="px-4 py-2.5 rounded-xl bg-beige-100 text-stone-700 text-sm font-medium hover:bg-beige-200">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-mauve-600 text-white text-sm font-semibold hover:bg-mauve-700 shadow-sm">حفظ الهدف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. نافذة إضافة تذكير -->
+  <div id="reminder-modal" class="hidden fixed inset-0 z-50 bg-mauve-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-ivory w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-beige-200 shadow-float p-6 fade-in">
+      <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+        <h3 class="font-display font-bold text-lg text-mauve-800">إضافة تذكير جديد</h3>
+        <button onclick="closeModal('reminder-modal')" class="p-2 rounded-xl text-stone-400 hover:bg-beige-100 hover:text-stone-700">✕</button>
+      </div>
+      <form id="reminder-form" onsubmit="saveReminder(event)" class="space-y-4 mt-4">
+        <div>
+          <label class="block text-xs font-semibold text-mauve-800 mb-1.5">عنوان التذكير <span class="text-rose-500">*</span></label>
+          <input type="text" id="rem-title" required placeholder="مثال: موعد طبيب الأسنان، شرب الماء، أذكار المساء..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">النوع</label>
+            <select id="rem-type" class="w-full px-3 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm">
+              <option value="مهمة">مهمة</option>
+              <option value="عادة">عادة</option>
+              <option value="موعد">موعد</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">التاريخ</label>
+            <input type="date" id="rem-date" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-mauve-800 mb-1.5">الوقت</label>
+            <input type="time" id="rem-time" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-mauve-50 border border-mauve-200 text-xs text-mauve-800 leading-relaxed">
+          💡 <strong>ملاحظة تقنية:</strong> يظهر إشعار التذكير داخل الموقع مع تنبيه صوتي لطيف طالما أن صفحة «يومي» مفتوحة في متصفحك.
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-beige-200">
+          <button type="button" onclick="closeModal('reminder-modal')" class="px-4 py-2.5 rounded-xl bg-beige-100 text-stone-700 text-sm font-medium hover:bg-beige-200">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-mauve-600 text-white text-sm font-semibold hover:bg-mauve-700 shadow-sm">حفظ التذكير</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. نافذة النسخ الاحتياطي وإدارة البيانات -->
+  <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-mauve-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-ivory w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-beige-200 shadow-float p-6 fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+        <div>
+          <h3 class="font-display font-bold text-lg text-mauve-800">النسخ الاحتياطي وإدارة البيانات</h3>
+          <p class="text-xs text-stone-500 mt-0.5">جميع بياناتك محفوظة محليًا في متصفحك (LocalStorage)</p>
+        </div>
+        <button onclick="closeModal('backup-modal')" class="p-2 rounded-xl text-stone-400 hover:bg-beige-100 hover:text-stone-700">✕</button>
+      </div>
+
+      <div class="space-y-4 mt-5">
+        <!-- تصدير -->
+        <div class="p-4 rounded-2xl bg-white border border-beige-200 flex items-center justify-between gap-4">
+          <div>
+            <h4 class="font-semibold text-sm text-mauve-900">تصدير نسخة احتياطية (JSON)</h4>
+            <p class="text-xs text-stone-500 mt-1">تنزيل ملف يحتوي على جميع مهامك، عاداتك، أهدافك، ومذكراتك.</p>
+          </div>
+          <button onclick="exportBackup()" class="px-4 py-2.5 rounded-xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs font-semibold shrink-0 transition">
+            تصدير الملف
+          </button>
+        </div>
+
+        <!-- استيراد -->
+        <div class="p-4 rounded-2xl bg-white border border-beige-200 flex items-center justify-between gap-4">
+          <div>
+            <h4 class="font-semibold text-sm text-mauve-900">استيراد نسخة احتياطية</h4>
+            <p class="text-xs text-stone-500 mt-1">استعادة بياناتك من ملف JSON سبق تصديره من موقع «يومي».</p>
+          </div>
+          <label class="px-4 py-2.5 rounded-xl bg-beige-100 hover:bg-beige-200 text-mauve-800 border border-beige-300 text-xs font-semibold shrink-0 cursor-pointer transition">
+            اختر ملفًا
+            <input type="file" id="import-file-input" accept=".json" onchange="importBackup(event)" class="hidden" />
+          </label>
+        </div>
+
+        <!-- مسح البيانات -->
+        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h4 class="font-semibold text-sm text-rose-800">مسح جميع البيانات</h4>
+              <p class="text-xs text-rose-600/80 mt-1">حذف كافة السجلات والبدء من جديد (يُنصح بأخذ نسخة احتياطية أولًا).</p>
+            </div>
+            <button id="reset-step1-btn" onclick="showResetConfirm()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shrink-0 transition">
+              مسح البيانات
+            </button>
+          </div>
+          <!-- تأكيد مزدوج بدون استخدام alert/confirm -->
+          <div id="reset-confirm-box" class="hidden mt-3 pt-3 border-t border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-xs font-bold text-rose-900">هل أنت متأكد تمامًا؟ لا يمكن التراجع!</span>
+            <div class="flex items-center gap-2">
+              <button onclick="cancelResetConfirm()" class="px-3 py-1.5 rounded-lg bg-white text-stone-600 text-xs font-medium border border-stone-200">تراجع</button>
+              <button onclick="executeClearAllData()" class="px-3 py-1.5 rounded-lg bg-rose-700 text-white text-xs font-bold">نعم، احذف الكل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. نافذة إشعار التذكير الحي داخل الموقع (Active Reminder Alert Modal) -->
+  <div id="active-reminder-modal" class="hidden fixed inset-0 z-50 bg-mauve-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-md rounded-3xl border-2 border-mauve-400 shadow-float p-6 text-center fade-in">
+      <div class="w-16 h-16 rounded-2xl bg-mauve-100 text-mauve-600 flex items-center justify-center mx-auto mb-4 animate-bounce">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg>
+      </div>
+      <span id="active-rem-type" class="inline-block px-3 py-1 rounded-full bg-mauve-100 text-mauve-700 text-xs font-semibold mb-2">تذكير</span>
+      <h3 id="active-rem-title" class="font-display font-bold text-xl text-mauve-900 mb-1">حان موعد التذكير</h3>
+      <p id="active-rem-time" class="text-xs text-stone-500 mb-5"></p>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button onclick="snoozeActiveReminder(10)" class="px-4 py-2.5 rounded-xl bg-beige-100 hover:bg-beige-200 text-mauve-800 text-xs font-semibold transition">تأجيل 10 دقائق</button>
+        <button onclick="snoozeActiveReminder(30)" class="px-4 py-2.5 rounded-xl bg-beige-100 hover:bg-beige-200 text-mauve-800 text-xs font-semibold transition">تأجيل 30 دقيقة</button>
+        <button onclick="dismissActiveReminder()" class="px-5 py-2.5 rounded-xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs font-semibold shadow-sm transition">تم / إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- حاوية إشعارات Toast اللطيفة -->
+  <div id="toast-container" class="fixed top-4 left-4 right-4 sm:right-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== المنطق البرمجي المتكامل (JavaScript) ==================== -->
+  <script>
+    /**
+     * مفاتيح التخزين المحلي (LocalStorage Keys)
+     * تضمن حفظ البيانات واستمرارها دون أي بيانات وهمية مفروضة
+     */
+    const STORAGE_KEY = 'mydaily_yomi_v1_data';
+
+    // الحالة الافتراضية النظيفة (0 إنجازات وهمية)
+    const defaultState = {
+      tasks: [],        // { id, title, desc, date, time, priority, category, completed, createdAt }
+      habits: [],       // { id, title, icon, category, completedDates: ['YYYY-MM-DD'], createdAt }
+      goals: [],        // { id, title, category, startDate, endDate, status: 'active'|'completed', steps: [{id, text, done}], createdAt }
+      reminders: [],    // { id, title, type, datetime: 'YYYY-MM-DDTHH:mm', triggered: false, dismissed: false }
+      journals: {}      // { 'YYYY-MM-DD': { dayFeeling, achievements, happyMoments, improvements, tomorrowPlan, updatedAt } }
+    };
+
+    let appState = loadState();
+    let currentTab = 'dashboard';
+    let taskFilter = 'all';       // all | pending | completed | high
+    let goalFilter = 'all';       // all | active | completed
+    let selectedJournalDate = getTodayStr();
+    let activeReminderId = null;
+
+    // قائمة العبارات التحفيزية اليومية المتجددة
+    const motivationalQuotes = [
+      "خطوات صغيرة كل يوم تصنع فرقًا كبيرًا في نهاية العام.",
+      "لا تنتظر اللحظة المثالية، ابدأ بما تملك الآن واجعل يومك مثاليًا.",
+      "الاستمرارية الهادئة تتفوق دائمًا على الحماس المتقطع.",
+      "كل مهمة تنجزها اليوم هي رسالة شكر تقدمها لنفسك غدًا.",
+      "النظام يمنح عقلك مساحة أوسع للإبداع والسكينة.",
+      "رفقًا بنفسك؛ التقدم الحقيقي يُقاس بالاتجاه لا بالسرعة فقط.",
+      "اجعل عاداتك اليومية جسرًا لطيفًا يعبر بك نحو أهدافك الكبرى."
+    ];
+
+    // قوالب العادات المقترحة سريعة الإضافة (تُضاف فقط عند رغبة المستخدم)
+    const suggestedHabits = [
+      { title: 'شرب 8 أكواب ماء', icon: '💧', category: 'صحة' },
+      { title: 'المشي والرياضة 30 دقيقة', icon: '🚶‍♀️', category: 'صحة' },
+      { title: 'القراءة اليومية', icon: '📖', category: 'تطوير' },
+      { title: 'العناية بالبشرة والشعر', icon: '✨', category: 'عناية' },
+      { title: 'النوم مبكرًا', icon: '🌙', category: 'نمط حياة' },
+      { title: 'الاستيقاظ مبكرًا', icon: '☀️', category: 'نمط حياة' },
+      { title: 'التعلم وتطوير المهارات', icon: '🧠', category: 'تطوير' },
+      { title: 'العبادات والأذكار', icon: '🤲', category: 'روحانيات' }
+    ];
+
+    // تعريف أقسام الموقع
+    const navTabs = [
+      { id: 'dashboard', label: 'الرئيسية', shortLabel: 'الرئيسية', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>` },
+      { id: 'tasks', label: 'المهام اليومية', shortLabel: 'المهام', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>` },
+      { id: 'habits', label: 'العادات اليومية', shortLabel: 'العادات', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>` },
+      { id: 'goals', label: 'الأهداف', shortLabel: 'الأهداف', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>` },
+      { id: 'journal', label: 'المذكرات اليومية', shortLabel: 'مذكراتي', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>` },
+      { id: 'stats', label: 'الإحصائيات والتقارير', shortLabel: 'التقارير', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>` },
+      { id: 'reminders', label: 'التذكيرات', shortLabel: 'التذكيرات', desktopOnly: true, icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>` }
+    ];
+
+    /* ==================== أدوات التاريخ والوقت ==================== */
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDateOffsetStr(daysOffset) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysOffset);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatArabicFullDate(dateObj = new Date()) {
+      const gregorian = new Intl.DateTimeFormat('ar-SA', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      }).format(dateObj);
+
+      let hijri = '';
+      try {
+        hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(dateObj);
+      } catch (e) {
+        hijri = '';
+      }
+      return { gregorian, hijri };
+    }
+
+    function getGreetingByTime() {
+      const hour = new Date().getHours();
+      if (hour >= 5 && hour < 12) return { text: 'صباح الخير والسكينة', emoji: '☀️' };
+      if (hour >= 12 && hour < 17) return { text: 'طاب يومك بكل خير', emoji: '🌤️' };
+      if (hour >= 17 && hour < 21) return { text: 'مساء الخير والهدوء', emoji: '🌆' };
+      return { text: 'ليلة هادئة ومريحة', emoji: '🌙' };
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
+    }
+
+    /* ==================== إدارة التخزين المحلي (LocalStorage) ==================== */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          habits: Array.isArray(parsed.habits) ? parsed.habits : [],
+          goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+          reminders: Array.isArray(parsed.reminders) ? parsed.reminders : [],
+          journals: parsed.journals && typeof parsed.journals === 'object' ? parsed.journals : {}
+        };
+      } catch (err) {
+        console.error('خطأ في قراءة البيانات من LocalStorage:', err);
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateReminderBadge();
+      } catch (err) {
+        showToast('تعذر حفظ البيانات في المتصفح. تأكد من توفر مساحة تخزين.', 'error');
+      }
+    }
+
+    /* ==================== إشعارات Toast اللطيفة ==================== */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-600 text-white border-rose-700'
+        : type === 'info'
+        ? 'bg-mauve-700 text-white border-mauve-800'
+        : 'bg-mauve-800 text-ivory border-mauve-600';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-float border text-xs font-medium flex items-center justify-between gap-3 fade-in ${colors}`;
+      toast.innerHTML = `
+        <span>${escapeHTML(message)}</span>
+        <button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100">✕</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 3400);
+    }
+
+    /* ==================== التنقل وعرض الواجهة ==================== */
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav-items');
+
+      desktopNav.innerHTML = navTabs.map(tab => {
+        const isActive = currentTab === tab.id;
+        return `
+          <button onclick="switchTab('${tab.id}')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all ${
+              isActive
+                ? 'bg-mauve-600 text-white shadow-soft font-semibold'
+                : 'text-stone-600 hover:bg-beige-200/70 hover:text-mauve-800'
+            }">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${tab.icon}</svg>
+            <span>${tab.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      const mobileTabs = navTabs.filter(t => !t.desktopOnly);
+      mobileNav.innerHTML = mobileTabs.map(tab => {
+        const isActive = currentTab === tab.id;
+        return `
+          <button onclick="switchTab('${tab.id}')"
+            class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition ${
+              isActive ? 'text-mauve-700 font-bold' : 'text-stone-400 hover:text-mauve-600'
+            }">
+            <div class="p-1.5 rounded-xl ${isActive ? 'bg-mauve-100 text-mauve-700' : ''}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="${isActive ? '2.3' : '1.9'}" viewBox="0 0 24 24">${tab.icon}</svg>
+            </div>
+            <span class="text-[10px] mt-0.5 truncate max-w-full">${tab.shortLabel}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      renderNavigation();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentView() {
+      const container = document.getElementById('app-content');
+      switch (currentTab) {
+        case 'dashboard':
+          container.innerHTML = renderDashboardView();
+          break;
+        case 'tasks':
+          container.innerHTML = renderTasksView();
+          break;
+        case 'habits':
+          container.innerHTML = renderHabitsView();
+          break;
+        case 'goals':
+          container.innerHTML = renderGoalsView();
+          break;
+        case 'journal':
+          container.innerHTML = renderJournalView();
+          break;
+        case 'stats':
+          container.innerHTML = renderStatsView();
+          setTimeout(drawWeeklyChartCanvas, 50);
+          break;
+        case 'reminders':
+          container.innerHTML = renderRemindersView();
+          break;
+      }
+    }
+
+    /* ==================== حسابات الإنجاز والإحصائيات ==================== */
+    function getTodayMetrics() {
+      const today = getTodayStr();
+      const todayTasks = appState.tasks.filter(t => t.date === today);
+      const completedTasks = todayTasks.filter(t => t.completed);
+      const remainingTasks = todayTasks.filter(t => !t.completed);
+
+      const totalHabits = appState.habits.length;
+      const completedHabitsToday = appState.habits.filter(h => (h.completedDates || []).includes(today)).length;
+
+      const totalItems = todayTasks.length + totalHabits;
+      const doneItems = completedTasks.length + completedHabitsToday;
+      const progressPercent = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+
+      const activeGoals = appState.goals.filter(g => g.status === 'active');
+      const overdueTasks = appState.tasks.filter(t => !t.completed && t.date < today);
+
+      return {
+        today,
+        todayTasks,
+        completedTasksCount: completedTasks.length,
+        remainingTasksCount: remainingTasks.length,
+        totalHabits,
+        completedHabitsToday,
+        progressPercent,
+        activeGoals,
+        overdueTasks
+      };
+    }
+
+    function calculateHabitStreak(habit) {
+      const datesSet = new Set(habit.completedDates || []);
+      let streak = 0;
+      let cursor = new Date();
+      const todayStr = getTodayStr();
+
+      // إذا لم تكتمل اليوم بعد، نتحقق من الأمس لبداية السلسلة
+      if (!datesSet.has(todayStr)) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+
+      while (true) {
+        const y = cursor.getFullYear();
+        const m = String(cursor.getMonth() + 1).padStart(2, '0');
+        const d = String(cursor.getDate()).padStart(2, '0');
+        const key = `${y}-${m}-${d}`;
+        if (datesSet.has(key)) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function calculateHabitMonthlyRate(habit) {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const daysPassed = now.getDate(); // عدد الأيام المنقضية من الشهر الحالي
+      const prefix = `${year}-${String(month + 1).padStart(2, '0')}-`;
+      const doneThisMonth = (habit.completedDates || []).filter(d => d.startsWith(prefix)).length;
+      return daysPassed > 0 ? Math.min(100, Math.round((doneThisMonth / daysPassed) * 100)) : 0;
+    }
+
+    function calculateGoalProgress(goal) {
+      if (goal.status === 'completed') return 100;
+      if (!goal.steps || goal.steps.length === 0) return 0;
+      const done = goal.steps.filter(s => s.done).length;
+      return Math.round((done / goal.steps.length) * 100);
+    }
+
+    /* ==================== 1. واجهة لوحة التحكم الرئيسية (Dashboard) ==================== */
+    function renderDashboardView() {
+      const greeting = getGreetingByTime();
+      const { gregorian, hijri } = formatArabicFullDate();
+      const metrics = getTodayMetrics();
+      const dayIndex = new Date().getDate() % motivationalQuotes.length;
+      const quote = motivationalQuotes[dayIndex];
+
+      // حساب محيط الدائرة لشريط التقدم الدائري
+      const radius = 38;
+      const circumference = 2 * Math.PI * radius;
+      const strokeDashoffset = circumference - (metrics.progressPercent / 100) * circumference;
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- بطاقة الترحيب ونسبة إنجاز اليوم -->
+          <div class="rounded-3xl bg-gradient-to-bl from-mauve-600 via-mauve-700 to-mauve-800 text-white p-6 sm:p-8 shadow-soft relative overflow-hidden">
+            <div class="absolute -left-10 -bottom-10 w-44 h-44 rounded-full bg-white/5 pointer-events-none"></div>
+            <div class="absolute right-10 -top-12 w-32 h-32 rounded-full bg-mauve-400/15 pointer-events-none"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative z-10">
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-medium backdrop-blur-xs">
+                  <span>${greeting.emoji}</span>
+                  <span>${gregorian} ${hijri ? `• ${hijri}` : ''}</span>
+                </div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight">${greeting.text}</h2>
+                <p class="text-mauve-100 text-xs sm:text-sm max-w-xl leading-relaxed pt-1">
+                  «${quote}»
+                </p>
+              </div>
+
+              <!-- حلقة نسبة الإنجاز اليومي -->
+              <div class="flex items-center gap-4 bg-white/10 backdrop-blur-xs px-5 py-3.5 rounded-2xl border border-white/15 self-start sm:self-center">
+                <div class="relative w-20 h-20 flex items-center justify-center">
+                  <svg class="w-20 h-20" viewBox="0 0 90 90">
+                    <circle cx="45" cy="45" r="${radius}" stroke="rgba(255,255,255,0.2)" stroke-width="7" fill="transparent" />
+                    <circle class="progress-ring-circle" cx="45" cy="45" r="${radius}" stroke="#FAF8F5" stroke-width="7" stroke-linecap="round" fill="transparent"
+                      stroke-dasharray="${circumference}" stroke-dashoffset="${strokeDashoffset}" />
+                  </svg>
+                  <span class="absolute font-display font-bold text-lg">${metrics.progressPercent}%</span>
+                </div>
+                <div>
+                  <p class="text-xs text-mauve-100">إنجاز اليوم</p>
+                  <p class="font-bold text-base mt-0.5">${metrics.completedTasksCount + metrics.completedHabitsToday} من ${metrics.todayTasks.length + metrics.totalHabits}</p>
+                  <p class="text-[11px] text-mauve-200 mt-0.5">مهام وعادات</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- تنبيه ذكي للمهام غير المكتملة من الأيام السابقة -->
+          ${metrics.overdueTasks.length > 0 ? `
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start sm:items-center gap-3">
+                <span class="text-xl">⏳</span>
+                <div>
+                  <p class="text-sm font-semibold text-amber-900">لديك ${metrics.overdueTasks.length} مهام غير مكتملة من أيام سابقة</p>
+                  <p class="text-xs text-amber-700 mt-0.5">هل ترغب في ترحيلها إلى قائمة مهام اليوم لمتابعة إنجازها؟</p>
+                </div>
+              </div>
+              <button onclick="rolloverOverdueTasks()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0 transition">
+                نقل لليوم الحالي
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- بطاقات الإحصائيات السريعة (4 بطاقات) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div onclick="switchTab('tasks')" class="cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border border-beige-200 shadow-card hover:border-mauve-300 transition">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-stone-500">المهام المكتملة</span>
+                <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">✓</span>
+              </div>
+              <p class="font-display font-bold text-2xl text-mauve-900">${metrics.completedTasksCount}</p>
+              <p class="text-[11px] text-stone-400 mt-1">اليوم</p>
+            </div>
+
+            <div onclick="switchTab('tasks')" class="cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border border-beige-200 shadow-card hover:border-mauve-300 transition">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-stone-500">المهام المتبقية</span>
+                <span class="w-8 h-8 rounded-xl bg-mauve-50 text-mauve-600 flex items-center justify-center text-sm">📌</span>
+              </div>
+              <p class="font-display font-bold text-2xl text-mauve-900">${metrics.remainingTasksCount}</p>
+              <p class="text-[11px] text-stone-400 mt-1">بانتظار الإنجاز</p>
+            </div>
+
+            <div onclick="switchTab('habits')" class="cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border border-beige-200 shadow-card hover:border-mauve-300 transition">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-stone-500">عادات اليوم</span>
+                <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm">🌿</span>
+              </div>
+              <p class="font-display font-bold text-2xl text-mauve-900">${metrics.completedHabitsToday} <span class="text-sm font-normal text-stone-400">/ ${metrics.totalHabits}</span></p>
+              <p class="text-[11px] text-stone-400 mt-1">التزامك اليومي</p>
+            </div>
+
+            <div onclick="switchTab('goals')" class="cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border border-beige-200 shadow-card hover:border-mauve-300 transition">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-stone-500">الأهداف الجارية</span>
+                <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm">🎯</span>
+              </div>
+              <p class="font-display font-bold text-2xl text-mauve-900">${metrics.activeGoals.length}</p>
+              <p class="text-[11px] text-stone-400 mt-1">قيد التحقيق</p>
+            </div>
+          </div>
+
+          <!-- ملخص مهام اليوم والعادات والأهداف في لوحة التحكم -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- قائمة مهام اليوم السريعة -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-base text-mauve-800">مهام اليوم</h3>
+                <div class="flex items-center gap-2">
+                  <button onclick="openTaskModal()" class="px-3 py-1.5 rounded-xl bg-mauve-50 hover:bg-mauve-100 text-mauve-700 text-xs font-semibold transition">+ إضافة</button>
+                  <button onclick="switchTab('tasks')" class="text-xs text-stone-500 hover:text-mauve-700">الكل</button>
+                </div>
+              </div>
+
+              ${metrics.todayTasks.length === 0 ? `
+                <div class="text-center py-8 px-4 rounded-2xl bg-beige-50 border border-dashed border-beige-300">
+                  <p class="text-sm text-stone-600 font-medium">لا توجد مهام مسجلة لليوم بعد</p>
+                  <p class="text-xs text-stone-400 mt-1 mb-3">ابدأ بتنظيم يومك وإضافة أول مهمة الآن</p>
+                  <button onclick="openTaskModal()" class="px-4 py-2 rounded-xl bg-mauve-600 text-white text-xs font-semibold hover:bg-mauve-700">إضافة مهمة جديدة</button>
+                </div>
+              ` : `
+                <div class="space-y-2.5">
+                  ${metrics.todayTasks.slice(0, 5).map(task => renderTaskItemCompact(task)).join('')}
+                </div>
+              `}
+            </div>
+
+            <!-- عادات اليوم السريعة + الأهداف الجارية -->
+            <div class="space-y-6">
+              <!-- عادات اليوم -->
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="font-display font-bold text-base text-mauve-800">عاداتك اليومية</h3>
+                  <button onclick="switchTab('habits')" class="text-xs text-mauve-600 hover:underline font-medium">إدارة العادات</button>
+                </div>
+                ${appState.habits.length === 0 ? `
+                  <div class="text-center py-6 px-4 rounded-2xl bg-beige-50 border border-dashed border-beige-300">
+                    <p class="text-xs text-stone-600 mb-2.5">لم تضف أي عادات بعد. اختر من القوالب الجاهزة أو أضف عادتك الخاصة.</p>
+                    <button onclick="switchTab('habits')" class="px-4 py-2 rounded-xl bg-mauve-100 text-mauve-800 text-xs font-semibold hover:bg-mauve-200">استكشاف العادات</button>
+                  </div>
+                ` : `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${appState.habits.slice(0, 6).map(habit => {
+                      const doneToday = (habit.completedDates || []).includes(metrics.today);
+                      return `
+                        <button onclick="toggleHabitToday('${habit.id}')"
+                          class="flex items-center justify-between p-3 rounded-2xl border text-right transition ${
+                            doneToday
+                              ? 'bg-mauve-50 border-mauve-300 text-mauve-900'
+                              : 'bg-ivory border-beige-200 text-stone-700 hover:border-mauve-200'
+                          }">
+                          <div class="flex items-center gap-2.5 truncate">
+                            <span class="text-lg">${habit.icon || '🌿'}</span>
+                            <span class="text-xs font-semibold truncate ${doneToday ? 'line-through opacity-75' : ''}">${escapeHTML(habit.title)}</span>
+                          </div>
+                          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 ${
+                            doneToday ? 'bg-mauve-600 text-white' : 'border border-stone-300 bg-white'
+                          }">${doneToday ? '✓' : ''}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                `}
+              </div>
+
+              <!-- الأهداف الجارية -->
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-display font-bold text-base text-mauve-800">الأهداف الجارية</h3>
+                  <button onclick="switchTab('goals')" class="text-xs text-mauve-600 hover:underline font-medium">عرض الكل</button>
+                </div>
+                ${metrics.activeGoals.length === 0 ? `
+                  <p class="text-xs text-stone-500 py-3 text-center bg-beige-50 rounded-2xl">لا توجد أهداف جارية حاليًا. حدد هدفك القادم من قسم الأهداف!</p>
+                ` : `
+                  <div class="space-y-3">
+                    ${metrics.activeGoals.slice(0, 3).map(goal => {
+                      const pct = calculateGoalProgress(goal);
+                      return `
+                        <div class="p-3 rounded-2xl bg-ivory border border-beige-200">
+                          <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                            <span class="text-mauve-900 truncate">${escapeHTML(goal.title)}</span>
+                            <span class="text-mauve-600 mr-2">${pct}%</span>
+                          </div>
+                          <div class="w-full h-2 rounded-full bg-beige-200 overflow-hidden">
+                            <div class="h-full bg-mauve-600 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTaskItemCompact(task) {
+      const priorityBadge = {
+        high: '<span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 text-[10px] font-semibold">عالية</span>',
+        medium: '<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-semibold">متوسطة</span>',
+        low: '<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-semibold">منخفضة</span>'
+      }[task.priority] || '';
+
+      return `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border transition ${
+          task.completed ? 'bg-beige-50/70 border-beige-200 opacity-75' : 'bg-ivory border-beige-200 hover:border-mauve-300'
+        }">
+          <div class="flex items-center gap-3 min-w-0">
+            <button onclick="toggleTaskComplete('${task.id}')"
+              class="w-5 h-5 rounded-lg flex items-center justify-center shrink-0 transition ${
+                task.completed ? 'bg-mauve-600 text-white' : 'border-2 border-mauve-300 bg-white hover:border-mauve-500'
+              }">
+              ${task.completed ? '✓' : ''}
+            </button>
+            <div class="truncate">
+              <p class="text-sm font-medium truncate ${task.completed ? 'line-through text-stone-400' : 'text-mauve-950'}">${escapeHTML(task.title)}</p>
+              <div class="flex items-center gap-2 mt-0.5 text-[11px] text-stone-400">
+                <span>${escapeHTML(task.category)}</span>
+                ${task.time ? `<span>• ⏰ ${task.time}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="shrink-0">${priorityBadge}</div>
+        </div>
+      `;
+    }
+
+    /* ==================== 2. قسم المهام اليومية (Tasks View) ==================== */
+    function renderTasksView() {
+      const today = getTodayStr();
+      const overdueTasks = appState.tasks.filter(t => !t.completed && t.date < today);
+
+      let filtered = [...appState.tasks];
+      if (taskFilter === 'pending') filtered = filtered.filter(t => !t.completed);
+      if (taskFilter === 'completed') filtered = filtered.filter(t => t.completed);
+      if (taskFilter === 'high') filtered = filtered.filter(t => t.priority === 'high' && !t.completed);
+      if (taskFilter === 'today') filtered = filtered.filter(t => t.date === today);
+
+      // ترتيب: غير المكتملة أولًا ثم حسب التاريخ والأولوية
+      const priorityWeight = { high: 1, medium: 2, low: 3 };
+      filtered.sort((a, b) => {
+        if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return (priorityWeight[a.priority] || 2) - (priorityWeight[b.priority] || 2);
+      });
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- رأس القسم -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-mauve-900">المهام اليومية</h2>
+              <p class="text-xs text-stone-500 mt-1">نظم أولوياتك وتابع إنجازاتك خطوة بخطوة</p>
+            </div>
+            <button onclick="openTaskModal()" class="px-5 py-2.5 rounded-2xl bg-mauve-600 hover:bg-mauve-700 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+              <span>+</span> إضافة مهمة جديدة
+            </button>
+          </div>
+
+          <!-- تنبيه نقل المهام غير المكتملة لليوم التالي بموافقة المستخدم -->
+          ${overdueTasks.length > 0 ? `
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-sm font-bold text-amber-900">توجد ${overdueTasks.length} مهام غير مكتملة من أيام سابقة</p>
+                <p class="text-xs text-amber-700 mt-0.5">يمكنك نقلها جميعًا إلى تاريخ اليوم (${today}) بضغطة واحدة.</p>
+              </div>
+              <button onclick="rolloverOverdueTasks()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0">
+                موافق، انقلها لليوم
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- أزرار التصفية -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${[
+              { id: 'all', label: `الكل (${appState.tasks.length})` },
+              { id: 'today', label: `اليوم (${appState.tasks.filter(t => t.date === today).length})` },
+              { id: 'pending', label: `المتبقية (${appState.tasks.filter(t => !t.completed).length})` },
+              { id: 'completed', label: `المكتملة (${appState.tasks.filter(t => t.completed).length})` },
+              { id: 'high', label: 'أولوية عالية 🔴' }
+            ].map(f => `
+              <button onclick="setTaskFilter('${f.id}')"
+                class="px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                  taskFilter === f.id
+                    ? 'bg-mauve-600 text-white shadow-xs'
+                    : 'bg-white text-stone-600 border border-beige-200 hover:bg-beige-100'
+                }">
+                ${f.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- قائمة المهام -->
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-3xl p-10 text-center border border-beige-200 shadow-card">
+              <div class="w-14 h-14 rounded-2xl bg-mauve-50 text-mauve-500 flex items-center justify-center mx-auto mb-3 text-2xl">📝</div>
+              <h3 class="font-display font-bold text-base text-mauve-900">لا توجد مهام في هذا العرض</h3>
+              <p class="text-xs text-stone-500 mt-1 mb-4">أضف مهمة جديدة لتبدأ في تنظيم جدولك اليومي بكل هدوء.</p>
+              <button onclick="openTaskModal()" class="px-5 py-2.5 rounded-xl bg-mauve-600 text-white text-xs font-semibold hover:bg-mauve-700">إضافة أول مهمة</button>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${filtered.map(task => {
+                const priorityInfo = {
+                  high: { label: 'عالية', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
+                  medium: { label: 'متوسطة', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
+                  low: { label: 'منخفضة', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+                }[task.priority] || { label: 'متوسطة', cls: 'bg-stone-100 text-stone-700' };
+
+                const isOverdue = !task.completed && task.date < today;
+
+                return `
+                  <div class="bg-white rounded-2xl p-4 sm:p-5 border transition shadow-card ${
+                    task.completed ? 'border-beige-200 opacity-75' : isOverdue ? 'border-amber-300' : 'border-beige-200 hover:border-mauve-300'
+                  }">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-start gap-3.5 min-w-0">
+                        <button onclick="toggleTaskComplete('${task.id}')"
+                          class="mt-0.5 w-6 h-6 rounded-xl flex items-center justify-center shrink-0 transition ${
+                            task.completed ? 'bg-mauve-600 text-white' : 'border-2 border-mauve-300 bg-ivory hover:border-mauve-600'
+                          }">
+                          ${task.completed ? '✓' : ''}
+                        </button>
+                        <div class="min-w-0">
+                          <h4 class="font-semibold text-sm sm:text-base ${task.completed ? 'line-through text-stone-400' : 'text-mauve-950'}">
+                            ${escapeHTML(task.title)}
+                          </h4>
+                          ${task.desc ? `<p class="text-xs text-stone-500 mt-1 leading-relaxed">${escapeHTML(task.desc)}</p>` : ''}
+                          <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium border ${priorityInfo.cls}">أولوية ${priorityInfo.label}</span>
+                            <span class="px-2.5 py-0.5 rounded-lg bg-mauve-50 text-mauve-700 text-[11px] font-medium">${escapeHTML(task.category)}</span>
+                            <span class="text-[11px] ${isOverdue ? 'text-amber-700 font-semibold' : 'text-stone-400'}">
+                              📅 ${task.date} ${task.time ? `• ⏰ ${task.time}` : ''} ${isOverdue ? '(متأخرة)' : ''}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- أزرار التعديل والحذف -->
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="openTaskModal('${task.id}')" class="p-2 rounded-xl text-stone-400 hover:text-mauve-700 hover:bg-mauve-50 transition" title="تعديل">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                        </button>
+                        <button onclick="deleteTask('${task.id}')" class="p-2 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition" title="حذف">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setTaskFilter(f) {
+      taskFilter = f;
+      renderCurrentView();
+    }
+
+    function openTaskModal(taskId = null) {
+      const modal = document.getElementById('task-modal');
+      const titleEl = document.getElementById('task-modal-title');
+      const form = document.getElementById('task-form');
+      form.reset();
+
+      if (taskId) {
+        const task = appState.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        titleEl.textContent = 'تعديل المهمة';
+        document.getElementById('task-id').value = task.id;
+        document.getElementById('task-title').value = task.title;
+        document.getElementById('task-desc').value = task.desc || '';
+        document.getElementById('task-date').value = task.date;
+        document.getElementById('task-time').value = task.time || '';
+        document.getElementById('task-priority').value = task.priority;
+        document.getElementById('task-category').value = task.category;
+      } else {
+        titleEl.textContent = 'إضافة مهمة جديدة';
+        document.getElementById('task-id').value = '';
+        document.getElementById('task-date').value = getTodayStr();
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function saveTask(e) {
+      e.preventDefault();
+      const id = document.getElementById('task-id').value;
+      const title = document.getElementById('task-title').value.trim();
+      const desc = document.getElementById('task-desc').value.trim();
+      const date = document.getElementById('task-date').value;
+      const time = document.getElementById('task-time').value;
+      const priority = document.getElementById('task-priority').value;
+      const category = document.getElementById('task-category').value;
+
+      if (!title) {
+        showToast('يرجى كتابة اسم المهمة', 'error');
+        return;
+      }
+
+      if (id) {
+        const idx = appState.tasks.findIndex(t => t.id === id);
+        if (idx !== -1) {
+          appState.tasks[idx] = { ...appState.tasks[idx], title, desc, date, time, priority, category };
+          showToast('تم تحديث المهمة بنجاح');
+        }
+      } else {
+        appState.tasks.push({
+          id: generateId(),
+          title,
+          desc,
+          date,
+          time,
+          priority,
+          category,
+          completed: false,
+          createdAt: new Date().toISOString()
+        });
+        showToast('تمت إضافة المهمة إلى جدولك');
+      }
+
+      saveState();
+      closeModal('task-modal');
+      renderCurrentView();
+    }
+
+    function toggleTaskComplete(id) {
+      const task = appState.tasks.find(t => t.id === id);
+      if (!task) return;
+      task.completed = !task.completed;
+      saveState();
+      renderCurrentView();
+      if (task.completed) {
+        showToast('أحسنت! تم إكمال المهمة ✨');
+      }
+    }
+
+    function deleteTask(id) {
+      appState.tasks = appState.tasks.filter(t => t.id !== id);
+      saveState();
+      renderCurrentView();
+      showToast('تم حذف المهمة', 'info');
+    }
+
+    function rolloverOverdueTasks() {
+      const today = getTodayStr();
+      let count = 0;
+      appState.tasks.forEach(t => {
+        if (!t.completed && t.date < today) {
+          t.date = today;
+          count++;
+        }
+      });
+      saveState();
+      renderCurrentView();
+      showToast(`تم نقل ${count} مهام إلى قائمة اليوم بنجاح`);
+    }
+
+    /* ==================== 3. قسم العادات اليومية (Habits View) ==================== */
+    function renderHabitsView() {
+      const today = getTodayStr();
+      // آخر 7 أيام للمتابعة الأسبوعية
+      const last7Days = [];
+      const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+      for (let i = 6; i >= 0; i--) {
+        const dStr = getDateOffsetStr(-i);
+        const dObj = new Date(dStr + 'T00:00:00');
+        last7Days.push({
+          date: dStr,
+          dayName: dayNames[dObj.getDay()],
+          dayNum: dObj.getDate()
+        });
+      }
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-mauve-900">العادات اليومية</h2>
+              <p class="text-xs text-stone-500 mt-1">ابنِ روتينًا هادئًا ومستدامًا وتابع سلسلة التزامك</p>
+            </div>
+            <button onclick="openHabitModal()" class="px-5 py-2.5 rounded-2xl bg-mauve-600 hover:bg-mauve-700 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+              <span>+</span> إضافة عادة مخصصة
+            </button>
+          </div>
+
+          <!-- قوالب العادات المقترحة للإضافة السريعة -->
+          <div class="bg-beige-100/80 rounded-3xl p-4 sm:p-5 border border-beige-200">
+            <p class="text-xs font-bold text-mauve-800 mb-3">✨ قوالب مقترحة (اضغط لإضافتها إلى عاداتك):</p>
+            <div class="flex flex-wrap gap-2">
+              ${suggestedHabits.map((sh, idx) => {
+                const alreadyAdded = appState.habits.some(h => h.title === sh.title);
+                return `
+                  <button onclick="quickAddHabit(${idx})" ${alreadyAdded ? 'disabled' : ''}
+                    class="px-3 py-1.5 rounded-xl text-xs font-medium border transition flex items-center gap-1.5 ${
+                      alreadyAdded
+                        ? 'bg-beige-200/60 text-stone-400 border-beige-200 cursor-default'
+                        : 'bg-white text-mauve-800 border-beige-200 hover:border-mauve-400 hover:bg-mauve-50'
+                    }">
+                    <span>${sh.icon}</span>
+                    <span>${sh.title}</span>
+                    ${alreadyAdded ? '<span class="text-[10px]">✓</span>' : '<span class="text-mauve-500">+</span>'}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- قائمة العادات -->
+          ${appState.habits.length === 0 ? `
+            <div class="bg-white rounded-3xl p-10 text-center border border-beige-200 shadow-card">
+              <div class="w-14 h-14 rounded-2xl bg-mauve-50 text-mauve-500 flex items-center justify-center mx-auto mb-3 text-2xl">🌱</div>
+              <h3 class="font-display font-bold text-base text-mauve-900">ابدأ ببناء عاداتك اليومية</h3>
+              <p class="text-xs text-stone-500 mt-1 max-w-md mx-auto">اختر من القوالب المقترحة بالأعلى أو أنشئ عادتك الخاصة لمتابعة التزامك الأسبوعي والشهري.</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${appState.habits.map(habit => {
+                const doneToday = (habit.completedDates || []).includes(today);
+                const streak = calculateHabitStreak(habit);
+                const monthlyRate = calculateHabitMonthlyRate(habit);
+
+                return `
+                  <div class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card flex flex-col justify-between gap-4">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-mauve-50 border border-mauve-100 flex items-center justify-center text-xl shrink-0">
+                          ${habit.icon || '🌿'}
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-base text-mauve-950">${escapeHTML(habit.title)}</h4>
+                          <span class="text-[11px] text-stone-400">${escapeHTML(habit.category || 'عام')}</span>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center gap-1">
+                        <button onclick="openHabitModal('${habit.id}')" class="p-1.5 rounded-lg text-stone-400 hover:text-mauve-700 hover:bg-mauve-50" title="تعديل">✎</button>
+                        <button onclick="deleteHabit('${habit.id}')" class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50" title="حذف">✕</button>
+                      </div>
+                    </div>
+
+                    <!-- شريط آخر 7 أيام -->
+                    <div>
+                      <div class="flex items-center justify-between text-[11px] text-stone-500 mb-2">
+                        <span>المتابعة الأسبوعية (آخر 7 أيام)</span>
+                        <span class="font-semibold text-mauve-700">الالتزام الشهري: ${monthlyRate}%</span>
+                      </div>
+                      <div class="grid grid-cols-7 gap-1.5">
+                        ${last7Days.map(d => {
+                          const isDone = (habit.completedDates || []).includes(d.date);
+                          const isToday = d.date === today;
+                          return `
+                            <button onclick="toggleHabitDate('${habit.id}', '${d.date}')"
+                              class="flex flex-col items-center py-1.5 rounded-xl border text-[10px] transition ${
+                                isDone
+                                  ? 'bg-mauve-600 text-white border-mauve-600 font-bold'
+                                  : isToday
+                                  ? 'bg-ivory border-mauve-400 text-mauve-800'
+                                  : 'bg-beige-50 border-beige-200 text-stone-400 hover:border-mauve-300'
+                              }">
+                              <span>${d.dayName}</span>
+                              <span class="mt-0.5 text-xs">${isDone ? '✓' : d.dayNum}</span>
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+
+                    <!-- أسفل البطاقة: سلسلة الالتزام + زر إنجاز اليوم -->
+                    <div class="flex items-center justify-between pt-3 border-t border-beige-100">
+                      <div class="flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 px-3 py-1.5 rounded-xl">
+                        <span>🔥</span>
+                        <span>سلسلة الالتزام: ${streak} ${streak === 1 ? 'يوم' : 'أيام'}</span>
+                      </div>
+
+                      <button onclick="toggleHabitToday('${habit.id}')"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                          doneToday
+                            ? 'bg-emerald-600 text-white shadow-xs'
+                            : 'bg-mauve-100 hover:bg-mauve-200 text-mauve-800'
+                        }">
+                        ${doneToday ? '✓ مكتملة اليوم' : 'إتمام اليوم'}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function quickAddHabit(idx) {
+      const template = suggestedHabits[idx];
+      if (!template) return;
+      if (appState.habits.some(h => h.title === template.title)) return;
+      appState.habits.push({
+        id: generateId(),
+        title: template.title,
+        icon: template.icon,
+        category: template.category,
+        completedDates: [],
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+      renderCurrentView();
+      showToast(`تمت إضافة عادة "${template.title}"`);
+    }
+
+    function openHabitModal(habitId = null) {
+      const modal = document.getElementById('habit-modal');
+      const form = document.getElementById('habit-form');
+      form.reset();
+
+      if (habitId) {
+        const h = appState.habits.find(item => item.id === habitId);
+        if (!h) return;
+        document.getElementById('habit-modal-title').textContent = 'تعديل العادة';
+        document.getElementById('habit-id').value = h.id;
+        document.getElementById('habit-title').value = h.title;
+        document.getElementById('habit-icon').value = h.icon || '🌿';
+        document.getElementById('habit-category').value = h.category || 'صحة';
+      } else {
+        document.getElementById('habit-modal-title').textContent = 'إضافة عادة يومية';
+        document.getElementById('habit-id').value = '';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function saveHabit(e) {
+      e.preventDefault();
+      const id = document.getElementById('habit-id').value;
+      const title = document.getElementById('habit-title').value.trim();
+      const icon = document.getElementById('habit-icon').value;
+      const category = document.getElementById('habit-category').value;
+
+      if (!title) {
+        showToast('يرجى إدخال اسم العادة', 'error');
+        return;
+      }
+
+      if (id) {
+        const idx = appState.habits.findIndex(h => h.id === id);
+        if (idx !== -1) {
+          appState.habits[idx] = { ...appState.habits[idx], title, icon, category };
+          showToast('تم تعديل العادة بنجاح');
+        }
+      } else {
+        appState.habits.push({
+          id: generateId(),
+          title,
+          icon,
+          category,
+          completedDates: [],
+          createdAt: new Date().toISOString()
+        });
+        showToast('تمت إضافة العادة الجديدة');
+      }
+
+      saveState();
+      closeModal('habit-modal');
+      renderCurrentView();
+    }
+
+    function toggleHabitToday(habitId) {
+      toggleHabitDate(habitId, getTodayStr());
+    }
+
+    function toggleHabitDate(habitId, dateStr) {
+      const habit = appState.habits.find(h => h.id === habitId);
+      if (!habit) return;
+      if (!Array.isArray(habit.completedDates)) habit.completedDates = [];
+
+      const idx = habit.completedDates.indexOf(dateStr);
+      if (idx === -1) {
+        habit.completedDates.push(dateStr);
+        if (dateStr === getTodayStr()) showToast(`رائع! التزمت بعادة "${habit.title}" اليوم 🌟`);
+      } else {
+        habit.completedDates.splice(idx, 1);
+      }
+      saveState();
+      renderCurrentView();
+    }
+
+    function deleteHabit(habitId) {
+      appState.habits = appState.habits.filter(h => h.id !== habitId);
+      saveState();
+      renderCurrentView();
+      showToast('تم حذف العادة', 'info');
+    }
+
+    /* ==================== 4. قسم الأهداف (Goals View) ==================== */
+    function renderGoalsView() {
+      let filtered = [...appState.goals];
+      if (goalFilter === 'active') filtered = filtered.filter(g => g.status === 'active');
+      if (goalFilter === 'completed') filtered = filtered.filter(g => g.status === 'completed');
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-mauve-900">الأهداف</h2>
+              <p class="text-xs text-stone-500 mt-1">قسّم أهدافك الكبيرة إلى خطوات صغيرة قابلة للتنفيذ</p>
+            </div>
+            <button onclick="openGoalModal()" class="px-5 py-2.5 rounded-2xl bg-mauve-600 hover:bg-mauve-700 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+              <span>+</span> إضافة هدف جديد
+            </button>
+          </div>
+
+          <!-- تصفية الأهداف -->
+          <div class="flex items-center gap-2">
+            ${[
+              { id: 'all', label: `الكل (${appState.goals.length})` },
+              { id: 'active', label: `الجارية (${appState.goals.filter(g => g.status === 'active').length})` },
+              { id: 'completed', label: `المكتملة (${appState.goals.filter(g => g.status === 'completed').length})` }
+            ].map(tab => `
+              <button onclick="setGoalFilter('${tab.id}')"
+                class="px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                  goalFilter === tab.id
+                    ? 'bg-mauve-600 text-white shadow-xs'
+                    : 'bg-white text-stone-600 border border-beige-200 hover:bg-beige-100'
+                }">
+                ${tab.label}
+              </button>
+            `).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-3xl p-10 text-center border border-beige-200 shadow-card">
+              <div class="w-14 h-14 rounded-2xl bg-mauve-50 text-mauve-500 flex items-center justify-center mx-auto mb-3 text-2xl">🎯</div>
+              <h3 class="font-display font-bold text-base text-mauve-900">لا توجد أهداف في هذا القسم</h3>
+              <p class="text-xs text-stone-500 mt-1 mb-4">حدد هدفًا شخصيًا أو مهنيًا أو صحيًا وقسّمه إلى خطوات صغيرة.</p>
+              <button onclick="openGoalModal()" class="px-5 py-2.5 rounded-xl bg-mauve-600 text-white text-xs font-semibold hover:bg-mauve-700">إنشاء هدف جديد</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${filtered.map(goal => {
+                const progress = calculateGoalProgress(goal);
+                const isCompleted = goal.status === 'completed';
+
+                return `
+                  <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card flex flex-col justify-between gap-4">
+                    <div>
+                      <div class="flex items-start justify-between gap-3">
+                        <div>
+                          <div class="flex items-center gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-mauve-50 text-mauve-700 text-[11px] font-semibold">${escapeHTML(goal.category)}</span>
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${
+                              isCompleted ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
+                            }">${isCompleted ? 'مكتمل ✓' : 'جاري'}</span>
+                          </div>
+                          <h3 class="font-display font-bold text-lg text-mauve-950">${escapeHTML(goal.title)}</h3>
+                          <p class="text-[11px] text-stone-400 mt-1">من ${goal.startDate} إلى ${goal.endDate}</p>
+                        </div>
+
+                        <div class="flex items-center gap-1">
+                          <button onclick="openGoalModal('${goal.id}')" class="p-1.5 rounded-lg text-stone-400 hover:text-mauve-700 hover:bg-mauve-50" title="تعديل">✎</button>
+                          <button onclick="deleteGoal('${goal.id}')" class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50" title="حذف">✕</button>
+                        </div>
+                      </div>
+
+                      <!-- شريط نسبة التقدم -->
+                      <div class="mt-4">
+                        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                          <span class="text-stone-600">نسبة الإنجاز</span>
+                          <span class="text-mauve-700">${progress}%</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-beige-100 overflow-hidden">
+                          <div class="h-full rounded-full transition-all duration-500 ${isCompleted ? 'bg-emerald-500' : 'bg-mauve-600'}" style="width: ${progress}%"></div>
+                        </div>
+                      </div>
+
+                      <!-- الخطوات الصغيرة للهدف -->
+                      <div class="mt-4 pt-4 border-t border-beige-100">
+                        <p class="text-xs font-bold text-mauve-800 mb-2.5">الخطوات الصغيرة (${(goal.steps || []).filter(s => s.done).length}/${(goal.steps || []).length}):</p>
+                        <div class="space-y-2 mb-3">
+                          ${(goal.steps || []).length === 0 ? `<p class="text-[11px] text-stone-400">أضف خطوات صغيرة لتتبع تقدمك تلقائيًا...</p>` : ''}
+                          ${(goal.steps || []).map(step => `
+                            <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-ivory border border-beige-200">
+                              <button onclick="toggleGoalStep('${goal.id}', '${step.id}')" class="flex items-center gap-2 text-right min-w-0 flex-1">
+                                <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] shrink-0 ${
+                                  step.done ? 'bg-mauve-600 text-white' : 'border border-mauve-300 bg-white'
+                                }">${step.done ? '✓' : ''}</span>
+                                <span class="text-xs truncate ${step.done ? 'line-through text-stone-400' : 'text-stone-700'}">${escapeHTML(step.text)}</span>
+                              </button>
+                              <button onclick="deleteGoalStep('${goal.id}', '${step.id}')" class="text-stone-300 hover:text-rose-500 text-xs px-1">✕</button>
+                            </div>
+                          `).join('')}
+                        </div>
+
+                        <!-- نموذج إضافة خطوة سريعة -->
+                        <form onsubmit="addGoalStep(event, '${goal.id}')" class="flex items-center gap-2">
+                          <input type="text" id="step-input-${goal.id}" placeholder="أضف خطوة جديدة..." class="flex-1 px-3 py-2 rounded-xl bg-beige-50 border border-beige-200 focus:border-mauve-500 outline-none text-xs" />
+                          <button type="submit" class="px-3 py-2 rounded-xl bg-mauve-100 hover:bg-mauve-200 text-mauve-800 text-xs font-semibold shrink-0">+ خطوة</button>
+                        </form>
+                      </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-beige-100 flex justify-end">
+                      <button onclick="toggleGoalStatus('${goal.id}')" class="text-xs font-semibold px-3.5 py-1.5 rounded-xl transition ${
+                        isCompleted ? 'bg-beige-100 text-stone-600 hover:bg-beige-200' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                      }">
+                        ${isCompleted ? 'إعادة فتح الهدف' : 'تحديد الهدف كمكتمل ✓'}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setGoalFilter(f) {
+      goalFilter = f;
+      renderCurrentView();
+    }
+
+    function openGoalModal(goalId = null) {
+      const modal = document.getElementById('goal-modal');
+      const form = document.getElementById('goal-form');
+      form.reset();
+
+      if (goalId) {
+        const g = appState.goals.find(item => item.id === goalId);
+        if (!g) return;
+        document.getElementById('goal-modal-title').textContent = 'تعديل الهدف';
+        document.getElementById('goal-id').value = g.id;
+        document.getElementById('goal-title').value = g.title;
+        document.getElementById('goal-category').value = g.category;
+        document.getElementById('goal-status').value = g.status;
+        document.getElementById('goal-start').value = g.startDate;
+        document.getElementById('goal-end').value = g.endDate;
+      } else {
+        document.getElementById('goal-modal-title').textContent = 'إضافة هدف جديد';
+        document.getElementById('goal-id').value = '';
+        document.getElementById('goal-start').value = getTodayStr();
+        document.getElementById('goal-end').value = getDateOffsetStr(30);
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function saveGoal(e) {
+      e.preventDefault();
+      const id = document.getElementById('goal-id').value;
+      const title = document.getElementById('goal-title').value.trim();
+      const category = document.getElementById('goal-category').value;
+      const status = document.getElementById('goal-status').value;
+      const startDate = document.getElementById('goal-start').value;
+      const endDate = document.getElementById('goal-end').value;
+
+      if (!title) {
+        showToast('يرجى إدخال عنوان الهدف', 'error');
+        return;
+      }
+
+      if (id) {
+        const idx = appState.goals.findIndex(g => g.id === id);
+        if (idx !== -1) {
+          appState.goals[idx] = { ...appState.goals[idx], title, category, status, startDate, endDate };
+          showToast('تم تحديث الهدف بنجاح');
+        }
+      } else {
+        appState.goals.push({
+          id: generateId(),
+          title,
+          category,
+          status,
+          startDate,
+          endDate,
+          steps: [],
+          createdAt: new Date().toISOString()
+        });
+        showToast('تمت إضافة الهدف الجديد 🎯');
+      }
+
+      saveState();
+      closeModal('goal-modal');
+      renderCurrentView();
+    }
+
+    function addGoalStep(e, goalId) {
+      e.preventDefault();
+      const input = document.getElementById(`step-input-${goalId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const goal = appState.goals.find(g => g.id === goalId);
+      if (!goal) return;
+      if (!Array.isArray(goal.steps)) goal.steps = [];
+      goal.steps.push({ id: generateId(), text, done: false });
+      saveState();
+      renderCurrentView();
+    }
+
+    function toggleGoalStep(goalId, stepId) {
+      const goal = appState.goals.find(g => g.id === goalId);
+      if (!goal) return;
+      const step = (goal.steps || []).find(s => s.id === stepId);
+      if (!step) return;
+      step.done = !step.done;
+
+      // تحديث الحالة تلقائيًا إذا اكتملت جميع الخطوات
+      if (goal.steps.length > 0 && goal.steps.every(s => s.done)) {
+        goal.status = 'completed';
+        showToast('تهانينا! اكتملت جميع خطوات الهدف 🎉');
+      } else if (goal.status === 'completed' && !step.done) {
+        goal.status = 'active';
+      }
+
+      saveState();
+      renderCurrentView();
+    }
+
+    function deleteGoalStep(goalId, stepId) {
+      const goal = appState.goals.find(g => g.id === goalId);
+      if (!goal) return;
+      goal.steps = (goal.steps || []).filter(s => s.id !== stepId);
+      saveState();
+      renderCurrentView();
+    }
+
+    function toggleGoalStatus(goalId) {
+      const goal = appState.goals.find(g => g.id === goalId);
+      if (!goal) return;
+      goal.status = goal.status === 'completed' ? 'active' : 'completed';
+      saveState();
+      renderCurrentView();
+      showToast(goal.status === 'completed' ? 'مبارك تحقيق الهدف! 🏆' : 'تمت إعادة فتح الهدف');
+    }
+
+    function deleteGoal(goalId) {
+      appState.goals = appState.goals.filter(g => g.id !== goalId);
+      saveState();
+      renderCurrentView();
+      showToast('تم حذف الهدف', 'info');
+    }
+
+    /* ==================== 5. قسم المذكرات اليومية (Journal View) ==================== */
+    function renderJournalView() {
+      const entry = appState.journals[selectedJournalDate] || {
+        dayFeeling: '',
+        achievements: '',
+        happyMoments: '',
+        improvements: '',
+        tomorrowPlan: ''
+      };
+
+      const savedDates = Object.keys(appState.journals).sort((a, b) => b.localeCompare(a));
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-mauve-900">المذكرات اليومية</h2>
+              <p class="text-xs text-stone-500 mt-1">مساحتك الخاصة للتأمل والامتنان وتدوين تفاصيل يومك</p>
+            </div>
+            <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-2xl border border-beige-200 shadow-xs">
+              <label for="journal-date-picker" class="text-xs font-semibold text-mauve-700">تاريخ المذكرة:</label>
+              <input type="date" id="journal-date-picker" value="${selectedJournalDate}" onchange="changeJournalDate(this.value)"
+                class="text-xs font-medium text-stone-700 bg-transparent outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- نموذج كتابة المذكرة -->
+            <form onsubmit="saveJournalEntry(event)" class="lg:col-span-2 bg-white rounded-3xl p-5 sm:p-7 border border-beige-200 shadow-card space-y-5">
+              <div>
+                <label class="block text-sm font-bold text-mauve-800 mb-2">🌸 كيف كان يومي؟</label>
+                <textarea id="j-dayFeeling" rows="2" placeholder="صف مشاعرك وتفاصيل يومك باختصار..." class="w-full px-4 py-3 rounded-2xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm leading-relaxed">${escapeHTML(entry.dayFeeling)}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-mauve-800 mb-2">✨ ماذا أنجزت اليوم؟</label>
+                <textarea id="j-achievements" rows="2" placeholder="اكتب الإنجازات الكبيرة والصغيرة التي تفخر بها اليوم..." class="w-full px-4 py-3 rounded-2xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm leading-relaxed">${escapeHTML(entry.achievements)}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-mauve-800 mb-2">💜 ما الأشياء التي أسعدتني؟</label>
+                <textarea id="j-happyMoments" rows="2" placeholder="موقف لطيف، كوب قهوة، كلمة جميلة، لحظة هدوء..." class="w-full px-4 py-3 rounded-2xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm leading-relaxed">${escapeHTML(entry.happyMoments)}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-mauve-800 mb-2">🌱 ما الذي أريد تحسينه؟</label>
+                <textarea id="j-improvements" rows="2" placeholder="نقطة تعلمت منها اليوم وأود تطويرها..." class="w-full px-4 py-3 rounded-2xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm leading-relaxed">${escapeHTML(entry.improvements)}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-mauve-800 mb-2">📅 ماذا أريد أن أفعل غدًا؟</label>
+                <textarea id="j-tomorrowPlan" rows="2" placeholder="أهم أولوياتك ونواياك ليوم الغد..." class="w-full px-4 py-3 rounded-2xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm leading-relaxed">${escapeHTML(entry.tomorrowPlan)}</textarea>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-beige-100">
+                ${appState.journals[selectedJournalDate] ? `
+                  <button type="button" onclick="deleteJournalEntry('${selectedJournalDate}')" class="text-xs text-rose-600 hover:underline font-medium">حذف مذكرة هذا اليوم</button>
+                ` : '<span></span>'}
+                <button type="submit" class="px-6 py-2.5 rounded-2xl bg-mauve-600 hover:bg-mauve-700 text-white text-sm font-semibold shadow-sm transition">
+                  حفظ المذكرة
+                </button>
+              </div>
+            </form>
+
+            <!-- سجل المذكرات السابقة -->
+            <div class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card h-fit">
+              <h3 class="font-display font-bold text-base text-mauve-800 mb-3">سجل المذكرات المحفوظة</h3>
+              ${savedDates.length === 0 ? `
+                <p class="text-xs text-stone-400 py-6 text-center bg-beige-50 rounded-2xl">لا توجد مذكرات محفوظة بعد. اكتب أول مذكرة اليوم!</p>
+              ` : `
+                <div class="space-y-2 max-h-96 overflow-y-auto">
+                  ${savedDates.map(d => {
+                    const item = appState.journals[d];
+                    const isSelected = d === selectedJournalDate;
+                    const preview = item.dayFeeling || item.achievements || item.happyMoments || 'مذكرة محفوظة';
+                    return `
+                      <button onclick="changeJournalDate('${d}')"
+                        class="w-full text-right p-3 rounded-2xl border transition ${
+                          isSelected ? 'bg-mauve-50 border-mauve-400' : 'bg-ivory border-beige-200 hover:border-mauve-300'
+                        }">
+                        <div class="flex items-center justify-between text-xs font-bold text-mauve-800">
+                          <span>📅 ${d}</span>
+                          ${d === getTodayStr() ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-mauve-200 text-mauve-900">اليوم</span>' : ''}
+                        </div>
+                        <p class="text-[11px] text-stone-500 truncate mt-1">${escapeHTML(preview)}</p>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeJournalDate(newDate) {
+      if (!newDate) return;
+      selectedJournalDate = newDate;
+      renderCurrentView();
+    }
+
+    function saveJournalEntry(e) {
+      e.preventDefault();
+      const dayFeeling = document.getElementById('j-dayFeeling').value.trim();
+      const achievements = document.getElementById('j-achievements').value.trim();
+      const happyMoments = document.getElementById('j-happyMoments').value.trim();
+      const improvements = document.getElementById('j-improvements').value.trim();
+      const tomorrowPlan = document.getElementById('j-tomorrowPlan').value.trim();
+
+      if (!dayFeeling && !achievements && !happyMoments && !improvements && !tomorrowPlan) {
+        showToast('يرجى كتابة محتوى في أحد الحقول قبل الحفظ', 'error');
+        return;
+      }
+
+      appState.journals[selectedJournalDate] = {
+        dayFeeling,
+        achievements,
+        happyMoments,
+        improvements,
+        tomorrowPlan,
+        updatedAt: new Date().toISOString()
+      };
+
+      saveState();
+      renderCurrentView();
+      showToast('تم حفظ مذكرتك اليومية بنجاح 📖');
+    }
+
+    function deleteJournalEntry(dateStr) {
+      delete appState.journals[dateStr];
+      saveState();
+      renderCurrentView();
+      showToast('تم حذف المذكرة', 'info');
+    }
+
+    /* ==================== 6. قسم التذكيرات (Reminders View & Live Engine) ==================== */
+    function renderRemindersView() {
+      const sorted = [...appState.reminders].sort((a, b) => a.datetime.localeCompare(b.datetime));
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-mauve-900">التذكيرات والمواعيد</h2>
+              <p class="text-xs text-stone-500 mt-1">تنبيهات ذكية داخل الموقع لمهامك وعاداتك ومواعيدك</p>
+            </div>
+            <button onclick="openReminderModal()" class="px-5 py-2.5 rounded-2xl bg-mauve-600 hover:bg-mauve-700 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+              <span>+</span> إضافة تذكير
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-beige-100 border border-beige-200 text-xs text-mauve-800 flex items-center gap-3">
+            <span class="text-lg">🔔</span>
+            <p>تعمل التذكيرات وتُظهر نافذة تنبيه صوتية وبصرية داخل التطبيق طالما أن صفحة <strong>«يومي»</strong> مفتوحة في متصفحك.</p>
+          </div>
+
+          ${sorted.length === 0 ? `
+            <div class="bg-white rounded-3xl p-10 text-center border border-beige-200 shadow-card">
+              <div class="w-14 h-14 rounded-2xl bg-mauve-50 text-mauve-500 flex items-center justify-center mx-auto mb-3 text-2xl">⏰</div>
+              <h3 class="font-display font-bold text-base text-mauve-900">لا توجد تذكيرات مجدولة</h3>
+              <p class="text-xs text-stone-500 mt-1 mb-4">أضف تذكيرًا لموعد مهم أو عادة يومية حتى لا تفوتك.</p>
+              <button onclick="openReminderModal()" class="px-5 py-2.5 rounded-xl bg-mauve-600 text-white text-xs font-semibold hover:bg-mauve-700">إضافة تذكير جديد</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${sorted.map(rem => {
+                const [dPart, tPart] = rem.datetime.split('T');
+                const isPast = new Date(rem.datetime) < new Date();
+                return `
+                  <div class="bg-white rounded-2xl p-4 sm:p-5 border border-beige-200 shadow-card flex items-center justify-between gap-3 ${rem.dismissed ? 'opacity-60' : ''}">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-mauve-50 text-mauve-700 text-[11px] font-semibold">${escapeHTML(rem.type)}</span>
+                        ${rem.dismissed ? '<span class="text-[10px] text-stone-400">تم الإغلاق</span>' : isPast ? '<span class="text-[10px] text-amber-600 font-semibold">حلّ موعده</span>' : '<span class="text-[10px] text-emerald-600 font-semibold">نشط</span>'}
+                      </div>
+                      <h4 class="font-bold text-sm text-mauve-950 truncate">${escapeHTML(rem.title)}</h4>
+                      <p class="text-xs text-stone-500 mt-1">📅 ${dPart} • ⏰ ${tPart}</p>
+                    </div>
+                    <button onclick="deleteReminder('${rem.id}')" class="p-2 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 shrink-0" title="حذف">✕</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function openReminderModal() {
+      const form = document.getElementById('reminder-form');
+      form.reset();
+      document.getElementById('rem-date').value = getTodayStr();
+      const nextHour = new Date(Date.now() + 60 * 60 * 1000);
+      const hh = String(nextHour.getHours()).padStart(2, '0');
+      const mm = String(nextHour.getMinutes()).padStart(2, '0');
+      document.getElementById('rem-time').value = `${hh}:${mm}`;
+      document.getElementById('reminder-modal').classList.remove('hidden');
+    }
+
+    function saveReminder(e) {
+      e.preventDefault();
+      const title = document.getElementById('rem-title').value.trim();
+      const type = document.getElementById('rem-type').value;
+      const date = document.getElementById('rem-date').value;
+      const time = document.getElementById('rem-time').value;
+
+      if (!title || !date || !time) {
+        showToast('يرجى تعبئة جميع حقول التذكير', 'error');
+        return;
+      }
+
+      appState.reminders.push({
+        id: generateId(),
+        title,
+        type,
+        datetime: `${date}T${time}`,
+        triggered: false,
+        dismissed: false
+      });
+
+      saveState();
+      closeModal('reminder-modal');
+      renderCurrentView();
+      showToast('تم جدولة التذكير بنجاح 🔔');
+    }
+
+    function deleteReminder(id) {
+      appState.reminders = appState.reminders.filter(r => r.id !== id);
+      saveState();
+      renderCurrentView();
+      showToast('تم حذف التذكير', 'info');
+    }
+
+    function updateReminderBadge() {
+      const badge = document.getElementById('mobile-reminder-badge');
+      if (!badge) return;
+      const hasUpcoming = appState.reminders.some(r => !r.dismissed);
+      badge.classList.toggle('hidden', !hasUpcoming);
+    }
+
+    // نغمة تنبيه هادئة باستخدام Web Audio API دون روابط خارجية
+    function playGentleChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.25); // E5
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.7);
+      } catch (e) {
+        // تجاهل في حال حظر المتصفح للصوت التلقائي
+      }
+    }
+
+    function checkRemindersLoop() {
+      if (activeReminderId) return; // هناك تنبيه معروض حاليًا
+      const now = new Date();
+      const due = appState.reminders.find(r => !r.dismissed && !r.triggered && new Date(r.datetime) <= now);
+      if (due) {
+        due.triggered = true;
+        activeReminderId = due.id;
+        saveState();
+
+        document.getElementById('active-rem-type').textContent = `تذكير • ${due.type}`;
+        document.getElementById('active-rem-title').textContent = due.title;
+        document.getElementById('active-rem-time').textContent = `الموعد المحدد: ${due.datetime.replace('T', ' — ')}`;
+        document.getElementById('active-reminder-modal').classList.remove('hidden');
+        playGentleChime();
+      }
+    }
+
+    function snoozeActiveReminder(minutes) {
+      if (!activeReminderId) return;
+      const rem = appState.reminders.find(r => r.id === activeReminderId);
+      if (rem) {
+        const nextTime = new Date(Date.now() + minutes * 60000);
+        const y = nextTime.getFullYear();
+        const m = String(nextTime.getMonth() + 1).padStart(2, '0');
+        const d = String(nextTime.getDate()).padStart(2, '0');
+        const hh = String(nextTime.getHours()).padStart(2, '0');
+        const mm = String(nextTime.getMinutes()).padStart(2, '0');
+        rem.datetime = `${y}-${m}-${d}T${hh}:${mm}`;
+        rem.triggered = false;
+        saveState();
+        showToast(`تم تأجيل التذكير لمدة ${minutes} دقيقة`);
+      }
+      activeReminderId = null;
+      document.getElementById('active-reminder-modal').classList.add('hidden');
+      if (currentTab === 'reminders') renderCurrentView();
+    }
+
+    function dismissActiveReminder() {
+      if (!activeReminderId) return;
+      const rem = appState.reminders.find(r => r.id === activeReminderId);
+      if (rem) {
+        rem.dismissed = true;
+        saveState();
+      }
+      activeReminderId = null;
+      document.getElementById('active-reminder-modal').classList.add('hidden');
+      if (currentTab === 'reminders') renderCurrentView();
+    }
+
+    /* ==================== 7. قسم الإحصائيات والتقارير (Stats & Canvas Chart) ==================== */
+    function renderStatsView() {
+      const totalTasks = appState.tasks.length;
+      const completedTasks = appState.tasks.filter(t => t.completed).length;
+      const taskRate = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+      // معدل الالتزام بالعادات خلال آخر 7 أيام
+      let habitChecks = 0;
+      let habitPossible = appState.habits.length * 7;
+      for (let i = 0; i < 7; i++) {
+        const dStr = getDateOffsetStr(-i);
+        appState.habits.forEach(h => {
+          if ((h.completedDates || []).includes(dStr)) habitChecks++;
+        });
+      }
+      const habitWeeklyRate = habitPossible > 0 ? Math.round((habitChecks / habitPossible) * 100) : 0;
+
+      const completedGoals = appState.goals.filter(g => g.status === 'completed').length;
+      const totalGoals = appState.goals.length;
+
+      // سجل الإنجازات الأخيرة (المهام المكتملة + الأهداف المحققة)
+      const recentCompletedTasks = appState.tasks.filter(t => t.completed).slice(-6).reverse();
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-mauve-900">الإحصائيات والتقارير</h2>
+            <p class="text-xs text-stone-500 mt-1">نظرة شاملة وواقعية على أدائك الأسبوعي والشهري</p>
+          </div>
+
+          <!-- مؤشرات الأداء الرئيسية -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card">
+              <p class="text-xs font-medium text-stone-500">نسبة إنجاز المهام الكلية</p>
+              <p class="font-display font-bold text-3xl text-mauve-800 mt-2">${taskRate}%</p>
+              <p class="text-xs text-stone-400 mt-1">${completedTasks} مكتملة من أصل ${totalTasks} مهمة</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card">
+              <p class="text-xs font-medium text-stone-500">الالتزام الأسبوعي بالعادات</p>
+              <p class="font-display font-bold text-3xl text-mauve-800 mt-2">${habitWeeklyRate}%</p>
+              <p class="text-xs text-stone-400 mt-1">${habitChecks} مرة التزام في آخر 7 أيام</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card">
+              <p class="text-xs font-medium text-stone-500">الأهداف المحققة</p>
+              <p class="font-display font-bold text-3xl text-mauve-800 mt-2">${completedGoals} <span class="text-base font-normal text-stone-400">/ ${totalGoals}</span></p>
+              <p class="text-xs text-stone-400 mt-1">${Object.keys(appState.journals).length} مذكرة يومية مسجلة</p>
+            </div>
+          </div>
+
+          <!-- الرسم البياني الأسبوعي (Canvas) -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-display font-bold text-base text-mauve-900">الأداء الأسبوعي (آخر 7 أيام)</h3>
+                <p class="text-xs text-stone-400">عدد المهام والعادات المنجزة يوميًا</p>
+              </div>
+              <div class="flex items-center gap-4 text-xs">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-mauve-600 inline-block"></span> المهام المنجزة</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-mauve-300 inline-block"></span> العادات الملتزم بها</span>
+              </div>
+            </div>
+            <div class="w-full h-56 relative">
+              <canvas id="weekly-performance-canvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+
+          <!-- ملخص الأداء وسجل الإنجازات -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-beige-100/80 rounded-3xl p-5 sm:p-6 border border-beige-200">
+              <h3 class="font-display font-bold text-base text-mauve-900 mb-3">📊 ملخص أدائك</h3>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                <li>• أنجزت حتى الآن <strong>${completedTasks}</strong> مهمة بنجاح.</li>
+                <li>• تتابع حاليًا <strong>${appState.habits.length}</strong> عادة يومية لبناء روتين مستقر.</li>
+                <li>• حققت <strong>${completedGoals}</strong> أهداف وتعمل حاليًا على <strong>${totalGoals - completedGoals}</strong> أهداف.</li>
+                <li>• دونت <strong>${Object.keys(appState.journals).length}</strong> تدوينة في مذكراتك الشخصية.</li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card">
+              <h3 class="font-display font-bold text-base text-mauve-900 mb-3">🏆 سجل الإنجازات الأخيرة</h3>
+              ${recentCompletedTasks.length === 0 ? `
+                <p class="text-xs text-stone-400 py-6 text-center bg-beige-50 rounded-2xl">ستظهر هنا مهامك وأهدافك فور إكمالها!</p>
+              ` : `
+                <div class="space-y-2">
+                  ${recentCompletedTasks.map(t => `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-ivory border border-beige-200 text-xs">
+                      <span class="font-medium text-mauve-900 truncate">✓ ${escapeHTML(t.title)}</span>
+                      <span class="text-stone-400 shrink-0 mr-2">${t.date}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function drawWeeklyChartCanvas() {
+      const canvas = document.getElementById('weekly-performance-canvas');
+      if (!canvas) return;
+      const parent = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const width = parent.clientWidth;
+      const height = parent.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      const labels = [];
+      const taskCounts = [];
+      const habitCounts = [];
+
+      for (let i = 6; i >= 0; i--) {
+        const dStr = getDateOffsetStr(-i);
+        const dObj = new Date(dStr + 'T00:00:00');
+        labels.push(dayNames[dObj.getDay()]);
+
+        const tCount = appState.tasks.filter(t => t.date === dStr && t.completed).length;
+        const hCount = appState.habits.filter(h => (h.completedDates || []).includes(dStr)).length;
+        taskCounts.push(tCount);
+        habitCounts.push(hCount);
+      }
+
+      const maxVal = Math.max(5, ...taskCounts, ...habitCounts);
+      const padLeft = 28;
+      const padRight = 16;
+      const padTop = 18;
+      const padBottom = 32;
+      const chartW = width - padLeft - padRight;
+      const chartH = height - padTop - padBottom;
+
+      // خطوط الشبكة الأفقية
+      ctx.strokeStyle = '#EAE2D9';
+      ctx.lineWidth = 1;
+      ctx.font = '11px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillStyle = '#8C8292';
+      ctx.textAlign = 'right';
+
+      for (let step = 0; step <= 4; step++) {
+        const y = padTop + (chartH / 4) * step;
+        const val = Math.round(maxVal - (maxVal / 4) * step);
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(width - padRight, y);
+        ctx.stroke();
+        ctx.fillText(val, padLeft - 6, y + 4);
+      }
+
+      // رسم الأعمدة
+      const groupW = chartW / 7;
+      const barW = Math.min(18, groupW * 0.28);
+
+      labels.forEach((label, idx) => {
+        const centerX = padLeft + groupW * idx + groupW / 2;
+
+        // عمود المهام
+        const tH = (taskCounts[idx] / maxVal) * chartH;
+        ctx.fillStyle = '#7A6388';
+        ctx.beginPath();
+        ctx.roundRect(centerX - barW - 2, padTop + chartH - tH, barW, tH, [5, 5, 0, 0]);
+        ctx.fill();
+
+        // عمود العادات
+        const hH = (habitCounts[idx] / maxVal) * chartH;
+        ctx.fillStyle = '#BDAAC9';
+        ctx.beginPath();
+        ctx.roundRect(centerX + 2, padTop + chartH - hH, barW, hH, [5, 5, 0, 0]);
+        ctx.fill();
+
+        // اسم اليوم
+        ctx.fillStyle = '#5E4B6B';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, centerX, height - 10);
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentTab === 'stats') drawWeeklyChartCanvas();
+    });
+
+    /* ==================== 8. النسخ الاحتياطي وتصدير واستيراد JSON ==================== */
+    function openBackupModal() {
+      cancelResetConfirm();
+      document.getElementById('backup-modal').classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function exportBackup() {
+      try {
+        const backupPayload = {
+          app: 'يومي | MY DAILY',
+          version: '1.0',
+          exportedAt: new Date().toISOString(),
+          data: appState
+        };
+        const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `yomi-backup-${getTodayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير النسخة الاحتياطية بنجاح 📦');
+      } catch (err) {
+        showToast('حدث خطأ أثناء تصدير النسخة الاحتياطية', 'error');
+      }
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedData = parsed.data ? parsed.data : parsed;
+
+          if (!importedData || typeof importedData !== 'object' || !Array.isArray(importedData.tasks)) {
+            throw new Error('صيغة الملف غير صالحة');
+          }
+
+          appState = {
+            tasks: Array.isArray(importedData.tasks) ? importedData.tasks : [],
+            habits: Array.isArray(importedData.habits) ? importedData.habits : [],
+            goals: Array.isArray(importedData.goals) ? importedData.goals : [],
+            reminders: Array.isArray(importedData.reminders) ? importedData.reminders : [],
+            journals: importedData.journals && typeof importedData.journals === 'object' ? importedData.journals : {}
+          };
+
+          saveState();
+          closeModal('backup-modal');
+          renderCurrentView();
+          showToast('تمت استعادة بياناتك من النسخة الاحتياطية بنجاح ✨');
+        } catch (err) {
+          showToast('فشل استيراد الملف. تأكد من أنه ملف JSON صالح من موقع يومي.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function showResetConfirm() {
+      document.getElementById('reset-confirm-box').classList.remove('hidden');
+    }
+
+    function cancelResetConfirm() {
+      const box = document.getElementById('reset-confirm-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function executeClearAllData() {
+      appState = JSON.parse(JSON.stringify(defaultState));
+      saveState();
+      cancelResetConfirm();
+      closeModal('backup-modal');
+      renderCurrentView();
+      showToast('تم مسح جميع البيانات والبدء من جديد', 'info');
+    }
+
+    /* ==================== تهيئة التطبيق عند التحميل ==================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      const { gregorian, hijri } = formatArabicFullDate();
+      const topbarDate = document.getElementById('topbar-date');
+      if (topbarDate) {
+        topbarDate.textContent = `${gregorian}${hijri ? `  |  ${hijri}` : ''}`;
+      }
+
+      renderNavigation();
+      renderCurrentView();
+      updateReminderBadge();
+
+      // فحص التذكيرات كل 10 ثوانٍ
+      checkRemindersLoop();
+      setInterval(checkRemindersLoop, 10000);
+    });
+  </script>
+</body>
+</html>
