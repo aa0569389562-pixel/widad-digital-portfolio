@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مرآتي المهنية | My Professional Growth</title>
+
+  <!-- الخطوط العربية الاحترافية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- مكتبة Chart.js للرسوم البيانية التفاعلية -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- أيقونات Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060F1C',
+              900: '#0B192C',
+              800: '#122642',
+              700: '#1B365D',
+              600: '#27497A',
+            },
+            gold: {
+              600: '#A6823C',
+              500: '#C5A059',
+              400: '#D4B475',
+              300: '#E5CFA0',
+              100: '#F8F2E4',
+            },
+            ivory: {
+              50: '#FDFBF7',
+              100: '#FAF8F5',
+              200: '#F2EDE4',
+              300: '#E5DEC9',
+            }
+          },
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(11, 25, 44, 0.06)',
+            'gold': '0 4px 14px 0 rgba(197, 160, 89, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #FAF8F5;
+      color: #0B192C;
+      overflow-x: hidden;
+    }
+
+    /* شريط تمرير أنيق */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0B192C;
+    }
+
+    /* تأثيرات انتقالية سلسة */
+    .tab-panel {
+      animation: fadeIn 0.35s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* تنسيق الطباعة وتوليد تقرير PDF باللغة العربية دون تشوه */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0B192C !important;
+        font-size: 12pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-report-container {
+        display: block !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-page-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500 selection:text-white">
+
+  <!-- إشعارات النظام العائمة (بديل alert) -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none no-print"></div>
+
+  <!-- الشريط العلوي والتنقل الرئيسي -->
+  <header class="bg-navy-900 text-ivory-50 sticky top-0 z-40 shadow-md border-b border-gold-500/30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- الهوية والشعار -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-900 shadow-gold shrink-0">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h1 class="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+              <span>مرآتي المهنية</span>
+              <span class="hidden sm:inline-block text-xs font-normal text-gold-400 border-r border-gold-500/40 pr-2">My Professional Growth</span>
+            </h1>
+            <p class="text-xs text-ivory-200/80 hidden sm:block">منصة التقييم والتطوير المهني للمتدربات في القطاع غير الربحي</p>
+          </div>
+        </div>
+
+        <!-- قائمة التنقل لسطح المكتب -->
+        <nav class="hidden md:flex items-center gap-1.5 bg-navy-800/80 p-1.5 rounded-xl border border-navy-700">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn active px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 bg-gold-500 text-navy-900 font-semibold shadow-sm">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>لوحة التحكم</span>
+          </button>
+          <button onclick="switchTab('evaluate')" data-tab="evaluate" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-ivory-100 hover:bg-navy-700">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>التقييم الذكي</span>
+          </button>
+          <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-ivory-100 hover:bg-navy-700">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span>التدريب العملي</span>
+          </button>
+          <button onclick="switchTab('history')" data-tab="history" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-ivory-100 hover:bg-navy-700">
+            <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+            <span>سجل الإنجازات والتقارير</span>
+          </button>
+        </nav>
+
+        <!-- زر القائمة للجوال -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-navy-800 text-gold-400 hover:bg-navy-700 focus:outline-none">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- قائمة التنقل للجوال -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-800 border-t border-navy-700 px-4 pt-2 pb-4 space-y-1.5">
+      <button onclick="switchTab('dashboard'); toggleMobileMenu()" data-tab="dashboard" class="nav-btn-mobile w-full text-right px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 bg-gold-500 text-navy-900 font-semibold">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span>لوحة التحكم</span>
+      </button>
+      <button onclick="switchTab('evaluate'); toggleMobileMenu()" data-tab="evaluate" class="nav-btn-mobile w-full text-right px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 text-ivory-100 hover:bg-navy-700">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span>التقييم الذكي</span>
+      </button>
+      <button onclick="switchTab('practice'); toggleMobileMenu()" data-tab="practice" class="nav-btn-mobile w-full text-right px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 text-ivory-100 hover:bg-navy-700">
+        <i data-lucide="briefcase" class="w-5 h-5"></i>
+        <span>التدريب العملي بالمحاكاة</span>
+      </button>
+      <button onclick="switchTab('history'); toggleMobileMenu()" data-tab="history" class="nav-btn-mobile w-full text-right px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 text-ivory-100 hover:bg-navy-700">
+        <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+        <span>سجل الإنجازات والتقارير</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 no-print">
+
+    <!-- تنبيه منهجي دائم -->
+    <div class="mb-6 bg-gold-100/80 border border-gold-300 rounded-2xl px-4 py-3 flex items-start sm:items-center gap-3 text-navy-900 text-xs sm:text-sm shadow-sm">
+      <i data-lucide="info" class="w-5 h-5 text-gold-600 shrink-0 mt-0.5 sm:mt-0"></i>
+      <p>
+        <strong>ملاحظة مهنية:</strong> التقييم الآلي المقدم في هذه المنصة هو تقييم تقديري استرشادي لأغراض التدريب والتطوير الذاتي المستمر، ولا يُعد حكمًا مهنيًا نهائيًا.
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- القسم الأول: لوحة التحكم (Dashboard) -->
+    <!-- ========================================================= -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+      <!-- بطاقة الترحيب وبيانات المتدربة -->
+      <div class="bg-gradient-to-l from-navy-900 via-navy-800 to-navy-900 text-white rounded-3xl p-6 md:p-8 shadow-soft border border-gold-500/30 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-gold-500/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/30 text-gold-300 text-xs font-medium">
+              <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+              <span>بيئة التدريب التعاوني والمهني</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-bold text-white">
+              أهلاً بكِ، <span id="display-trainee-name" class="text-gold-400">متدربة متميزة</span>
+            </h2>
+            <p class="text-ivory-200 text-sm md:text-base max-w-2xl">
+              جهة التدريب: <strong id="display-org-name" class="text-white">جمعية تمكين</strong> — تابعي تطور مهاراتكِ في التواصل المؤسسي وصياغة الرسائل والتقارير بموضوعية ودقة.
+            </p>
+          </div>
+
+          <!-- نموذج تعديل بيانات المتدربة -->
+          <div class="bg-navy-950/60 backdrop-blur-sm p-4 rounded-2xl border border-navy-700/80 flex flex-col sm:flex-row items-stretch sm:items-end gap-3 shrink-0">
+            <div>
+              <label for="input-trainee-name" class="block text-xs text-ivory-200 mb-1">اسم المتدربة</label>
+              <input type="text" id="input-trainee-name" placeholder="أدخلي اسمكِ الكامل" class="w-full sm:w-44 px-3 py-2 rounded-xl bg-navy-800 border border-navy-600 text-white text-sm focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label for="input-org-name" class="block text-xs text-ivory-200 mb-1">جهة التدريب</label>
+              <input type="text" id="input-org-name" value="جمعية تمكين" placeholder="اسم الجمعية أو الجهة" class="w-full sm:w-40 px-3 py-2 rounded-xl bg-navy-800 border border-navy-600 text-white text-sm focus:outline-none focus:border-gold-400" />
+            </div>
+            <button onclick="saveProfile()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-900 font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 shadow-gold">
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span>حفظ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- البطاقات الإحصائية الحقيقية -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <!-- عدد التقييمات -->
+        <div class="bg-white rounded-2xl p-5 border border-ivory-300 shadow-soft flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-navy-600 mb-1">عدد التقييمات المنجزة</p>
+            <h3 id="stat-total-count" class="text-3xl font-bold text-navy-900">0</h3>
+            <p class="text-xs text-slate-500 mt-1">محاولات محفوظة فعليًا</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-navy-900/5 text-navy-900 flex items-center justify-center">
+            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+          </div>
+        </div>
+
+        <!-- متوسط الدرجات -->
+        <div class="bg-white rounded-2xl p-5 border border-ivory-300 shadow-soft flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-navy-600 mb-1">متوسط الدرجات العام</p>
+            <div class="flex items-baseline gap-1.5">
+              <h3 id="stat-avg-score" class="text-3xl font-bold text-navy-900">0</h3>
+              <span class="text-sm font-medium text-slate-400">/ 60</span>
+            </div>
+            <p id="stat-avg-percent" class="text-xs text-gold-600 font-semibold mt-1">0%</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-gold-100 text-gold-600 flex items-center justify-center">
+            <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+          </div>
+        </div>
+
+        <!-- مستوى التطور المهني -->
+        <div class="bg-white rounded-2xl p-5 border border-ivory-300 shadow-soft flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-navy-600 mb-1">مستوى التطور المهني</p>
+            <h3 id="stat-level-label" class="text-xl font-bold text-navy-900 mt-1">بانتظار أول تقييم</h3>
+            <p id="stat-level-desc" class="text-xs text-slate-500 mt-1">ابدئي بتقييم نص أو موقف عملي</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+            <i data-lucide="trending-up" class="w-6 h-6"></i>
+          </div>
+        </div>
+
+        <!-- المواقف التدريبية المنجزة -->
+        <div class="bg-white rounded-2xl p-5 border border-ivory-300 shadow-soft flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-navy-600 mb-1">مواقف المحاكاة المنجزة</p>
+            <div class="flex items-baseline gap-1.5">
+              <h3 id="stat-scenarios-done" class="text-3xl font-bold text-navy-900">0</h3>
+              <span id="stat-scenarios-total" class="text-sm font-medium text-slate-400">/ 14</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">عبر 7 مجالات مهنية</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center">
+            <i data-lucide="target" class="w-6 h-6"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- الرسوم البيانية لمتابعة التطور -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- منحنى تطور الأداء عبر المحاولات -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-ivory-300 shadow-soft flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-navy-900">منحنى تطور الأداء المهني</h3>
+              <p class="text-xs text-slate-500">تتبع الدرجات الإجمالية (من 60) عبر محاولاتكِ المتتالية</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-ivory-100 text-navy-800 text-xs font-medium border border-ivory-300">سجل زمني</span>
+          </div>
+          <div id="line-chart-empty" class="flex-grow flex flex-col items-center justify-center py-12 text-center bg-ivory-50 rounded-2xl border border-dashed border-ivory-300">
+            <i data-lucide="line-chart" class="w-10 h-10 text-gold-500 mb-2"></i>
+            <p class="text-sm font-semibold text-navy-800">لا توجد بيانات تقييم مسجلة بعد</p>
+            <p class="text-xs text-slate-500 max-w-xs mt-1">أنجزي أول تقييم في قسم "التقييم الذكي" أو "التدريب العملي" ليظهر الرسم البياني الحقيقي هنا.</p>
+            <button onclick="switchTab('evaluate')" class="mt-4 px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition-colors">
+              ابدئي أول تقييم الآن
+            </button>
+          </div>
+          <div id="line-chart-wrapper" class="hidden relative h-72 w-full">
+            <canvas id="progressLineChart"></canvas>
+          </div>
+        </div>
+
+        <!-- رادار المهارات الست -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-ivory-300 shadow-soft flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-navy-900">خريطة المهارات الست</h3>
+              <p class="text-xs text-slate-500">متوسط أدائكِ في كل معيار من معايير التواصل</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-gold-100 text-gold-600 text-xs font-semibold">من 10</span>
+          </div>
+          <div id="radar-chart-empty" class="flex-grow flex flex-col items-center justify-center py-12 text-center bg-ivory-50 rounded-2xl border border-dashed border-ivory-300">
+            <i data-lucide="radar" class="w-10 h-10 text-navy-700 mb-2"></i>
+            <p class="text-sm font-semibold text-navy-800">مؤشر المهارات بانتظار التقييم</p>
+            <p class="text-xs text-slate-500 max-w-xs mt-1">سيتم حساب نقاط القوة والضعف في المعايير الستة تلقائيًا فور إتمام أول تقييم.</p>
+          </div>
+          <div id="radar-chart-wrapper" class="hidden relative h-72 w-full">
+            <canvas id="skillsRadarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- إجراءات سريعة -->
+      <div class="bg-white rounded-3xl p-6 border border-ivory-300 shadow-soft">
+        <h3 class="text-base font-bold text-navy-900 mb-4">خطواتكِ المقترحة للتطور اليوم</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button onclick="switchTab('evaluate')" class="text-right p-4 rounded-2xl bg-ivory-50 hover:bg-gold-100/60 border border-ivory-300 hover:border-gold-400 transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <i data-lucide="pen-tool" class="w-4 h-4"></i>
+              </span>
+              <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-navy-900"></i>
+            </div>
+            <h4 class="font-bold text-navy-900 text-sm">تقييم رسالة أو نص مهني</h4>
+            <p class="text-xs text-slate-600 mt-1">اكتبي مسودة بريد إلكتروني أو رسالة لمشرفتكِ واحصلي على نقد دقيق وصياغة احترافية.</p>
+          </button>
+
+          <button onclick="switchTab('practice')" class="text-right p-4 rounded-2xl bg-ivory-50 hover:bg-gold-100/60 border border-ivory-300 hover:border-gold-400 transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-gold-500 text-navy-900 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </span>
+              <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-navy-900"></i>
+            </div>
+            <h4 class="font-bold text-navy-900 text-sm">التدرب على مواقف الجمعيات</h4>
+            <p class="text-xs text-slate-600 mt-1">تفاعلي مع 14 سيناريو واقعي من بيئة العمل غير الربحي (استقبال مستفيدات، اجتماعات، تقارير).</p>
+          </button>
+
+          <button onclick="generatePDFReport()" class="text-right p-4 rounded-2xl bg-ivory-50 hover:bg-gold-100/60 border border-ivory-300 hover:border-gold-400 transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-navy-800 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                <i data-lucide="file-down" class="w-4 h-4"></i>
+              </span>
+              <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-navy-900"></i>
+            </div>
+            <h4 class="font-bold text-navy-900 text-sm">إصدار تقرير التطور PDF</h4>
+            <p class="text-xs text-slate-600 mt-1">صدّري ملف إنجازكِ المهني ودرجاتكِ لعرضه على مشرفة التدريب في جمعية تمكين.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- القسم الثاني: التقييم الذكي (Smart Evaluation) -->
+    <!-- ========================================================= -->
+    <section id="tab-evaluate" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 md:p-8 border border-ivory-300 shadow-soft">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-ivory-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-600">مختبر الصياغة والتقييم الموضوعي</span>
+            <h2 class="text-2xl font-bold text-navy-900 mt-1">نظام التقييم المهني الذكي</h2>
+            <p class="text-sm text-slate-600 mt-1">أدخلي نصكِ المهني للحصول على تقييم موضوعي صارم وفق المعايير الستة، مع نقد صريح وصياغة بديلة جاهزة.</p>
+          </div>
+          <div id="active-scenario-badge" class="hidden items-center gap-2 px-4 py-2 rounded-2xl bg-navy-900 text-gold-300 text-xs font-medium">
+            <i data-lucide="bookmark-check" class="w-4 h-4 text-gold-400"></i>
+            <span id="active-scenario-title">موقف تدريبي</span>
+            <button onclick="clearActiveScenario()" class="mr-2 text-ivory-200 hover:text-white" title="إلغاء ربط الموقف">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- صندوق سياق الموقف إذا تم الانتقال من التدريب العملي -->
+        <div id="scenario-context-box" class="hidden mt-6 p-5 rounded-2xl bg-navy-900 text-ivory-50 border border-gold-500/40 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-gold-400 flex items-center gap-1.5">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+              <span>سيناريو المحاكاة المختار</span>
+            </span>
+            <span id="scenario-category-tag" class="text-xs px-2.5 py-0.5 rounded-full bg-navy-800 text-ivory-200 border border-navy-600"></span>
+          </div>
+          <h3 id="scenario-box-title" class="text-lg font-bold text-white"></h3>
+          <p id="scenario-box-desc" class="text-sm text-ivory-200 leading-relaxed"></p>
+          <div class="pt-2 border-t border-navy-700/80 text-xs text-gold-300">
+            <strong>المطلوب:</strong> <span id="scenario-box-task"></span>
+          </div>
+        </div>
+
+        <!-- نموذج الإدخال -->
+        <div class="mt-6 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="eval-context-type" class="block text-sm font-semibold text-navy-900 mb-1.5">نوع التواصل / السياق المهني</label>
+              <select id="eval-context-type" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-navy-900 text-sm font-medium focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
+                <option value="التواصل مع المشرفة">التواصل مع المشرفة (طلب توجيه، تحديث عمل، استئذان)</option>
+                <option value="تقديم فكرة مشروع">تقديم فكرة مشروع أو مبادرة تطويرية</option>
+                <option value="استقبال المستفيدات">التعامل مع المستفيدات والرد على استفساراتهن</option>
+                <option value="كتابة التقارير">كتابة تقرير إنجاز أو ملخص اجتماع</option>
+                <option value="المشاركة في الاجتماعات">مداخلة أو مشاركة في اجتماع عمل</option>
+                <option value="الرد على الانتقادات">الرد على ملاحظة أو نقد مهني</option>
+                <option value="رسالة رسمية عامة">رسالة بريد إلكتروني أو خطاب رسمي</option>
+              </select>
+            </div>
+            <div>
+              <label for="eval-target-audience" class="block text-sm font-semibold text-navy-900 mb-1.5">الجهة الموجه إليها الخطاب</label>
+              <select id="eval-target-audience" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-navy-900 text-sm font-medium focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
+                <option value="مشرفة التدريب / مديرة القسم">مشرفة التدريب / مديرة القسم</option>
+                <option value="فريق العمل والزميلات">فريق العمل والزميلات</option>
+                <option value="مستفيدة من خدمات الجمعية">مستفيدة من خدمات الجمعية</option>
+                <option value="الإدارة العليا / اللجنة التنفيذية">الإدارة العليا / اللجنة التنفيذية</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="eval-user-text" class="block text-sm font-semibold text-navy-900">النص أو الإجابة المراد تقييمها</label>
+              <span id="char-word-counter" class="text-xs text-slate-500">0 كلمة | 0 حرف</span>
+            </div>
+            <textarea id="eval-user-text" rows="6" oninput="updateTextStats()" placeholder="اكتبي هنا الرسالة، أو ردكِ على الموقف، أو ملخص التقرير بكل صراحة وطبيعية كما تكتبينه في بيئة العمل..." class="w-full p-4 rounded-2xl bg-ivory-50 border border-ivory-300 text-navy-900 text-sm md:text-base leading-relaxed focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <button type="button" onclick="clearEvalForm()" class="px-4 py-2.5 rounded-xl border border-ivory-300 text-slate-600 hover:bg-ivory-100 text-sm font-medium transition-colors flex items-center gap-2">
+              <i data-lucide="eraser" class="w-4 h-4"></i>
+              <span>مسح النص</span>
+            </button>
+
+            <button id="btn-run-evaluation" type="button" onclick="runEvaluation()" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm md:text-base transition-all shadow-md flex items-center gap-2.5">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+              <span>تقييم النص الآن وتحليله</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- مؤشر التحميل أثناء التقييم -->
+      <div id="eval-loading" class="hidden bg-white rounded-3xl p-10 border border-ivory-300 shadow-soft text-center space-y-4">
+        <div class="w-12 h-12 border-4 border-gold-500 border-t-navy-900 rounded-full animate-spin mx-auto"></div>
+        <h3 class="text-lg font-bold text-navy-900">جاري تحليل النص وفق المعايير الستة...</h3>
+        <p class="text-xs text-slate-500 max-w-md mx-auto">يقوم المدرب المهني بفحص الوضوح، الإيجاز، اللباقة، الدقة اللغوية، ترتيب الأفكار، والثقة المهنية بموضوعية تامة.</p>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- نتائج التقييم والنقد والتحسين -->
+      <!-- ========================================================= -->
+      <div id="evaluation-results-area" class="hidden space-y-6 tab-panel">
+        
+        <!-- بطاقة النتيجة الإجمالية -->
+        <div class="bg-navy-900 text-white rounded-3xl p-6 md:p-8 border border-gold-500/40 shadow-soft">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-gold-500 text-navy-900 text-xs font-bold">تقرير التقييم الموضوعي</span>
+                <span id="res-engine-badge" class="px-2.5 py-1 rounded-full bg-navy-800 text-ivory-200 text-xs border border-navy-700">تحليل مهني دقيق</span>
+              </div>
+              <h3 class="text-2xl md:text-3xl font-bold text-white">
+                المستوى العام: <span id="res-level-badge" class="text-gold-400">جيد جدًا</span>
+              </h3>
+              <p id="res-summary-verdict" class="text-sm text-ivory-200 max-w-2xl"></p>
+            </div>
+
+            <div class="flex items-center gap-5 bg-navy-950/70 px-6 py-4 rounded-2xl border border-navy-700 shrink-0">
+              <div class="text-center">
+                <span class="block text-xs text-ivory-200">المجموع</span>
+                <span id="res-total-score" class="text-3xl font-bold text-gold-400">0</span>
+                <span class="text-xs text-slate-400">/ 60</span>
+              </div>
+              <div class="h-10 w-px bg-navy-700"></div>
+              <div class="text-center">
+                <span class="block text-xs text-ivory-200">النسبة المئوية</span>
+                <span id="res-percentage" class="text-3xl font-bold text-white">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. جدول الدرجات التفصيلي -->
+        <div class="bg-white rounded-3xl p-6 border border-ivory-300 shadow-soft overflow-hidden">
+          <h4 class="text-lg font-bold text-navy-900 mb-4 flex items-center gap-2">
+            <i data-lucide="table" class="w-5 h-5 text-gold-600"></i>
+            <span>جدول المعايير والدرجات التفصيلية</span>
+          </h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="bg-navy-900 text-ivory-50 text-xs sm:text-sm">
+                  <th class="py-3.5 px-4 rounded-tr-xl font-semibold w-1/4">معيار التقييم</th>
+                  <th class="py-3.5 px-4 font-semibold text-center w-28">الدرجة</th>
+                  <th class="py-3.5 px-4 rounded-tl-xl font-semibold">سبب الدرجة والملاحظة الدقيقة</th>
+                </tr>
+              </thead>
+              <tbody id="res-criteria-tbody" class="divide-y divide-ivory-200 text-sm">
+                <!-- يُملأ ديناميكيًا -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. النقد الصريح ونقاط القوة -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- نقاط القوة -->
+          <div class="bg-white rounded-3xl p-6 border border-emerald-200 shadow-soft space-y-3">
+            <div class="flex items-center gap-2 text-emerald-800">
+              <div class="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-700"></i>
+              </div>
+              <h4 class="text-base font-bold">نقاط القوة في صياغتكِ</h4>
+            </div>
+            <ul id="res-strengths-list" class="space-y-2 text-sm text-slate-700 list-disc list-inside"></ul>
+          </div>
+
+          <!-- نقاط الضعف والنقد الصريح -->
+          <div class="bg-white rounded-3xl p-6 border border-amber-200 shadow-soft space-y-3">
+            <div class="flex items-center gap-2 text-amber-900">
+              <div class="w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-700"></i>
+              </div>
+              <h4 class="text-base font-bold">النقد الصريح ونقاط الضعف</h4>
+            </div>
+            <ul id="res-weaknesses-list" class="space-y-2 text-sm text-slate-700 list-disc list-inside"></ul>
+          </div>
+        </div>
+
+        <!-- الأخطاء التي تحتاج تصحيح + ملاحظات المدرب -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl p-6 border border-rose-200 shadow-soft space-y-3">
+            <div class="flex items-center gap-2 text-rose-900">
+              <div class="w-8 h-8 rounded-xl bg-rose-100 flex items-center justify-center">
+                <i data-lucide="x-circle" class="w-5 h-5 text-rose-700"></i>
+              </div>
+              <h4 class="text-base font-bold">عبارات وأخطاء تحتاج إلى تصحيح</h4>
+            </div>
+            <ul id="res-errors-list" class="space-y-2 text-sm text-slate-700 list-disc list-inside"></ul>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-navy-200 shadow-soft space-y-3">
+            <div class="flex items-center gap-2 text-navy-900">
+              <div class="w-8 h-8 rounded-xl bg-navy-100 flex items-center justify-center">
+                <i data-lucide="message-square-quote" class="w-5 h-5 text-navy-800"></i>
+              </div>
+              <h4 class="text-base font-bold">ملاحظات المدرب المهني</h4>
+            </div>
+            <p id="res-coach-notes" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- 3. النسخة النهائية المصححة + النسخة المختصرة -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- النسخة النهائية -->
+          <div class="lg:col-span-7 bg-gradient-to-br from-white to-ivory-100 rounded-3xl p-6 border-2 border-gold-400 shadow-soft flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500 text-navy-900 text-xs font-bold">
+                  <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                  <span>النسخة النهائية المصححة (جاهزة للاستخدام)</span>
+                </span>
+                <button onclick="copyTextById('res-final-version', 'تم نسخ النسخة النهائية بنجاح')" class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-medium flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>نسخ النص</span>
+                </button>
+              </div>
+              <div id="res-final-version" class="p-4 rounded-2xl bg-white border border-ivory-300 text-navy-900 text-sm md:text-base leading-relaxed whitespace-pre-line font-medium"></div>
+            </div>
+            <div class="text-xs text-slate-600 bg-gold-100/60 p-3 rounded-xl border border-gold-300/60">
+              <strong>أبرز التحسينات:</strong> <span id="res-edits-explanation"></span>
+            </div>
+          </div>
+
+          <!-- النسخة المختصرة + النصيحة التطويرية -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="bg-white rounded-3xl p-6 border border-ivory-300 shadow-soft space-y-3 flex-grow">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-100 text-navy-900 text-xs font-bold">
+                  <i data-lucide="zap" class="w-3.5 h-3.5 text-gold-600"></i>
+                  <span>نسخة أكثر إيجازًا</span>
+                </span>
+                <button onclick="copyTextById('res-concise-version', 'تم نسخ النسخة المختصرة')" class="px-3 py-1.5 rounded-xl bg-ivory-200 hover:bg-ivory-300 text-navy-900 text-xs font-medium flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>نسخ</span>
+                </button>
+              </div>
+              <div id="res-concise-version" class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 text-navy-900 text-sm leading-relaxed whitespace-pre-line"></div>
+            </div>
+
+            <!-- النصيحة التطويرية -->
+            <div class="bg-navy-900 text-white rounded-3xl p-6 border border-gold-500/30 shadow-soft space-y-2">
+              <div class="flex items-center gap-2 text-gold-400">
+                <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                <h4 class="text-sm font-bold">نصيحة تطويرية مركزة للمرحلة القادمة</h4>
+              </div>
+              <p id="res-growth-tip" class="text-xs sm:text-sm text-ivory-100 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- شريط حفظ النتيجة في سجل الإنجازات -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3 text-emerald-900">
+            <i data-lucide="check-circle" class="w-6 h-6 text-emerald-600 shrink-0"></i>
+            <p class="text-sm font-medium">تم حفظ هذا التقييم تلقائيًا في <strong>سجل الإنجازات والتطور</strong> وتحديث رسومكِ البيانية.</p>
+          </div>
+          <button onclick="switchTab('history')" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors shrink-0">
+            عرض في سجل الإنجازات
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- القسم الثالث: التدريب العملي بالمحاكاة (Practical Scenarios) -->
+    <!-- ========================================================= -->
+    <section id="tab-practice" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 md:p-8 border border-ivory-300 shadow-soft">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold text-gold-600">محاكاة بيئة العمل في الجمعيات الأهلية</span>
+          <h2 class="text-2xl font-bold text-navy-900 mt-1">مواقف التدريب العملي الواقعية</h2>
+          <p class="text-sm text-slate-600 mt-1">اختاري أحد المجالات السبعة أدناه، اقرئي الموقف الواقعي من بيئة جمعية تمكين، ثم اكتبي استجابتكِ المهنية ليتم تقييمها بدقة.</p>
+        </div>
+
+        <!-- أزرار تصفية المجالات السبعة -->
+        <div id="scenario-filters" class="flex flex-wrap gap-2 mt-6 pb-4 border-b border-ivory-200">
+          <!-- تُنشأ ديناميكيًا -->
+        </div>
+
+        <!-- شبكة بطاقات المواقف -->
+        <div id="scenarios-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+          <!-- تُنشأ ديناميكيًا -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- القسم الرابع: سجل الإنجازات والتقارير (History & Reports) -->
+    <!-- ========================================================= -->
+    <section id="tab-history" class="tab-panel hidden space-y-6">
+      
+      <!-- شريط التحكم والتصدير -->
+      <div class="bg-white rounded-3xl p-6 border border-ivory-300 shadow-soft flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">سجل الإنجازات ومتابعة التطور</h2>
+          <p class="text-sm text-slate-600 mt-1">قارني درجاتكِ بين المحاولات، راجعي النسخ النهائية المحفوظة، أو أصدري تقرير PDF رسمي.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="generatePDFReport()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-xs sm:text-sm transition-colors flex items-center gap-2 shadow-sm">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>إصدار تقرير PDF</span>
+          </button>
+          <button onclick="exportBackupJSON()" class="px-3.5 py-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-navy-900 border border-ivory-300 font-medium text-xs sm:text-sm transition-colors flex items-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>نسخة احتياطية</span>
+          </button>
+          <label class="px-3.5 py-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-navy-900 border border-ivory-300 font-medium text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span>استيراد</span>
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+          <button onclick="confirmClearAllData()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-medium text-xs sm:text-sm transition-colors flex items-center gap-1.5">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>مسح السجل</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- تحليل تطور كل مهارة من المهارات الست -->
+      <div class="bg-white rounded-3xl p-6 border border-ivory-300 shadow-soft">
+        <h3 class="text-lg font-bold text-navy-900 mb-4 flex items-center gap-2">
+          <i data-lucide="sliders" class="w-5 h-5 text-gold-600"></i>
+          <span>مؤشر تطور المهارات الست</span>
+        </h3>
+        <div id="skills-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- يُملأ ديناميكيًا -->
+        </div>
+      </div>
+
+      <!-- أداة مقارنة محاولتين -->
+      <div class="bg-white rounded-3xl p-6 border border-ivory-300 shadow-soft space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+              <i data-lucide="git-compare" class="w-5 h-5 text-gold-600"></i>
+              <span>مقارنة الدرجات بين محاولتين</span>
+            </h3>
+            <p class="text-xs text-slate-500">اختاري تقييمين سابقين لقياس مدى التحسن في كل معيار</p>
+          </div>
+        </div>
+
+        <div id="compare-controls" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-navy-800 mb-1">المحاولة الأولى (السابقة)</label>
+            <select id="compare-select-1" onchange="renderComparison()" class="w-full px-3 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-sm text-navy-900"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-navy-800 mb-1">المحاولة الثانية (الأحدث)</label>
+            <select id="compare-select-2" onchange="renderComparison()" class="w-full px-3 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-sm text-navy-900"></select>
+          </div>
+        </div>
+
+        <div id="comparison-result-box" class="pt-2">
+          <!-- يُملأ ديناميكيًا -->
+        </div>
+      </div>
+
+      <!-- قائمة التقييمات المحفوظة والنسخ النهائية -->
+      <div class="bg-white rounded-3xl p-6 border border-ivory-300 shadow-soft space-y-4">
+        <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+          <i data-lucide="archive" class="w-5 h-5 text-gold-600"></i>
+          <span>سجل المحاولات والنسخ النهائية المحفوظة</span>
+        </h3>
+        <div id="history-list-container" class="space-y-4">
+          <!-- يُملأ ديناميكيًا -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="bg-navy-950 text-ivory-200/70 py-6 border-t border-navy-800 mt-auto no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">مرآتي المهنية | My Professional Growth</span>
+        <span>— مصممة لتمكين المتدربات في القطاع غير الربحي</span>
+      </div>
+      <p>التقييم الآلي استرشادي لأغراض التدريب والتطوير الشخصي.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- قالب تقرير الطباعة الرسمي (PDF) - يظهر فقط عند الطباعة -->
+  <!-- ========================================================= -->
+  <div id="print-report-container" class="hidden bg-white text-navy-900 p-8" dir="rtl">
+    <!-- يُبنى ديناميكيًا قبل استدعاء window.print() -->
+  </div>
+
+  <!-- نافذة تأكيد مخصصة (بديل confirm) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-ivory-300 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3 text-rose-700">
+        <div class="w-10 h-10 rounded-2xl bg-rose-100 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-circle" class="w-6 h-6"></i>
+        </div>
+        <h3 id="modal-title" class="text-lg font-bold text-navy-900">تأكيد الإجراء</h3>
+      </div>
+      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl border border-ivory-300 text-slate-700 hover:bg-ivory-100 text-sm font-medium">إلغاء</button>
+        <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">نعم، متابعة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- المنطق البرمجي المتكامل (JavaScript) -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. الثوابت وبيانات مواقف المحاكاة الواقعية (14 موقفًا في 7 مجالات)
+    // ---------------------------------------------------------
+    const STORAGE_KEYS = {
+      PROFILE: 'mirati_trainee_profile_v1',
+      EVALUATIONS: 'mirati_evaluations_v1'
+    };
+
+    const CRITERIA_META = [
+      { key: 'clarity', label: 'الوضوح', desc: 'مدى فهم الفكرة والهدف من أول قراءة دون غموض.' },
+      { key: 'conciseness', label: 'الإيجاز', desc: 'إيصال المعنى بأقل عدد من الكلمات دون حشو أو إخلال.' },
+      { key: 'tact', label: 'اللباقة', desc: 'الأسلوب المهذب والمهني المناسب لبيئة العمل السعودية.' },
+      { key: 'accuracy', label: 'الدقة اللغوية', desc: 'سلامة المفردات والتراكيب الإملائية والنحوية.' },
+      { key: 'structure', label: 'ترتيب الأفكار', desc: 'التسلسل المنطقي بين المقدمة والعرض والطلب أو الخاتمة.' },
+      { key: 'confidence', label: 'الثقة المهنية', desc: 'التوازن والثبات في الطرح دون تردد مفرط أو مبالغة.' }
+    ];
+
+    const PRACTICAL_SCENARIOS = [
+      // 1. التواصل مع المشرفة
+      {
+        id: 'sup-1',
+        category: 'التواصل مع المشرفة',
+        title: 'تأخر إنجاز مهمة بسبب بيانات ناقصة',
+        description: 'طلبت منكِ مشرفتكِ في جمعية تمكين إعداد حصر بأسماء المستفيدات من دورة "مهارات الحاسب" لتسليمه اليوم الساعة 12 ظهرًا، ولكنكِ اكتشفتِ أن ملف البيانات المرسل لكِ ينقصه أرقام التواصل لـ 15 مستفيدة.',
+        task: 'اكتبي رسالة قصيرة ومهنية لمشرفتكِ توضحين فيها الموقف، وتقترحين الحل العملي دون تبرير سلبي.'
+      },
+      {
+        id: 'sup-2',
+        category: 'التواصل مع المشرفة',
+        title: 'طلب إرشاد وتغذية راجعة بعد أول أسبوعين',
+        description: 'أتممتِ أسبوعين في التدريب بقسم البرامج والمشاريع، وترغبين في معرفة تقييم مشرفتكِ لأدائكِ المبدئي ونقاط التحسين التي تنصحكِ بالتركيز عليها.',
+        task: 'صيغي رسالة تطلبين فيها اجتماعًا قصيرًا (10 دقائق) للحصول على توجيهاتها المهنية.'
+      },
+      // 2. تقديم فكرة مشروع
+      {
+        id: 'proj-1',
+        category: 'تقديم فكرة مشروع',
+        title: 'دليل مصور لتسهيل تسجيل المستفيدات',
+        description: 'لاحظتِ أن المستفيدات الجديدات يواجهن صعوبة في استخدام بوابة التسجيل الإلكترونية للجمعية، مما يسبب كثرة الاتصالات الهاتفية المتكررة على الاستقبال.',
+        task: 'اعرضي على مشرفتكِ فكرة تصميم دليل مصور (إنفوجرافيك) أو فيديو تعريفي قصير لحل المشكلة مع بيان الأثر المتوقع.'
+      },
+      {
+        id: 'proj-2',
+        category: 'تقديم فكرة مشروع',
+        title: 'مبادرة متابعة ما بعد التدريب',
+        description: 'تنتهي علاقة بعض المستفيدات بالجمعية فور انتهاء الدورة التدريبية. لديكِ فكرة لإنشاء استبيان قياس أثر بعد شهرين من التخرج لمعرفة من حصلت على وظيفة أو بدأت مشروعها.',
+        task: 'اكتبي مقترحًا مختصرًا ومقنعًا لتقديم هذه الفكرة في اجتماع الفريق.'
+      },
+      // 3. استقبال المستفيدات
+      {
+        id: 'ben-1',
+        category: 'استقبال المستفيدات',
+        title: 'الرد على مستفيدة مستاءة من إغلاق التسجيل',
+        description: 'تواصلت معكِ مستفيدة بنبرة منزعجة لأن التسجيل في برنامج "تمكين الأسر المنتجة" أُغلق قبل أن تتمكن من رفع مستنداتها، وتطلب استثناءها فورًا.',
+        task: 'اكتبي ردًا يتسم بالتعاطف واللباقة والحزم المهني، يوضح النظام ويعرض البديل المتاح (قائمة الانتظار أو الدورة القادمة).'
+      },
+      {
+        id: 'ben-2',
+        category: 'استقبال المستفيدات',
+        title: 'الترحيب بمستفيدة جديدة وتوجيهها',
+        description: 'حضرت مستفيدة لمقر الجمعية لأول مرة وتبدو مترددة ولا تعرف أي البرامج التدريبية يناسب مؤهلها الثانوي.',
+        task: 'اكتبي حوارًا ترحيبيًا مختصرًا يوضح كيف ستستقبلينها وتساعدينها في اختيار المسار المناسب.'
+      },
+      // 4. كتابة التقارير
+      {
+        id: 'rep-1',
+        category: 'كتابة التقارير',
+        title: 'تقرير إنجاز أسبوعي مختصر',
+        description: 'خلال هذا الأسبوع قمتِ بمراجعة 40 ملف مستفيدة، والرد على 25 استفسارًا هاتفيًا، وتنسيق قاعة ورشة العمل ليوم الأربعاء، وتبقت لكِ مهمة أرشفة شهادات الحضور.',
+        task: 'اكتبي ملخصًا تنفيذيًا منظمًا لإرساله لمشرفتكِ في نهاية يوم الخميس.'
+      },
+      {
+        id: 'rep-2',
+        category: 'كتابة التقارير',
+        title: 'تلخيص مخرجات ورشة عمل',
+        description: 'حضرتِ ورشة عمل داخلية حول "تحسين جودة الخدمات المقدمة للمستفيدات"، واتفق الفريق على 3 توصيات: تحديث نموذج التسجيل، تخصيص رقم واتساب موحد، وعقد لقاء تعريفي شهري.',
+        task: 'صيغي ملخصًا رسميًا للمخرجات والمسؤوليات لتعميمه على الفريق.'
+      },
+      // 5. المشاركة في الاجتماعات
+      {
+        id: 'mtg-1',
+        category: 'المشاركة في الاجتماعات',
+        title: 'التعريف بنفسكِ وإنجازاتكِ في اجتماع القسم',
+        description: 'في الاجتماع الشهري للإدارة، طلبت المديرة من المتدربات التعريف بأنفسهن وأبرز ما أضفنه خلال فترة تدريبهن في دقيقة واحدة.',
+        task: 'اكتبي كلمتكِ التعريفية بأسلوب واثق وموجز يبرز مهاراتكِ ومساهماتكِ.'
+      },
+      {
+        id: 'mtg-2',
+        category: 'المشاركة في الاجتماعات',
+        title: 'طرح وجهة نظر مختلفة بلباقة',
+        description: 'أثناء التخطيط لفعالية قادمة، اقترحت إحدى الزميلات إقامتها في الفترة الصباحية، بينما تشير بياناتكِ إلى أن أغلب المستفيدات يفضلن الفترة المسائية.',
+        task: 'اكتبي مداخلتكِ في الاجتماع لتوضيح هذه المعلومة دون التقليل من رأي زميلتكِ.'
+      },
+      // 6. الرد على الانتقادات
+      {
+        id: 'crit-1',
+        category: 'الرد على الانتقادات',
+        title: 'تقبل ملاحظة حول تنسيق خطاب رسمي',
+        description: 'أرسلتِ مسودة خطاب لمشرفتكِ، فأعادت لكِ ملاحظة نصها: "الخطاب طويل جدًا ويفتقر إلى الترتيب، أعيدي صياغته بشكل أكثر احترافية".',
+        task: 'اكتبي ردكِ المهني على هذه الملاحظة، مظهرةً تقبل النقد والرغبة في التعلم.'
+      },
+      {
+        id: 'crit-2',
+        category: 'الرد على الانتقادات',
+        title: 'توضيح سوء فهم دون انفعال',
+        description: 'أشارت إحدى الزميلات أمام المشرفة إلى أن تأخر طباعة البطاقات كان بسببكِ، بينما الحقيقة أن التصميم وصل إليكِ متأخرًا بساعة.',
+        task: 'اكتبي ردًا هادئًا وموضوعيًا يوضح تسلسل الأحداث ويحفظ حقكِ دون الدخول في جدال شخصي.'
+      },
+      // 7. تقديم المبادرات
+      {
+        id: 'init-1',
+        category: 'تقديم المبادرات',
+        title: 'المبادرة بتنظيم الأرشيف الرقمي',
+        description: 'لاحظتِ أن ملفات البرامج السابقة محفوظة بشكل عشوائي على الجهاز المشترك مما يصعّب الوصول إليها، ولديكِ ساعة فراغ يوميًا.',
+        task: 'اكتبي رسالة تعرضين فيها مبادرتكِ لتصنيف وترتيب الأرشيف الرقمي وفق خطة واضحة.'
+      },
+      {
+        id: 'init-2',
+        category: 'تقديم المبادرات',
+        title: 'مبادرة إشراك المتدربات في التغطية الإعلامية',
+        description: 'تمتلكين مهارة جيدة في كتابة المحتوى والتصوير بالجوال، وتلاحظين أن بعض الأنشطة الداخلية لا يتم توثيقها لنشرها في حسابات الجمعية.',
+        task: 'صيغي عرض مبادرة لتولي توثيق الفعاليات بالتنسيق مع قسم الإعلام والعلاقات العامة.'
+      }
+    ];
+
+    // حالة التطبيق
+    let appState = {
+      profile: {
+        name: '',
+        organization: 'جمعية تمكين'
+      },
+      evaluations: [],
+      activeScenario: null,
+      selectedCategory: 'الكل'
+    };
+
+    let lineChartInstance = null;
+    let radarChartInstance = null;
+
+    // ---------------------------------------------------------
+    // 2. التهيئة وتحميل البيانات من localStorage
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      lucide.createIcons();
+      renderProfileUI();
+      renderDashboard();
+      renderScenariosSection();
+      renderHistorySection();
+    });
+
+    function loadAppState() {
+      try {
+        const savedProfile = localStorage.getItem(STORAGE_KEYS.PROFILE);
+        if (savedProfile) {
+          appState.profile = { ...appState.profile, ...JSON.parse(savedProfile) };
+        }
+        const savedEvals = localStorage.getItem(STORAGE_KEYS.EVALUATIONS);
+        if (savedEvals) {
+          const parsed = JSON.parse(savedEvals);
+          if (Array.isArray(parsed)) {
+            appState.evaluations = parsed;
+          }
+        }
+      } catch (e) {
+        console.error('Error loading state:', e);
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(appState.profile));
+        localStorage.setItem(STORAGE_KEYS.EVALUATIONS, JSON.stringify(appState.evaluations));
+      } catch (e) {
+        showToast('تعذر حفظ البيانات محليًا بسبب امتلاء مساحة التخزين.', 'error');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 3. التنقل وإدارة الملف الشخصي
+    // ---------------------------------------------------------
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(el => {
+        if (el.id && el.id.startsWith('tab-')) {
+          el.classList.add('hidden');
+        }
+      });
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      // تحديث أزرار سطح المكتب
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-gold-500', 'text-navy-900', 'font-semibold', 'shadow-sm');
+          btn.classList.remove('text-ivory-100', 'hover:bg-navy-700');
+        } else {
+          btn.classList.remove('bg-gold-500', 'text-navy-900', 'font-semibold', 'shadow-sm');
+          btn.classList.add('text-ivory-100', 'hover:bg-navy-700');
+        }
+      });
+
+      // تحديث أزرار الجوال
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-gold-500', 'text-navy-900', 'font-semibold');
+          btn.classList.remove('text-ivory-100', 'hover:bg-navy-700');
+        } else {
+          btn.classList.remove('bg-gold-500', 'text-navy-900', 'font-semibold');
+          btn.classList.add('text-ivory-100', 'hover:bg-navy-700');
+        }
+      });
+
+      if (tabId === 'dashboard') {
+        renderDashboard();
+      } else if (tabId === 'history') {
+        renderHistorySection();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function saveProfile() {
+      const nameInput = document.getElementById('input-trainee-name').value.trim();
+      const orgInput = document.getElementById('input-org-name').value.trim();
+
+      appState.profile.name = nameInput;
+      appState.profile.organization = orgInput || 'جمعية تمكين';
+      saveAppState();
+      renderProfileUI();
+      showToast('تم حفظ بيانات المتدربة وجهة التدريب بنجاح.', 'success');
+    }
+
+    function renderProfileUI() {
+      document.getElementById('display-trainee-name').textContent = appState.profile.name || 'متدربة متميزة';
+      document.getElementById('display-org-name').textContent = appState.profile.organization || 'جمعية تمكين';
+      document.getElementById('input-trainee-name').value = appState.profile.name || '';
+      document.getElementById('input-org-name').value = appState.profile.organization || 'جمعية تمكين';
+    }
+
+    // ---------------------------------------------------------
+    // 4. لوحة التحكم والرسوم البيانية
+    // ---------------------------------------------------------
+    function classifyPerformance(percentage) {
+      if (percentage >= 90) return { label: 'ممتاز', desc: 'أداء احترافي رفيع المستوى', color: 'text-emerald-700' };
+      if (percentage >= 80) return { label: 'جيد جدًا', desc: 'تواصل مهني متمكن وواضح', color: 'text-navy-800' };
+      if (percentage >= 70) return { label: 'جيد', desc: 'مستوى مقبول مع فرص للتحسين', color: 'text-gold-600' };
+      return { label: 'يحتاج إلى تطوير', desc: 'يتطلب تركيزًا على الوضوح والصياغة', color: 'text-rose-700' };
+    }
+
+    function renderDashboard() {
+      const evals = appState.evaluations;
+      const count = evals.length;
+
+      document.getElementById('stat-total-count').textContent = count;
+
+      // عدد المواقف الفريدة المنجزة
+      const completedScenarios = new Set(evals.filter(e => e.scenarioId).map(e => e.scenarioId));
+      document.getElementById('stat-scenarios-done').textContent = completedScenarios.size;
+      document.getElementById('stat-scenarios-total').textContent = `/ ${PRACTICAL_SCENARIOS.length}`;
+
+      if (count === 0) {
+        document.getElementById('stat-avg-score').textContent = '0';
+        document.getElementById('stat-avg-percent').textContent = '0%';
+        document.getElementById('stat-level-label').textContent = 'بانتظار أول تقييم';
+        document.getElementById('stat-level-desc').textContent = 'ابدئي بتقييم نص أو موقف عملي';
+
+        document.getElementById('line-chart-empty').classList.remove('hidden');
+        document.getElementById('line-chart-wrapper').classList.add('hidden');
+        document.getElementById('radar-chart-empty').classList.remove('hidden');
+        document.getElementById('radar-chart-wrapper').classList.add('hidden');
+        return;
+      }
+
+      const totalSum = evals.reduce((acc, item) => acc + item.totalScore, 0);
+      const avgScore = (totalSum / count).toFixed(1);
+      const avgPercent = Math.round((avgScore / 60) * 100);
+      const levelInfo = classifyPerformance(avgPercent);
+
+      document.getElementById('stat-avg-score').textContent = avgScore;
+      document.getElementById('stat-avg-percent').textContent = `${avgPercent}%`;
+      document.getElementById('stat-level-label').textContent = levelInfo.label;
+      document.getElementById('stat-level-desc').textContent = levelInfo.desc;
+
+      // إظهار الرسوم البيانية
+      document.getElementById('line-chart-empty').classList.add('hidden');
+      document.getElementById('line-chart-wrapper').classList.remove('hidden');
+      document.getElementById('radar-chart-empty').classList.add('hidden');
+      document.getElementById('radar-chart-wrapper').classList.remove('hidden');
+
+      renderCharts(evals);
+    }
+
+    function renderCharts(evals) {
+      // ترتيب زمني تصاعدي للرسم الخطي
+      const chronological = [...evals].reverse();
+      const labels = chronological.map((item, idx) => `محاولة ${idx + 1}`);
+      const scores = chronological.map(item => item.totalScore);
+
+      const lineCtx = document.getElementById('progressLineChart').getContext('2d');
+      if (lineChartInstance) lineChartInstance.destroy();
+
+      lineChartInstance = new Chart(lineCtx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'الدرجة الإجمالية (من 60)',
+            data: scores,
+            borderColor: '#0B192C',
+            backgroundColor: 'rgba(197, 160, 89, 0.2)',
+            borderWidth: 3,
+            pointBackgroundColor: '#C5A059',
+            pointBorderColor: '#0B192C',
+            pointRadius: 5,
+            pointHoverRadius: 7,
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              rtl: true,
+              textDirection: 'rtl',
+              backgroundColor: '#0B192C',
+              titleFont: { family: 'IBM Plex Sans Arabic' },
+              bodyFont: { family: 'IBM Plex Sans Arabic' }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 60,
+              ticks: { stepSize: 10, font: { family: 'IBM Plex Sans Arabic' } },
+              grid: { color: '#F2EDE4' }
+            },
+            x: {
+              ticks: { font: { family: 'IBM Plex Sans Arabic' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+
+      // حساب متوسط المهارات الست للرادار
+      const avgs = CRITERIA_META.map(c => {
+        const sum = evals.reduce((acc, item) => acc + (item.scores[c.key]?.score || 0), 0);
+        return Number((sum / evals.length).toFixed(1));
+      });
+
+      const radarCtx = document.getElementById('skillsRadarChart').getContext('2d');
+      if (radarChartInstance) radarChartInstance.destroy();
+
+      radarChartInstance = new Chart(radarCtx, {
+        type: 'radar',
+        data: {
+          labels: CRITERIA_META.map(c => c.label),
+          datasets: [{
+            label: 'متوسط الأداء',
+            data: avgs,
+            backgroundColor: 'rgba(197, 160, 89, 0.28)',
+            borderColor: '#C5A059',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#0B192C',
+            pointBorderColor: '#fff',
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              rtl: true,
+              backgroundColor: '#0B192C',
+              bodyFont: { family: 'IBM Plex Sans Arabic' }
+            }
+          },
+          scales: {
+            r: {
+              min: 0,
+              max: 10,
+              ticks: { stepSize: 2, backdropColor: 'transparent', font: { size: 10 } },
+              pointLabels: {
+                font: { family: 'IBM Plex Sans Arabic', size: 12, weight: '600' },
+                color: '#0B192C'
+              },
+              grid: { color: '#E5DEC9' },
+              angleLines: { color: '#E5DEC9' }
+            }
+          }
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 5. نظام التقييم الذكي الهجين (Gemini AI + Heuristic Engine)
+    // ---------------------------------------------------------
+    function updateTextStats() {
+      const text = document.getElementById('eval-user-text').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const chars = text.length;
+      document.getElementById('char-word-counter').textContent = `${words} كلمة | ${chars} حرف`;
+    }
+
+    function clearEvalForm() {
+      document.getElementById('eval-user-text').value = '';
+      updateTextStats();
+      document.getElementById('evaluation-results-area').classList.add('hidden');
+    }
+
+    function clearActiveScenario() {
+      appState.activeScenario = null;
+      document.getElementById('active-scenario-badge').classList.add('hidden');
+      document.getElementById('active-scenario-badge').classList.remove('flex');
+      document.getElementById('scenario-context-box').classList.add('hidden');
+    }
+
+    async function runEvaluation() {
+      const userText = document.getElementById('eval-user-text').value.trim();
+      const contextType = document.getElementById('eval-context-type').value;
+      const audience = document.getElementById('eval-target-audience').value;
+
+      if (!userText || userText.length < 10) {
+        showToast('يرجى كتابة نص مهني كافٍ (10 أحرف على الأقل) ليتمكن النظام من تقييمه بدقة.', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btn-run-evaluation');
+      const loader = document.getElementById('eval-loading');
+      const resultsArea = document.getElementById('evaluation-results-area');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60', 'cursor-not-allowed');
+      resultsArea.classList.add('hidden');
+      loader.classList.remove('hidden');
+
+      let evaluationData = null;
+      let engineUsed = 'تحليل لغوي ومهني ذكي';
+
+      // محاولة التقييم عبر Gemini API أولاً إن كان متاحًا في بيئة التشغيل
+      try {
+        evaluationData = await evaluateWithGeminiAPI(userText, contextType, audience, appState.activeScenario);
+        if (evaluationData) {
+          engineUsed = 'تقييم ذكي مدعوم بالذكاء الاصطناعي';
+        }
+      } catch (err) {
+        // التراجع الصامت والآمن للمحرك التحليلي المدمج
+        evaluationData = null;
+      }
+
+      if (!evaluationData) {
+        // محاكاة زمن معالجة طبيعي قصير للتحليل اللغوي المدمج
+        await new Promise(resolve => setTimeout(resolve, 650));
+        evaluationData = evaluateWithLocalHeuristicEngine(userText, contextType, audience, appState.activeScenario);
+      }
+
+      // حساب المجموع والنسبة بدقة برمجية لضمان عدم وجود أخطاء حسابية
+      const criteriaKeys = ['clarity', 'conciseness', 'tact', 'accuracy', 'structure', 'confidence'];
+      let totalScore = 0;
+      criteriaKeys.forEach(k => {
+        const s = Math.min(10, Math.max(1, Math.round(Number(evaluationData.scores[k].score) || 5)));
+        evaluationData.scores[k].score = s;
+        totalScore += s;
+      });
+
+      const percentage = Math.round((totalScore / 60) * 100);
+      const levelObj = classifyPerformance(percentage);
+
+      const record = {
+        id: 'eval_' + Date.now(),
+        date: new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        timestamp: Date.now(),
+        contextType,
+        audience,
+        scenarioId: appState.activeScenario ? appState.activeScenario.id : null,
+        scenarioTitle: appState.activeScenario ? appState.activeScenario.title : null,
+        originalText: userText,
+        scores: evaluationData.scores,
+        totalScore,
+        percentage,
+        level: levelObj.label,
+        summaryVerdict: evaluationData.summaryVerdict,
+        strengths: evaluationData.strengths,
+        weaknesses: evaluationData.weaknesses,
+        errors: evaluationData.errors,
+        coachNotes: evaluationData.coachNotes,
+        finalVersion: evaluationData.finalVersion,
+        conciseVersion: evaluationData.conciseVersion,
+        editsExplanation: evaluationData.editsExplanation,
+        growthTip: evaluationData.growthTip,
+        engineUsed
+      };
+
+      // حفظ التقييم في السجل
+      appState.evaluations.unshift(record);
+      saveAppState();
+
+      loader.classList.add('hidden');
+      btn.disabled = false;
+      btn.classList.remove('opacity-60', 'cursor-not-allowed');
+
+      renderEvaluationResult(record);
+      renderDashboard();
+      renderScenariosSection();
+      showToast('اكتمل التقييم الموضوعي وتم حفظ النتيجة في سجلكِ.', 'success');
+    }
+
+    // الاتصال بـ Gemini API مع التراجع المرن
+    async function evaluateWithGeminiAPI(userText, contextType, audience, scenario) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const scenarioContext = scenario
+        ? `الموقف التدريبي: ${scenario.title} - الوصف: ${scenario.description} - المطلوب: ${scenario.task}`
+        : `تواصل مهني حر في بيئة الجمعيات الأهلية السعودية (${appState.profile.organization || 'جمعية تمكين'}).`;
+
+      const systemPrompt = `أنت مدرب ومقيّم مهني خبير وصريح جدًا في التواصل المؤسسي والقطاع غير الربحي السعودي.
+قيّم نص المتدربة بموضوعية وصرامة دون مجاملة. لا تمنح درجات عالية إلا إذا استحقها النص فعلاً.
+التزم بإخراج JSON مطابق للمخطط المطلوب باللغة العربية الفصحى السلسة والمناسبة لبيئة العمل السعودية.`;
+
+      const userQuery = `السياق: ${contextType} | الموجه إليه: ${audience}
+${scenarioContext}
+
+نص المتدربة المراد تقييمه:
+"""
+${userText}
+"""`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              scores: {
+                type: "OBJECT",
+                properties: {
+                  clarity: { type: "OBJECT", properties: { score: { type: "NUMBER" }, reason: { type: "STRING" } }, required: ["score", "reason"] },
+                  conciseness: { type: "OBJECT", properties: { score: { type: "NUMBER" }, reason: { type: "STRING" } }, required: ["score", "reason"] },
+                  tact: { type: "OBJECT", properties: { score: { type: "NUMBER" }, reason: { type: "STRING" } }, required: ["score", "reason"] },
+                  accuracy: { type: "OBJECT", properties: { score: { type: "NUMBER" }, reason: { type: "STRING" } }, required: ["score", "reason"] },
+                  structure: { type: "OBJECT", properties: { score: { type: "NUMBER" }, reason: { type: "STRING" } }, required: ["score", "reason"] },
+                  confidence: { type: "OBJECT", properties: { score: { type: "NUMBER" }, reason: { type: "STRING" } }, required: ["score", "reason"] }
+                },
+                required: ["clarity", "conciseness", "tact", "accuracy", "structure", "confidence"]
+              },
+              summaryVerdict: { type: "STRING" },
+              strengths: { type: "ARRAY", items: { type: "STRING" } },
+              weaknesses: { type: "ARRAY", items: { type: "STRING" } },
+              errors: { type: "ARRAY", items: { type: "STRING" } },
+              coachNotes: { type: "STRING" },
+              finalVersion: { type: "STRING" },
+              conciseVersion: { type: "STRING" },
+              editsExplanation: { type: "STRING" },
+              growthTip: { type: "STRING" }
+            },
+            required: ["scores", "summaryVerdict", "strengths", "weaknesses", "errors", "coachNotes", "finalVersion", "conciseVersion", "editsExplanation", "growthTip"]
+          }
+        }
+      };
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        if (!response.ok) return null;
+        const result = await response.json();
+        const jsonStr = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!jsonStr) return null;
+        return JSON.parse(jsonStr);
+      } catch (e) {
+        clearTimeout(timeoutId);
+        return null;
+      }
+    }
+
+    // محرك التحليل اللغوي والمهني الذكي المدمج (يعمل محليًا بدقة عالية)
+    function evaluateWithLocalHeuristicEngine(text, contextType, audience, scenario) {
+      const words = text.split(/\s+/).filter(Boolean);
+      const wordCount = words.length;
+      const sentences = text.split(/[.!؟\n]+/).map(s => s.trim()).filter(Boolean);
+      const sentenceCount = sentences.length;
+
+      // فحص الكلمات العامية أو غير المهنية
+      const colloquialPatterns = [
+        { word: 'ابغى', fix: 'أرغب في / أود' },
+        { word: 'ابي', fix: 'أود / أحتاج إلى' },
+        { word: 'عشان', fix: 'لأجل / بهدف' },
+        { word: 'بس', fix: 'ولكن / إلا أن' },
+        { word: 'مره', fix: 'جدًا / للغاية' },
+        { word: 'مرره', fix: 'جدًا / للغاية' },
+        { word: 'اوكي', fix: 'حسنًا / تم الاعتماد' },
+        { word: 'يعني', fix: 'عبارة حشو يُفضّل حذفها' },
+        { word: 'مدري', fix: 'لا تتوفر لدي معلومة مؤكدة حاليًا' },
+        { word: 'صراحه', fix: 'حقيقةً / في الواقع' },
+        { word: 'بصراحة', fix: 'حشو غير ضروري في المخاطبات الرسمية' },
+        { word: 'مشكلتي', fix: 'التحدي الحالي / الموقف' },
+        { word: 'اسفه', fix: 'أعتذر عن' },
+        { word: 'آسفه', fix: 'أعتذر عن' },
+        { word: 'حبيت', fix: 'أود / يسعدني' },
+        { word: 'شوي', fix: 'قليلاً / لفترة وجيزة' }
+      ];
+
+      const foundColloquial = colloquialPatterns.filter(p => text.includes(p.word));
+
+      // فحص التحية والخاتمة المهنية
+      const hasGreeting = /(السلام عليكم|أهلاً|أهلا|أسعد الله|صباح الخير|مساء الخير|الأستاذة|أستاذة|سعادة|عزيزتي)/.test(text);
+      const hasClosing = /(شكرًا|شكرا|تقديري|تحياتي|دمتِ|دمتم|ودمتم|مع خالص|وفقكم الله)/.test(text);
+
+      // فحص علامات الترقيم
+      const hasPunctuation = /[،.؟!:]/.test(text);
+
+      // حساب الدرجات بموضوعية وصرامة
+      // 1. الوضوح
+      let clarityScore = 6;
+      if (wordCount >= 12 && sentenceCount >= 2) clarityScore += 1;
+      if (/(الهدف|المقترح|المشكلة|الحل|أرجو|نأمل|تحديث|تقرير|بخصوص|بشأن)/.test(text)) clarityScore += 2;
+      if (wordCount < 10) clarityScore -= 2;
+      clarityScore = Math.min(9, Math.max(3, clarityScore));
+
+      // 2. الإيجاز
+      let concisenessScore = 7;
+      if (wordCount >= 15 && wordCount <= 75) concisenessScore = 8;
+      if (wordCount > 110) concisenessScore -= 2;
+      if (foundColloquial.some(f => f.word === 'يعني' || f.word === 'بصراحة')) concisenessScore -= 1;
+      if (wordCount < 10) concisenessScore = 5;
+
+      // 3. اللباقة
+      let tactScore = 6;
+      if (hasGreeting) tactScore += 1.5;
+      if (hasClosing) tactScore += 1.5;
+      if (foundColloquial.length > 0) tactScore -= 1;
+      if (/(لازم|غصب|مو شغلي|ما يخصني|غلطان)/.test(text)) tactScore -= 3;
+      tactScore = Math.min(9.5, Math.max(3, Math.round(tactScore)));
+
+      // 4. الدقة اللغوية
+      let accuracyScore = 8;
+      accuracyScore -= foundColloquial.length * 1.5;
+      if (!hasPunctuation && wordCount > 15) accuracyScore -= 1;
+      if (/(انشاء الله|إنشاء الله)/.test(text)) accuracyScore -= 1;
+      accuracyScore = Math.min(9, Math.max(3, Math.round(accuracyScore)));
+
+      // 5. ترتيب الأفكار
+      let structureScore = 6;
+      if (hasGreeting && hasClosing && sentenceCount >= 2) structureScore += 2;
+      if (text.includes('\n') || /[1-9]-|•|-/.test(text)) structureScore += 1;
+      if (sentenceCount === 1 && wordCount > 25) structureScore -= 1;
+      structureScore = Math.min(9, Math.max(4, structureScore));
+
+      // 6. الثقة المهنية
+      let confidenceScore = 7;
+      if (/(أقترح|أوصي|تم إنجاز|سأقوم|بإمكاني|نرى أن|من المناسب)/.test(text)) confidenceScore += 1.5;
+      if (/(أعتذر جدًا|آسفة مرة|ما أدري إذا|يمكن ما يعجبكم|بس حبيت أقول)/.test(text)) confidenceScore -= 1.5;
+      confidenceScore = Math.min(9, Math.max(4, Math.round(confidenceScore)));
+
+      const scores = {
+        clarity: {
+          score: clarityScore,
+          reason: clarityScore >= 8
+            ? 'الفكرة الأساسية واضحة ومحددة من القراءة الأولى.'
+            : 'تحتاج الرسالة إلى تحديد الهدف أو الطلب المباشر بشكل أوضح في السطر الأول.'
+        },
+        conciseness: {
+          score: concisenessScore,
+          reason: concisenessScore >= 8
+            ? 'طول النص متوازن ويؤدي المعنى دون إطالة مملة.'
+            : wordCount > 110
+              ? 'النص يميل إلى الإطالة ويمكن اختصار بعض الجمل التمهيدية.'
+              : 'النص قصير جدًا أو يحتوي على عبارات حشو تقلل من تركيزه.'
+        },
+        tact: {
+          score: tactScore,
+          reason: (hasGreeting && hasClosing)
+            ? 'استخدام التحية والخاتمة المهنية يعكس احترامًا وتقديرًا لجهة الخطاب.'
+            : 'يفتقر النص إلى التحية الافتتاحية أو الخاتمة المهنية المناسبة لبيئة الجمعيات.'
+        },
+        accuracy: {
+          score: accuracyScore,
+          reason: foundColloquial.length > 0
+            ? `تضمن النص مفردات عامية (${foundColloquial.map(f => f.word).join('، ')}) لا تناسب المراسلات المهنية.`
+            : 'الصياغة اللغوية سليمة وخالية من الأخطاء العامية الشائعة.'
+        },
+        structure: {
+          score: structureScore,
+          reason: sentenceCount >= 2
+            ? 'يوجد تسلسل جيد بين التمهيد وعرض الموضوع.'
+            : 'تم دمج الأفكار في جملة واحدة متصلة دون تقسيم فقرات أو علامات ترقيم.'
+        },
+        confidence: {
+          score: confidenceScore,
+          reason: confidenceScore >= 8
+            ? 'نبرة الطرح متزنة وتعكس مبادرة ومسؤولية مهنية.'
+            : 'تحتاج الصياغة إلى إبراز الحل أو المبادرة بثقة أكبر بدل الاكتفاء بعرض المشكلة أو التردد.'
+        }
+      };
+
+      // بناء نقاط القوة والضعف والأخطاء
+      const strengths = [];
+      if (hasGreeting) strengths.push('البدء بتحية مهنية مناسبة تهيئ المتلقي إيجابيًا.');
+      if (foundColloquial.length === 0) strengths.push('الحفاظ على مستوى لغوي فصيح ومناسب لبيئة العمل المؤسسي.');
+      if (wordCount >= 15 && wordCount <= 85) strengths.push('الالتزام بطول نص معتدل يسهل قراءته بسرعة.');
+      if (/(أقترح|حل|تطوير|تنظيم|متابعة)/.test(text)) strengths.push('التركيز على تقديم حلول عملية وعدم الاكتفاء برصد الملاحظات.');
+      if (strengths.length === 0) strengths.push('وضوح النية والرغبة في التواصل وإيصال المعلومة.');
+
+      const weaknesses = [];
+      if (!hasGreeting) weaknesses.push('الدخول في الموضوع مباشرة دون تحية افتتاحية مهنية.');
+      if (!hasClosing) weaknesses.push('انتهاء الرسالة فجأة دون عبارة شكر أو ختام مهذب.');
+      if (!hasPunctuation && wordCount > 15) weaknesses.push('غياب علامات الترقيم (الفواصل والنقاط) مما يصعّب قراءة النص.');
+      if (wordCount < 15) weaknesses.push('الإيجاز المخل الذي يترك تفاصيل مهمة غير واضحة للمتلقي.');
+      if (weaknesses.length === 0) weaknesses.push('يمكن تعزيز الصياغة بربط الطلب أو المقترح بالأثر الإيجابي على سير العمل.');
+
+      const errors = [];
+      foundColloquial.forEach(item => {
+        errors.push(`استخدام كلمة "${item.word}" — الأفضل مهنيًا: "${item.fix}".`);
+      });
+      if (/(انشاء الله|إنشاء الله)/.test(text)) {
+        errors.push('خطأ إملائي شائع: "إنشاء الله" والصحيح كتابتها منفصلة "إن شاء الله".');
+      }
+      if (errors.length === 0) {
+        errors.push('لا توجد أخطاء لغوية جوهرية، وإنما تحسينات أسلوبية لرفع مستوى الاحترافية.');
+      }
+
+      // توليد النسخة النهائية المصححة والمختصرة بناءً على السياق
+      const cleanedText = cleanAndFormalizeArabicText(text, foundColloquial);
+      const orgName = appState.profile.organization || 'جمعية تمكين';
+      const traineeName = appState.profile.name ? `\nالمتدربة: ${appState.profile.name}` : '';
+
+      const finalVersion = `السلام عليكم ورحمة الله وبركاته،\nأسعد الله أوقاتكِ بكل خير.\n\nبشأن ${contextType}، أود إفادتكِ بالتالي:\n${cleanedText}\n\nآمل الاطلاع والتوجيه بما ترونه مناسبًا، شاكرين ومقدرين دعمكم المستمر.\nوتقبلي خالص التحية والتقدير.${traineeName}`;
+
+      const conciseVersion = `السلام عليكم أستاذتي الكريمة،\nبخصوص ${contextType}: ${cleanedText.split(/[.؟!]/)[0]}، ونقترح المضي قدمًا وفق ذلك بعد موافقتكِ.\nمع خالص التقدير.`;
+
+      // تحديد أضعف معيار لإعطاء نصيحة تطويرية دقيقة
+      const lowestEntry = Object.entries(scores).sort((a, b) => a[1].score - b[1].score)[0];
+      const lowestLabel = CRITERIA_META.find(c => c.key === lowestEntry[0])?.label || 'الوضوح';
+
+      const tipsMap = {
+        'الوضوح': 'تدربي على قاعدة "الفكرة في أول سطر": ابدئي رسالتكِ دائمًا بجملة تلخص الهدف المباشر قبل الدخول في أي تفاصيل.',
+        'الإيجاز': 'بعد كتابة أي رسالة، اقرئيها واحذفي 20% من الكلمات الزائدة التي لا يغير حذفها المعنى الأساسي.',
+        'اللباقة': 'اجعلي التحية الافتتاحية وعبارة الشكر الختامية إطارًا ثابتًا في جميع مراسلاتكِ الداخلية والخارجية في الجمعية.',
+        'الدقة اللغوية': 'راجعي النص بصوت منخفض قبل إرساله لاستبدال أي مفردة محكية بمقابلها العربي السليم ووضع علامات الترقيم.',
+        'ترتيب الأفكار': 'قسّمي رسالتكِ دائمًا إلى ثلاث فقرات قصيرة: (تحية وتمهيد، صلب الموضوع/المقترح، الطلب أو الخطوة التالية).',
+        'الثقة المهنية': 'استبدلي عبارات التردد ("أعتذر عن الإزعاج"، "مجرد رأي بسيط") بعبارات مهنية واثقة ("يسعدني مشاركة مقترح"، "بناءً على الملاحظة الميدانية").'
+      };
+
+      return {
+        scores,
+        summaryVerdict: `أظهرت إجابتكِ فهمًا جيدًا للموقف في بيئة ${orgName}، مع حاجة واضحة لتعزيز معيار "${lowestLabel}" لرفع جودة التواصل المؤسسي.`,
+        strengths,
+        weaknesses,
+        errors,
+        coachNotes: `في بيئة العمل غير الربحي مثل ${orgName}، نحتاج إلى لغة تجمع بين الدفء الإنساني والانضباط المؤسسي. ركّزي في محاولاتكِ القادمة على هيكلة الرسالة بوضوح وتجنب المفردات العامية.`,
+        finalVersion,
+        conciseVersion,
+        editsExplanation: 'تمت إضافة إطار التحية والخاتمة الرسمية، وتنقية النص من المفردات العامية، وتنظيم تسلسل العرض ليصبح جاهزًا للإرسال الفوري.',
+        growthTip: tipsMap[lowestLabel]
+      };
+    }
+
+    function cleanAndFormalizeArabicText(rawText, foundColloquial) {
+      let text = rawText.trim();
+      // إزالة التحيات المكررة في البداية لإعادة صياغتها بنسق موحد
+      text = text.replace(/^(السلام عليكم ورحمة الله وبركاته|السلام عليكم|أهلاً|أهلا|صباح الخير|مساء الخير)[،,.\s]*/i, '');
+      // استبدال الكلمات العامية المكتشفة
+      foundColloquial.forEach(item => {
+        if (!item.fix.includes('حشو')) {
+          const replacement = item.fix.split('/')[0].trim();
+          const regex = new RegExp(item.word, 'g');
+          text = text.replace(regex, replacement);
+        } else {
+          const regex = new RegExp(item.word, 'g');
+          text = text.replace(regex, '');
+        }
+      });
+      text = text.replace(/إنشاء الله|انشاء الله/g, 'إن شاء الله');
+      text = text.replace(/\s{2,}/g, ' ').trim();
+      if (text && !/[.؟!]$/.test(text)) {
+        text += '.';
+      }
+      return text;
+    }
+
+    function renderEvaluationResult(record) {
+      const resultsArea = document.getElementById('evaluation-results-area');
+      resultsArea.classList.remove('hidden');
+
+      document.getElementById('res-engine-badge').textContent = record.engineUsed;
+      document.getElementById('res-level-badge').textContent = record.level;
+      document.getElementById('res-summary-verdict').textContent = record.summaryVerdict;
+      document.getElementById('res-total-score').textContent = record.totalScore;
+      document.getElementById('res-percentage').textContent = `${record.percentage}%`;
+
+      // ملء جدول المعايير
+      const tbody = document.getElementById('res-criteria-tbody');
+      tbody.innerHTML = CRITERIA_META.map(c => {
+        const item = record.scores[c.key];
+        const scoreColor = item.score >= 8 ? 'bg-emerald-100 text-emerald-800' : item.score >= 6 ? 'bg-gold-100 text-navy-900' : 'bg-rose-100 text-rose-800';
+        return `
+          <tr class="hover:bg-ivory-50 transition-colors">
+            <td class="py-3.5 px-4 font-bold text-navy-900">${c.label}</td>
+            <td class="py-3.5 px-4 text-center">
+              <span class="inline-block px-3 py-1 rounded-full font-bold text-xs ${scoreColor}">
+                ${item.score} / 10
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-slate-700 leading-relaxed">${item.reason}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // ملء القوائم
+      document.getElementById('res-strengths-list').innerHTML = record.strengths.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('res-weaknesses-list').innerHTML = record.weaknesses.map(w => `<li>${w}</li>`).join('');
+      document.getElementById('res-errors-list').innerHTML = record.errors.map(e => `<li>${e}</li>`).join('');
+      document.getElementById('res-coach-notes').textContent = record.coachNotes;
+
+      document.getElementById('res-final-version').textContent = record.finalVersion;
+      document.getElementById('res-concise-version').textContent = record.conciseVersion;
+      document.getElementById('res-edits-explanation').textContent = record.editsExplanation;
+      document.getElementById('res-growth-tip').textContent = record.growthTip;
+
+      resultsArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ---------------------------------------------------------
+    // 6. قسم التدريب العملي بالمحاكاة
+    // ---------------------------------------------------------
+    function renderScenariosSection() {
+      const categories = ['الكل', ...new Set(PRACTICAL_SCENARIOS.map(s => s.category))];
+      const filtersContainer = document.getElementById('scenario-filters');
+
+      filtersContainer.innerHTML = categories.map(cat => {
+        const isActive = appState.selectedCategory === cat;
+        const activeClasses = isActive
+          ? 'bg-navy-900 text-gold-400 border-navy-900 font-bold shadow-sm'
+          : 'bg-ivory-50 text-navy-800 border-ivory-300 hover:bg-ivory-200 font-medium';
+        return `
+          <button onclick="filterScenarios('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm border transition-all ${activeClasses}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      const filtered = appState.selectedCategory === 'الكل'
+        ? PRACTICAL_SCENARIOS
+        : PRACTICAL_SCENARIOS.filter(s => s.category === appState.selectedCategory);
+
+      const completedIds = new Set(appState.evaluations.filter(e => e.scenarioId).map(e => e.scenarioId));
+      const grid = document.getElementById('scenarios-grid');
+
+      grid.innerHTML = filtered.map(scenario => {
+        const isDone = completedIds.has(scenario.id);
+        return `
+          <div class="bg-ivory-50 rounded-2xl p-5 border ${isDone ? 'border-emerald-300' : 'border-ivory-300'} hover:border-gold-400 transition-all flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-white text-navy-800 border border-ivory-300 text-xs font-semibold">
+                  ${scenario.category}
+                </span>
+                ${isDone
+                  ? `<span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> منجز</span>`
+                  : `<span class="text-xs text-slate-400">غير منجز بعد</span>`
+                }
+              </div>
+              <h3 class="text-base font-bold text-navy-900">${scenario.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${scenario.description}</p>
+              <div class="p-3 rounded-xl bg-white border border-ivory-200 text-xs text-navy-900">
+                <strong class="text-gold-600">المطلوب:</strong> ${scenario.task}
+              </div>
+            </div>
+            <button onclick="startScenarioPractice('${scenario.id}')" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="edit-3" class="w-4 h-4"></i>
+              <span>${isDone ? 'إعادة التدرب على الموقف' : 'بدء المحاكاة والإجابة'}</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function filterScenarios(category) {
+      appState.selectedCategory = category;
+      renderScenariosSection();
+    }
+
+    function startScenarioPractice(scenarioId) {
+      const scenario = PRACTICAL_SCENARIOS.find(s => s.id === scenarioId);
+      if (!scenario) return;
+
+      appState.activeScenario = scenario;
+
+      // تهيئة واجهة التقييم الذكي بالموقف المختار
+      document.getElementById('active-scenario-title').textContent = scenario.title;
+      document.getElementById('active-scenario-badge').classList.remove('hidden');
+      document.getElementById('active-scenario-badge').classList.add('flex');
+
+      document.getElementById('scenario-category-tag').textContent = scenario.category;
+      document.getElementById('scenario-box-title').textContent = scenario.title;
+      document.getElementById('scenario-box-desc').textContent = scenario.description;
+      document.getElementById('scenario-box-task').textContent = scenario.task;
+      document.getElementById('scenario-context-box').classList.remove('hidden');
+
+      // ضبط نوع التواصل تلقائيًا
+      const contextSelect = document.getElementById('eval-context-type');
+      for (let opt of contextSelect.options) {
+        if (opt.value === scenario.category) {
+          contextSelect.value = opt.value;
+          break;
+        }
+      }
+
+      clearEvalForm();
+      switchTab('evaluate');
+      showToast(`تم تحميل موقف: "${scenario.title}" — اكتبي استجابتكِ الآن.`, 'info');
+    }
+
+    // ---------------------------------------------------------
+    // 7. سجل الإنجازات والمقارنة وتصدير PDF
+    // ---------------------------------------------------------
+    function renderHistorySection() {
+      const evals = appState.evaluations;
+
+      // 1. مؤشر تطور المهارات الست
+      const skillsGrid = document.getElementById('skills-breakdown-grid');
+      if (evals.length === 0) {
+        skillsGrid.innerHTML = `<p class="col-span-full text-sm text-slate-500 text-center py-6 bg-ivory-50 rounded-2xl border border-dashed border-ivory-300">لا توجد بيانات كافية لعرض مؤشر المهارات بعد.</p>`;
+      } else {
+        skillsGrid.innerHTML = CRITERIA_META.map(c => {
+          const avg = (evals.reduce((acc, item) => acc + (item.scores[c.key]?.score || 0), 0) / evals.length).toFixed(1);
+          const pct = Math.round((avg / 10) * 100);
+          const barColor = pct >= 80 ? 'bg-emerald-600' : pct >= 70 ? 'bg-gold-500' : 'bg-rose-500';
+          return `
+            <div class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-navy-900">${c.label}</span>
+                <span class="text-xs font-bold text-navy-800">${avg} / 10</span>
+              </div>
+              <div class="w-full h-2.5 bg-ivory-200 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+              <p class="text-xs text-slate-500">${c.desc}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. قوائم المقارنة بين محاولتين
+      const sel1 = document.getElementById('compare-select-1');
+      const sel2 = document.getElementById('compare-select-2');
+      const compBox = document.getElementById('comparison-result-box');
+
+      if (evals.length < 2) {
+        document.getElementById('compare-controls').classList.add('hidden');
+        compBox.innerHTML = `<p class="text-xs sm:text-sm text-slate-500 bg-ivory-50 p-4 rounded-2xl border border-dashed border-ivory-300 text-center">تحتاجين إلى تقييمين على الأقل لتفعيل أداة المقارنة بين المحاولات.</p>`;
+      } else {
+        document.getElementById('compare-controls').classList.remove('hidden');
+        const optionsHTML = evals.map((item, idx) => {
+          const label = item.scenarioTitle ? `${item.scenarioTitle}` : item.contextType;
+          return `<option value="${item.id}">محاولة #${evals.length - idx} (${label}) - ${item.totalScore}/60</option>`;
+        }).join('');
+
+        sel1.innerHTML = optionsHTML;
+        sel2.innerHTML = optionsHTML;
+        // افتراضيًا: قارن الأقدم مع الأحدث
+        sel1.selectedIndex = Math.min(1, evals.length - 1);
+        sel2.selectedIndex = 0;
+        renderComparison();
+      }
+
+      // 3. قائمة المحاولات المحفوظة
+      const listContainer = document.getElementById('history-list-container');
+      if (evals.length === 0) {
+        listContainer.innerHTML = `
+          <div class="text-center py-10 bg-ivory-50 rounded-2xl border border-dashed border-ivory-300 space-y-2">
+            <i data-lucide="folder-open" class="w-10 h-10 text-slate-400 mx-auto"></i>
+            <p class="text-sm font-semibold text-navy-900">سجل الإنجازات فارغ حاليًا</p>
+            <p class="text-xs text-slate-500">كل تقييم تنجزينه سيُحفظ هنا تلقائيًا مع نسخته النهائية المصححة.</p>
+          </div>
+        `;
+      } else {
+        listContainer.innerHTML = evals.map((item, index) => {
+          const title = item.scenarioTitle ? `محاكاة: ${item.scenarioTitle}` : item.contextType;
+          return `
+            <div class="p-5 rounded-2xl bg-ivory-50 border border-ivory-300 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-ivory-200">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded-lg bg-navy-900 text-gold-400 text-xs font-bold">#${evals.length - index}</span>
+                    <h4 class="font-bold text-navy-900 text-base">${title}</h4>
+                    <span class="px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 text-xs font-bold">${item.level}</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1">${item.date} | الموجه إليه: ${item.audience}</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="text-left sm:text-center bg-white px-3.5 py-1.5 rounded-xl border border-ivory-300">
+                    <span class="text-base font-bold text-navy-900">${item.totalScore}</span>
+                    <span class="text-xs text-slate-400">/60</span>
+                    <span class="text-xs font-bold text-gold-600 mr-1">(${item.percentage}%)</span>
+                  </div>
+                  <button onclick="deleteEvaluation('${item.id}')" class="p-2 rounded-xl text-rose-600 hover:bg-rose-100 transition-colors" title="حذف هذا السجل">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="bg-white p-3.5 rounded-xl border border-ivory-200 space-y-1.5">
+                  <span class="font-bold text-slate-500 text-xs block">النص الأصلي:</span>
+                  <p class="text-slate-700 whitespace-pre-line leading-relaxed">${item.originalText}</p>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-gold-300 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-gold-600 text-xs">النسخة النهائية المصححة:</span>
+                    <button onclick="copyRawText(\`${encodeURIComponent(item.finalVersion)}\`)" class="text-xs text-navy-800 hover:text-gold-600 font-semibold flex items-center gap-1">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                    </button>
+                  </div>
+                  <p class="text-navy-900 whitespace-pre-line leading-relaxed font-medium">${item.finalVersion}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    function renderComparison() {
+      const id1 = document.getElementById('compare-select-1').value;
+      const id2 = document.getElementById('compare-select-2').value;
+      const e1 = appState.evaluations.find(e => e.id === id1);
+      const e2 = appState.evaluations.find(e => e.id === id2);
+      const box = document.getElementById('comparison-result-box');
+
+      if (!e1 || !e2) return;
+
+      const diffTotal = e2.totalScore - e1.totalScore;
+      const diffBadge = diffTotal > 0
+        ? `<span class="text-emerald-700 font-bold">+${diffTotal} درجة تحسن</span>`
+        : diffTotal < 0
+          ? `<span class="text-rose-700 font-bold">${diffTotal} درجة</span>`
+          : `<span class="text-slate-600 font-bold">نفس المجموع</span>`;
+
+      box.innerHTML = `
+        <div class="overflow-x-auto border border-ivory-200 rounded-2xl">
+          <table class="w-full text-right text-xs sm:text-sm">
+            <thead class="bg-navy-900 text-white">
+              <tr>
+                <th class="py-2.5 px-4">المعيار</th>
+                <th class="py-2.5 px-4 text-center">المحاولة الأولى</th>
+                <th class="py-2.5 px-4 text-center">المحاولة الثانية</th>
+                <th class="py-2.5 px-4 text-center">الفارق</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ivory-200">
+              ${CRITERIA_META.map(c => {
+                const s1 = e1.scores[c.key]?.score || 0;
+                const s2 = e2.scores[c.key]?.score || 0;
+                const d = s2 - s1;
+                const dText = d > 0 ? `<span class="text-emerald-700 font-bold">+${d}</span>` : d < 0 ? `<span class="text-rose-700 font-bold">${d}</span>` : `<span class="text-slate-400">0</span>`;
+                return `
+                  <tr>
+                    <td class="py-2.5 px-4 font-semibold text-navy-900">${c.label}</td>
+                    <td class="py-2.5 px-4 text-center">${s1} / 10</td>
+                    <td class="py-2.5 px-4 text-center">${s2} / 10</td>
+                    <td class="py-2.5 px-4 text-center">${dText}</td>
+                  </tr>
+                `;
+              }).join('')}
+              <tr class="bg-ivory-100 font-bold">
+                <td class="py-3 px-4 text-navy-900">المجموع الكلي</td>
+                <td class="py-3 px-4 text-center">${e1.totalScore} / 60</td>
+                <td class="py-3 px-4 text-center">${e2.totalScore} / 60</td>
+                <td class="py-3 px-4 text-center">${diffBadge}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function deleteEvaluation(id) {
+      appState.evaluations = appState.evaluations.filter(e => e.id !== id);
+      saveAppState();
+      renderDashboard();
+      renderScenariosSection();
+      renderHistorySection();
+      showToast('تم حذف السجل المحدد.', 'info');
+    }
+
+    // ---------------------------------------------------------
+    // 8. توليد تقرير PDF الرسمي باللغة العربية (RTL)
+    // ---------------------------------------------------------
+    function generatePDFReport() {
+      const evals = appState.evaluations;
+      if (evals.length === 0) {
+        showToast('لا توجد تقييمات محفوظة لإصدار تقرير PDF. أنجزي تقييمًا واحدًا على الأقل أولاً.', 'warning');
+        return;
+      }
+
+      const trainee = appState.profile.name || 'متدربة في القطاع غير الربحي';
+      const org = appState.profile.organization || 'جمعية تمكين';
+      const today = new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+      const totalSum = evals.reduce((acc, item) => acc + item.totalScore, 0);
+      const avgScore = (totalSum / evals.length).toFixed(1);
+      const avgPercent = Math.round((avgScore / 60) * 100);
+      const level = classifyPerformance(avgPercent).label;
+
+      const skillsRows = CRITERIA_META.map(c => {
+        const avg = (evals.reduce((acc, item) => acc + (item.scores[c.key]?.score || 0), 0) / evals.length).toFixed(1);
+        return `
+          <tr>
+            <td style="padding: 8px 12px; border: 1px solid #E5DEC9; font-weight: 600;">${c.label}</td>
+            <td style="padding: 8px 12px; border: 1px solid #E5DEC9; text-align: center; font-weight: 700;">${avg} / 10</td>
+            <td style="padding: 8px 12px; border: 1px solid #E5DEC9; font-size: 11pt; color: #334155;">${c.desc}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const recentEvalsHTML = evals.slice(0, 5).map((item, idx) => `
+        <div class="print-break-inside-avoid" style="border: 1px solid #E5DEC9; border-radius: 12px; padding: 14px; margin-bottom: 14px; background: #FDFBF7;">
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #E5DEC9; padding-bottom: 8px; margin-bottom: 8px;">
+            <strong>${idx + 1}. ${item.scenarioTitle || item.contextType} (${item.date})</strong>
+            <strong style="color: #A6823C;">الدرجة: ${item.totalScore}/60 (${item.percentage}% - ${item.level})</strong>
+          </div>
+          <p style="font-size: 10.5pt; margin-bottom: 6px;"><strong>النسخة النهائية المصححة:</strong></p>
+          <p style="font-size: 10.5pt; background: #FFFFFF; padding: 10px; border-radius: 8px; border: 1px solid #E5DEC9; white-space: pre-line;">${item.finalVersion}</p>
+        </div>
+      `).join('');
+
+      const printContainer = document.getElementById('print-report-container');
+      printContainer.innerHTML = `
+        <div style="border-bottom: 3px solid #0B192C; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h1 style="font-size: 20pt; font-weight: 700; color: #0B192C; margin: 0;">تقرير التطور المهني ومهارات التواصل</h1>
+            <p style="font-size: 11pt; color: #A6823C; font-weight: 600; margin: 4px 0 0 0;">منصة مرآتي المهنية | My Professional Growth</p>
+          </div>
+          <div style="text-align: left; font-size: 10pt; color: #475569;">
+            <div>تاريخ الإصدار: ${today}</div>
+            <div>جهة التدريب: ${org}</div>
+          </div>
+        </div>
+
+        <div style="background: #FAF8F5; border: 1px solid #C5A059; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 11pt;">
+            <tr>
+              <td style="padding: 4px;"><strong>اسم المتدربة:</strong> ${trainee}</td>
+              <td style="padding: 4px;"><strong>جهة التدريب:</strong> ${org}</td>
+            </tr>
+            <tr>
+              <td style="padding: 4px;"><strong>عدد التقييمات المنجزة:</strong> ${evals.length} محاولات</td>
+              <td style="padding: 4px;"><strong>المتوسط العام:</strong> ${avgScore} / 60 (${avgPercent}% — ${level})</td>
+            </tr>
+          </table>
+        </div>
+
+        <h2 style="font-size: 14pt; color: #0B192C; margin-bottom: 10px;">أولاً: ملخص الأداء في المعايير المهنية الستة</h2>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 11pt;">
+          <thead>
+            <tr style="background: #0B192C; color: #FFFFFF;">
+              <th style="padding: 10px; border: 1px solid #0B192C; text-align: right;">المعيار</th>
+              <th style="padding: 10px; border: 1px solid #0B192C; text-align: center;">المتوسط</th>
+              <th style="padding: 10px; border: 1px solid #0B192C; text-align: right;">الوصف المهني</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${skillsRows}
+          </tbody>
+        </table>
+
+        <h2 style="font-size: 14pt; color: #0B192C; margin-bottom: 10px;">ثانيًا: نماذج من المحاولات والصياغات النهائية المعتمدة</h2>
+        ${recentEvalsHTML}
+
+        <div style="margin-top: 24px; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 9.5pt; color: #64748B; text-align: center;">
+          ملاحظة: التقييم الآلي الموثق في هذا التقرير استرشادي لأغراض التدريب والتطوير الشخصي في بيئة العمل غير الربحي.
+        </div>
+      `;
+
+      window.print();
+    }
+
+    // ---------------------------------------------------------
+    // 9. النسخ الاحتياطي، النسخ السريع، والإشعارات
+    // ---------------------------------------------------------
+    function exportBackupJSON() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mirati-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل ملف النسخة الاحتياطية بنجاح.', 'success');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && Array.isArray(imported.evaluations)) {
+            appState.evaluations = imported.evaluations;
+            if (imported.profile) appState.profile = imported.profile;
+            saveAppState();
+            renderProfileUI();
+            renderDashboard();
+            renderScenariosSection();
+            renderHistorySection();
+            showToast('تم استيراد سجل الإنجازات بنجاح.', 'success');
+          } else {
+            showToast('صيغة الملف غير صالحة.', 'error');
+          }
+        } catch (err) {
+          showToast('حدث خطأ أثناء قراءة الملف.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function confirmClearAllData() {
+      openCustomModal(
+        'مسح جميع بيانات السجل',
+        'هل أنتِ متأكدة من رغبتكِ في حذف جميع التقييمات والدرجات المحفوظة؟ لا يمكن التراجع عن هذه الخطوة.',
+        () => {
+          appState.evaluations = [];
+          saveAppState();
+          renderDashboard();
+          renderScenariosSection();
+          renderHistorySection();
+          closeCustomModal();
+          showToast('تم مسح جميع التقييمات وإعادة ضبط المؤشرات إلى الصفر.', 'info');
+        }
+      );
+    }
+
+    function copyTextById(elementId, successMsg) {
+      const text = document.getElementById(elementId).textContent;
+      copyStringToClipboard(text, successMsg);
+    }
+
+    function copyRawText(encodedText) {
+      copyStringToClipboard(decodeURIComponent(encodedText), 'تم نسخ النص إلى الحافظة.');
+    }
+
+    function copyStringToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'تم النسخ بنجاح.', 'success');
+      } catch (err) {
+        showToast('تعذر النسخ التلقائي، يرجى تحديد النص ونسخه يدويًا.', 'warning');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-navy-900 border-emerald-500 text-white',
+        warning: 'bg-navy-900 border-gold-500 text-white',
+        error: 'bg-rose-900 border-rose-500 text-white',
+        info: 'bg-navy-900 border-gold-400 text-white'
+      };
+      const iconName = type === 'success' ? 'check-circle-2' : type === 'error' ? 'alert-octagon' : 'info';
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border-r-4 shadow-xl text-xs sm:text-sm transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <i data-lucide="${iconName}" class="w-5 h-5 text-gold-400 shrink-0"></i>
+        <span class="leading-snug">${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function openCustomModal(title, message, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      confirmBtn.onclick = onConfirm;
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>

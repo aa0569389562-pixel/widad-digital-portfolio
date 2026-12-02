@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مغامرات التعلم - منصة الأطفال التفاعلية</title>
+  <!-- استيراد Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- خط عربي مبهج ومقروء للأطفال -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fdfbfb 0%, #eef5ff 50%, #fff8eb 100%);
+      overflow-x: hidden;
+    }
+
+    /* حركات ناعمة ومبهجة للأطفال */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.5); }
+      50% { box-shadow: 0 0 22px 6px rgba(250, 204, 21, 0.7); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-gentle-shake {
+      animation: gentleShake 0.4s ease-in-out;
+    }
+
+    .animate-glow {
+      animation: pulseGlow 1.5s infinite;
+    }
+
+    /* أزرار ثلاثية الأبعاد لطيفة ومناسبة للمس */
+    .kid-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+    }
+    .kid-btn:active {
+      transform: translateY(3px) scale(0.98);
+    }
+
+    /* طبقة النجوم واللمعان فوق الشاشة */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+  <!-- لوحة رسم النجوم واللمعان الاحتفالي -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-sky-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- شعار المنصة -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center text-2xl shadow-md animate-float">
+          🌟
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black text-sky-700 leading-tight">نادي الأبطال الصغار</h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">تعلّم والعب مع المؤثرات التفاعلية</p>
+        </div>
+      </div>
+
+      <!-- النقاط وزر التحكم في المؤثرات الصوتية -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- عداد النجوم -->
+        <div class="bg-amber-50 border-2 border-amber-200 px-3.5 py-2 rounded-2xl flex items-center gap-2 shadow-sm">
+          <span class="text-xl">⭐</span>
+          <span class="font-extrabold text-amber-700 text-base sm:text-lg" id="score-display">0</span>
+        </div>
+
+        <!-- زر كتم / تفعيل المؤثرات الصوتية -->
+        <button
+          id="sound-toggle-btn"
+          type="button"
+          aria-label="التحكم في المؤثرات الصوتية"
+          class="kid-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base border-2 transition-colors shadow-sm bg-emerald-500 border-emerald-600 text-white hover:bg-emerald-600"
+        >
+          <span id="sound-icon" class="text-lg">🔊</span>
+          <span id="sound-label">المؤثرات مفعّلة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 flex flex-col gap-6">
+
+    <!-- شريط التنقل بين الأقسام التعليمية -->
+    <nav aria-label="الأقسام التعليمية" class="grid grid-cols-3 gap-2.5 sm:gap-4">
+      <button
+        type="button"
+        data-section="letters"
+        class="section-tab kid-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 p-3 sm:p-4 rounded-2xl font-extrabold text-sm sm:text-lg border-b-4 bg-sky-500 text-white border-sky-700 shadow-md"
+      >
+        <span class="text-2xl">🔤</span>
+        <span>الحروف والكلمات</span>
+      </button>
+
+      <button
+        type="button"
+        data-section="numbers"
+        class="section-tab kid-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 p-3 sm:p-4 rounded-2xl font-extrabold text-sm sm:text-lg border-b-4 bg-white text-slate-700 border-slate-200 hover:bg-amber-50 shadow-sm"
+      >
+        <span class="text-2xl">🔢</span>
+        <span>الأرقام والعد</span>
+      </button>
+
+      <button
+        type="button"
+        data-section="colors"
+        class="section-tab kid-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 p-3 sm:p-4 rounded-2xl font-extrabold text-sm sm:text-lg border-b-4 bg-white text-slate-700 border-slate-200 hover:bg-pink-50 shadow-sm"
+      >
+        <span class="text-2xl">🎨</span>
+        <span>الألوان والأشكال</span>
+      </button>
+    </nav>
+
+    <!-- بطاقة النشاط التفاعلي -->
+    <section id="activity-card" class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-2 border-sky-100 relative overflow-hidden">
+      <!-- شريط التقدم داخل القسم -->
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <span id="section-badge" class="px-3.5 py-1.5 rounded-xl bg-sky-100 text-sky-700 font-bold text-xs sm:text-sm">
+          قسم الحروف والكلمات
+        </span>
+        <div class="flex items-center gap-2 flex-1 max-w-xs">
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 33%"></div>
+          </div>
+          <span id="question-counter" class="text-xs sm:text-sm font-bold text-slate-500 whitespace-nowrap">1 / 3</span>
+        </div>
+      </div>
+
+      <!-- منطقة عرض السؤال -->
+      <div id="question-container" class="text-center py-4 sm:py-6">
+        <div id="visual-cue" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-4 rounded-3xl bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-100 flex items-center justify-center text-6xl sm:text-7xl shadow-inner animate-float">
+          🦁
+        </div>
+        <h2 id="question-text" class="text-2xl sm:text-3xl font-black text-slate-800 mb-2">
+          ما هو الحرف الأول لكلمة «أسد»؟
+        </h2>
+        <p id="question-hint" class="text-sm sm:text-base text-slate-500 font-medium">
+          اختر البطاقة الصحيحة من الأسفل
+        </p>
+      </div>
+
+      <!-- خيارات الإجابة -->
+      <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-4">
+        <!-- يتم توليد الأزرار برمجيًا -->
+      </div>
+
+      <!-- منطقة التغذية الراجعة والعبارات التشجيعية -->
+      <div id="feedback-banner" class="hidden mt-6 p-4 sm:p-5 rounded-2xl text-center font-extrabold text-lg sm:text-xl transition-all">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <span id="feedback-emoji" class="text-3xl">🎉</span>
+          <span id="feedback-message">أحسنت! إجابة رائعة!</span>
+        </div>
+      </div>
+
+      <!-- أزرار التحكم السفلية (السؤال التالي / إعادة التمرين) -->
+      <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <button
+          id="reset-section-btn"
+          type="button"
+          class="kid-btn px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm sm:text-base flex items-center gap-2"
+        >
+          <span>🔄</span>
+          <span>إعادة القسم</span>
+        </button>
+
+        <button
+          id="next-question-btn"
+          type="button"
+          class="kid-btn px-6 py-3 rounded-2xl bg-gradient-to-l from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-extrabold text-base sm:text-lg shadow-md flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none"
+        >
+          <span>السؤال التالي</span>
+          <span>⬅️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- لوحة اختبار المؤثرات الصوتية التفاعلية (للتأكد من عمل جميع الأصوات على الجوال والكمبيوتر) -->
+    <section class="bg-white/80 rounded-3xl p-4 sm:p-6 border-2 border-slate-200/80 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-700 flex items-center gap-2">
+          <span>🎛️</span>
+          <span>لوحة اختبار المؤثرات الصوتية (اضغط للتجربة الفورية)</span>
+        </h3>
+        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+          ملفات WAV حقيقية • بدون TTS • متوافقة مع الجوال والكمبيوتر
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <button type="button" data-test-sound="buttonClick" class="test-sound-btn kid-btn p-3 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-bold text-xs sm:text-sm flex flex-col items-center gap-1">
+          <span class="text-xl">🔘</span>
+          <span>نقرة زر ناعمة</span>
+        </button>
+
+        <button type="button" data-test-sound="sectionSwitch" class="test-sound-btn kid-btn p-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-bold text-xs sm:text-sm flex flex-col items-center gap-1">
+          <span class="text-xl">✨</span>
+          <span>انتقال بين الأقسام</span>
+        </button>
+
+        <button type="button" data-test-sound="optionSelect" class="test-sound-btn kid-btn p-3 rounded-2xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 font-bold text-xs sm:text-sm flex flex-col items-center gap-1">
+          <span class="text-xl">👆</span>
+          <span>اختيار إجابة</span>
+        </button>
+
+        <button type="button" data-test-sound="correctApplause" class="test-sound-btn kid-btn p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold text-xs sm:text-sm flex flex-col items-center gap-1">
+          <span class="text-xl">👏</span>
+          <span>تصفيق واحتفال</span>
+        </button>
+
+        <button type="button" data-test-sound="gentleRetry" class="test-sound-btn kid-btn col-span-2 sm:col-span-1 p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-bold text-xs sm:text-sm flex flex-col items-center gap-1">
+          <span class="text-xl">🔔</span>
+          <span>تنبيه لطيف</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. مولد ملفات WAV الحقيقية ونظام المؤثرات الصوتية التفاعلية (بدون أي TTS)
+     * ============================================================================
+     * يقوم هذا النظام بتوليد بيانات WAV حقيقية بصيغة PCM 16-bit في الذاكرة وتحويلها
+     * إلى Blob URLs وربطها بعناصر HTML5 <audio> حقيقية لضمان عملها الفوري على الجوال
+     * (iOS Safari / Android Chrome) والكمبيوتر، مع إمكانية استبدال أي مسار بملف MP3/WAV
+     * خارجي بسهولة تامة عبر كائن SOUND_SOURCES.
+     */
+    const SoundEngine = (() => {
+      let isEnabled = true;
+      let isUnlocked = false;
+      const audioElements = {};
+
+      // قراءة حالة كتم الصوت المحفوظة إن وجدت
+      try {
+        const savedPref = localStorage.getItem('kids_platform_sfx_enabled');
+        if (savedPref !== null) {
+          isEnabled = savedPref === 'true';
+        }
+      } catch (e) {
+        // تجاهل في حال تقييد التخزين المحلي
+      }
+
+      // دالة مساعدة لتغليف عينات الصوت الخام (Float32Array) داخل ملف WAV حقيقي
+      function encodeWavBlobUrl(samples, sampleRate = 22050) {
+        const buffer = new ArrayBuffer(44 + samples.length * 2);
+        const view = new DataView(buffer);
+
+        const writeString = (offset, str) => {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
+          }
+        };
+
+        writeString(0, 'RIFF');
+        view.setUint32(4, 36 + samples.length * 2, true);
+        writeString(8, 'WAVE');
+        writeString(12, 'fmt ');
+        view.setUint32(16, 16, true); // حجم مقطع PCM
+        view.setUint16(20, 1, true);  // صيغة PCM غير مضغوطة
+        view.setUint16(22, 1, true);  // قناة أحادية (Mono)
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeString(36, 'data');
+        view.setUint32(40, samples.length * 2, true);
+
+        let offset = 44;
+        for (let i = 0; i < samples.length; i++) {
+          const s = Math.max(-1, Math.min(1, samples[i]));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          offset += 2;
+        }
+
+        const blob = new Blob([view], { type: 'audio/wav' });
+        return URL.createObjectURL(blob);
+      }
+
+      // 1) توليد صوت نقرة ناعمة ولطيفة للأزرار (button_click.wav)
+      function createSoftButtonClickWav() {
+        const sr = 22050;
+        const duration = 0.085;
+        const len = Math.floor(sr * duration);
+        const samples = new Float32Array(len);
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const env = Math.exp(-t * 48) * Math.sin(Math.min(1, t * 200) * Math.PI * 0.5);
+          const freq = 620 + 240 * Math.exp(-t * 40);
+          samples[i] = Math.sin(2 * Math.PI * freq * t) * env * 0.45;
+        }
+        return encodeWavBlobUrl(samples, sr);
+      }
+
+      // 2) توليد صوت مختلف ولطيف عند الانتقال بين الأقسام (section_switch.wav)
+      function createSectionSwitchWav() {
+        const sr = 22050;
+        const duration = 0.24;
+        const len = Math.floor(sr * duration);
+        const samples = new Float32Array(len);
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          // نغمتان صاعدتان ناعمتان (C5 -> G5)
+          const note1 = Math.sin(2 * Math.PI * 523.25 * t) * Math.exp(-t * 14) * (t < 0.12 ? 1 : 0.3);
+          const t2 = Math.max(0, t - 0.08);
+          const note2 = t >= 0.08 ? Math.sin(2 * Math.PI * 783.99 * t2) * Math.exp(-t2 * 12) : 0;
+          samples[i] = (note1 * 0.32 + note2 * 0.36);
+        }
+        return encodeWavBlobUrl(samples, sr);
+      }
+
+      // 3) توليد صوت خفيف عند اختيار إجابة (option_select.wav)
+      function createOptionSelectWav() {
+        const sr = 22050;
+        const duration = 0.11;
+        const len = Math.floor(sr * duration);
+        const samples = new Float32Array(len);
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const env = Math.exp(-t * 32) * Math.sin(Math.min(1, t * 180) * Math.PI * 0.5);
+          const tone = Math.sin(2 * Math.PI * 740 * t) + 0.3 * Math.sin(2 * Math.PI * 1110 * t);
+          samples[i] = tone * env * 0.32;
+        }
+        return encodeWavBlobUrl(samples, sr);
+      }
+
+      // 4) توليد صوت تصفيق أطفال لطيف ومؤثر احتفالي قصير ومبهج (correct_applause.wav)
+      function createCorrectApplauseWav() {
+        const sr = 22050;
+        const duration = 1.35;
+        const len = Math.floor(sr * duration);
+        const samples = new Float32Array(len);
+
+        // توليف إيقاعات تصفيق متعددة متداخلة تشبه تصفيق مجموعة أطفال لطيف
+        const clapTimes = [
+          0.02, 0.07, 0.11, 0.16, 0.21, 0.25, 0.30, 0.35, 0.40, 0.45,
+          0.51, 0.56, 0.62, 0.68, 0.74, 0.80, 0.87, 0.94, 1.02, 1.10
+        ];
+
+        // مولد ضوضاء ناعمة مرشحة للتصفيق
+        let prevNoise = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const white = (Math.random() * 2 - 1);
+          // مرشح تمرير نطاقي بسيط لجعل التصفيق دافئًا وغير حاد
+          const filteredNoise = 0.65 * white + 0.35 * prevNoise;
+          prevNoise = filteredNoise;
+
+          let clapSum = 0;
+          for (let c = 0; c < clapTimes.length; c++) {
+            const dt = t - clapTimes[c];
+            if (dt >= 0 && dt < 0.09) {
+              const burstEnv = Math.exp(-dt * 48) * Math.sin(Math.min(1, dt * 300) * Math.PI * 0.5);
+              clapSum += filteredNoise * burstEnv;
+            }
+          }
+
+          // تلاشي عام للتصفيق
+          const globalClapEnv = Math.sin(Math.min(1, t / 0.15) * Math.PI * 0.5) * Math.exp(-Math.max(0, t - 0.55) * 2.4);
+          let signal = clapSum * globalClapEnv * 0.26;
+
+          // إضافة نغمة احتفالية قصيرة ومبهجة (Arpeggio: C5 - E5 - G5 - C6)
+          const notes = [
+            { freq: 523.25, start: 0.00, dur: 0.35 },
+            { freq: 659.25, start: 0.11, dur: 0.38 },
+            { freq: 783.99, start: 0.22, dur: 0.42 },
+            { freq: 1046.50, start: 0.34, dur: 0.65 }
+          ];
+
+          for (let n = 0; n < notes.length; n++) {
+            const nt = t - notes[n].start;
+            if (nt >= 0 && nt < notes[n].dur) {
+              const nEnv = Math.exp(-nt * 5.2) * Math.sin(Math.min(1, nt * 120) * Math.PI * 0.5);
+              const chime = Math.sin(2 * Math.PI * notes[n].freq * nt) +
+                            0.25 * Math.sin(2 * Math.PI * notes[n].freq * 2 * nt);
+              signal += chime * nEnv * 0.18;
+            }
+          }
+
+          samples[i] = Math.max(-0.95, Math.min(0.95, signal));
+        }
+        return encodeWavBlobUrl(samples, sr);
+      }
+
+      // 5) توليد صوت تنبيه خفيف ولطيف غير مزعج عند الإجابة الخاطئة (gentle_retry.wav)
+      function createGentleRetryWav() {
+        const sr = 22050;
+        const duration = 0.36;
+        const len = Math.floor(sr * duration);
+        const samples = new Float32Array(len);
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          // نغمتان دافئتان ولطيفتان (E4 -> D4) بدون أي صوت حاد أو محبط
+          const env1 = Math.exp(-t * 10) * Math.sin(Math.min(1, t * 80) * Math.PI * 0.5);
+          const n1 = Math.sin(2 * Math.PI * 329.63 * t) * env1 * (t < 0.18 ? 1 : 0.25);
+
+          const t2 = Math.max(0, t - 0.15);
+          const env2 = t >= 0.15 ? Math.exp(-t2 * 9) * Math.sin(Math.min(1, t2 * 80) * Math.PI * 0.5) : 0;
+          const n2 = Math.sin(2 * Math.PI * 293.66 * t2) * env2;
+
+          samples[i] = (n1 * 0.28 + n2 * 0.28);
+        }
+        return encodeWavBlobUrl(samples, sr);
+      }
+
+      // مصادر الملفات الصوتية الحقيقية (يمكن استبدال أي رابط هنا بمسار ملف MP3/WAV خارجي مثل 'assets/audio/applause.mp3')
+      const SOUND_SOURCES = {
+        buttonClick: createSoftButtonClickWav(),
+        sectionSwitch: createSectionSwitchWav(),
+        optionSelect: createOptionSelectWav(),
+        correctApplause: createCorrectApplauseWav(),
+        gentleRetry: createGentleRetryWav()
+      };
+
+      // تهيئة عناصر HTML5 <audio> الحقيقية لكل مؤثر صوتي
+      Object.keys(SOUND_SOURCES).forEach((key) => {
+        const audio = new Audio();
+        audio.src = SOUND_SOURCES[key];
+        audio.preload = 'auto';
+        audio.volume = key === 'correctApplause' ? 0.9 : 0.75;
+        audioElements[key] = audio;
+      });
+
+      // تهيئة الصوت على متصفحات الجوال عند أول لمسة من الطفل
+      function unlockOnFirstInteraction() {
+        if (isUnlocked) return;
+        isUnlocked = true;
+        Object.values(audioElements).forEach((audio) => {
+          try {
+            audio.load();
+          } catch (e) {}
+        });
+      }
+
+      // تشغيل المؤثر الصوتي المطلوب مع منع التداخل
+      function play(soundName) {
+        unlockOnFirstInteraction();
+        if (!isEnabled) return;
+
+        const targetAudio = audioElements[soundName];
+        if (!targetAudio) return;
+
+        try {
+          // إيقاف المؤثر السابق إذا كان قيد التشغيل لمنع التراكب المزعج
+          if (soundName === 'correctApplause' || soundName === 'gentleRetry') {
+            Object.keys(audioElements).forEach((k) => {
+              if (k !== soundName && !audioElements[k].paused) {
+                audioElements[k].pause();
+                audioElements[k].currentTime = 0;
+              }
+            });
+          }
+
+          targetAudio.pause();
+          targetAudio.currentTime = 0;
+          const playPromise = targetAudio.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              // معالجة هادئة لقيود المتصفح في حال عدم وجود تفاعل كافٍ
+            });
+          }
+        } catch (err) {
+          // تجنب توقف الواجهة تحت أي ظرف
+        }
+      }
+
+      function toggle() {
+        isEnabled = !isEnabled;
+        try {
+          localStorage.setItem('kids_platform_sfx_enabled', String(isEnabled));
+        } catch (e) {}
+
+        // إذا تم إيقاف الصوت، أوقف أي مؤثر يعمل حاليًا
+        if (!isEnabled) {
+          Object.values(audioElements).forEach((audio) => {
+            audio.pause();
+            audio.currentTime = 0;
+          });
+        } else {
+          // تشغيل نقرة تأكيد لطيفة عند التفعيل
+          play('buttonClick');
+        }
+        return isEnabled;
+      }
+
+      function getStatus() {
+        return isEnabled;
+      }
+
+      return {
+        play,
+        toggle,
+        getStatus
+      };
+    })();
+
+    /**
+     * ============================================================================
+     * 2. محرك النجوم المتحركة واللمعان الاحتفالي على الشاشة (Canvas Sparkles & Stars)
+     * ============================================================================
+     */
+    const CelebrationFX = (() => {
+      const canvas = document.getElementById('celebration-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animationFrameId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const colors = ['#FACC15', '#FB923C', '#38BDF8', '#4ADE80', '#F472B6', '#A78BFA'];
+
+      function drawStar(cx, cy, spikes, outerRadius, innerRadius, rotation, color, alpha) {
+        let rot = (Math.PI / 2) * 3 + rotation;
+        let x = cx;
+        let y = cy;
+        const step = Math.PI / spikes;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - outerRadius);
+        for (let i = 0; i < spikes; i++) {
+          x = cx + Math.cos(rot) * outerRadius;
+          y = cy + Math.sin(rot) * outerRadius;
+          ctx.lineTo(x, y);
+          rot += step;
+
+          x = cx + Math.cos(rot) * innerRadius;
+          y = cy + Math.sin(rot) * innerRadius;
+          ctx.lineTo(x, y);
+          rot += step;
+        }
+        ctx.lineTo(cx, cy - outerRadius);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function launch() {
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height * 0.42;
+
+        for (let i = 0; i < 55; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 8.5;
+          particles.push({
+            x: centerX + (Math.random() - 0.5) * 120,
+            y: centerY + (Math.random() - 0.5) * 60,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.5,
+            gravity: 0.18,
+            size: 7 + Math.random() * 9,
+            rotation: Math.random() * Math.PI,
+            vRot: (Math.random() - 0.5) * 0.15,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.008,
+            isStar: Math.random() > 0.25
+          });
+        }
+
+        if (!animationFrameId) {
+          renderLoop();
+        }
+      }
+
+      function renderLoop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rotation += p.vRot;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          if (p.isStar) {
+            drawStar(p.x, p.y, 5, p.size, p.size * 0.45, p.rotation, p.color, p.alpha);
+          } else {
+            // لمعان دائري متلألئ
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = '#FFF';
+            ctx.shadowBlur = 12;
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        if (particles.length > 0) {
+          animationFrameId = requestAnimationFrame(renderLoop);
+        } else {
+          animationFrameId = null;
+        }
+      }
+
+      return { launch };
+    })();
+
+    /**
+     * ============================================================================
+     * 3. بيانات الأنشطة التعليمية والعبارات التشجيعية
+     * ============================================================================
+     */
+    const ENCOURAGING_PHRASES = [
+      'أحسنت! إجابة رائعة!',
+      'ممتاز يا بطل!',
+      'رائع جدًا! ذكاء مذهل!',
+      'أبدعت يا نجم! استمر!'
+    ];
+
+    const RETRY_PHRASE = 'حاول مرة أخرى، أنت تستطيع!';
+
+    const SECTIONS_DATA = {
+      letters: {
+        title: 'قسم الحروف والكلمات',
+        badgeClass: 'bg-sky-100 text-sky-700',
+        questions: [
+          {
+            visual: '🦁',
+            question: 'ما هو الحرف الأول لكلمة «أسد»؟',
+            hint: 'انظر إلى الصورة واختر الحرف الصحيح',
+            options: ['أ', 'ب', 'ت'],
+            correctIndex: 0
+          },
+          {
+            visual: '🍎',
+            question: 'ما هو الحرف الأول لكلمة «تفاحة»؟',
+            hint: 'فاكهة لذيذة تبدأ بحرف...',
+            options: ['س', 'ت', 'ج'],
+            correctIndex: 1
+          },
+          {
+            visual: '🐟',
+            question: 'ما هو الحرف الأول لكلمة «سمكة»؟',
+            hint: 'تسبح في البحر وتبدأ بحرف...',
+            options: ['م', 'ك', 'س'],
+            correctIndex: 2
+          }
+        ]
+      },
+      numbers: {
+        title: 'قسم الأرقام والعد',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        questions: [
+          {
+            visual: '🍓🍓🍓',
+            question: 'كم حبة فراولة تظهر في الصورة؟',
+            hint: 'قم بعدّ حبات الفراولة اللذيذة',
+            options: ['2', '3', '5'],
+            correctIndex: 1
+          },
+          {
+            visual: '⭐⭐⭐⭐⭐',
+            question: 'كم نجمة لامعة أمامك؟',
+            hint: 'عدّ النجوم الذهبية واحدًا تلو الآخر',
+            options: ['5', '4', '6'],
+            correctIndex: 0
+          },
+          {
+            visual: '🚗🚗',
+            question: 'كم سيارة في السباق؟',
+            hint: 'عدّ السيارات السريعة',
+            options: ['1', '4', '2'],
+            correctIndex: 2
+          }
+        ]
+      },
+      colors: {
+        title: 'قسم الألوان والأشكال',
+        badgeClass: 'bg-pink-100 text-pink-700',
+        questions: [
+          {
+            visual: '🍌',
+            question: 'ما هو لون الموزة؟',
+            hint: 'لون مشرق يشبه الشمس',
+            options: ['أزرق', 'أصفر', 'أخضر'],
+            correctIndex: 1
+          },
+          {
+            visual: '🐸',
+            question: 'ما هو لون الضفدع اللطيف؟',
+            hint: 'لون أوراق الأشجار الجميلة',
+            options: ['أخضر', 'أحمر', 'بنفسجي'],
+            correctIndex: 0
+          },
+          {
+            visual: '⚽',
+            question: 'ما هو شكل كرة القدم؟',
+            hint: 'تتدحرج بسهولة على الأرض',
+            options: ['مربع', 'مثلث', 'دائري'],
+            correctIndex: 2
+          }
+        ]
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 4. إدارة حالة المنصة والتفاعل مع الطفل
+     * ============================================================================
+     */
+    const state = {
+      currentSection: 'letters',
+      questionIndex: 0,
+      score: 0,
+      answeredCorrectly: false
+    };
+
+    // عناصر الواجهة
+    const scoreDisplay = document.getElementById('score-display');
+    const soundToggleBtn = document.getElementById('sound-toggle-btn');
+    const soundIcon = document.getElementById('sound-icon');
+    const soundLabel = document.getElementById('sound-label');
+    const sectionTabs = document.querySelectorAll('.section-tab');
+    const sectionBadge = document.getElementById('section-badge');
+    const progressBar = document.getElementById('progress-bar');
+    const questionCounter = document.getElementById('question-counter');
+    const visualCue = document.getElementById('visual-cue');
+    const questionText = document.getElementById('question-text');
+    const questionHint = document.getElementById('question-hint');
+    const optionsGrid = document.getElementById('options-grid');
+    const feedbackBanner = document.getElementById('feedback-banner');
+    const feedbackEmoji = document.getElementById('feedback-emoji');
+    const feedbackMessage = document.getElementById('feedback-message');
+    const nextQuestionBtn = document.getElementById('next-question-btn');
+    const resetSectionBtn = document.getElementById('reset-section-btn');
+
+    // تحديث مظهر زر الصوت حسب الحالة
+    function updateSoundButtonUI() {
+      const enabled = SoundEngine.getStatus();
+      if (enabled) {
+        soundToggleBtn.className = 'kid-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base border-2 transition-colors shadow-sm bg-emerald-500 border-emerald-600 text-white hover:bg-emerald-600';
+        soundIcon.textContent = '🔊';
+        soundLabel.textContent = 'المؤثرات مفعّلة';
+      } else {
+        soundToggleBtn.className = 'kid-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base border-2 transition-colors shadow-sm bg-slate-200 border-slate-300 text-slate-600 hover:bg-slate-300';
+        soundIcon.textContent = '🔇';
+        soundLabel.textContent = 'المؤثرات مكتومة';
+      }
+    }
+
+    // تحديث تبويب القسم النشط
+    function updateTabsUI() {
+      sectionTabs.forEach((tab) => {
+        const isCurrent = tab.dataset.section === state.currentSection;
+        if (isCurrent) {
+          tab.className = 'section-tab kid-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 p-3 sm:p-4 rounded-2xl font-extrabold text-sm sm:text-lg border-b-4 bg-sky-500 text-white border-sky-700 shadow-md';
+        } else {
+          tab.className = 'section-tab kid-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 p-3 sm:p-4 rounded-2xl font-extrabold text-sm sm:text-lg border-b-4 bg-white text-slate-700 border-slate-200 hover:bg-sky-50 shadow-sm';
+        }
+      });
+    }
+
+    // عرض السؤال الحالي
+    function renderQuestion() {
+      const section = SECTIONS_DATA[state.currentSection];
+      const qData = section.questions[state.questionIndex];
+      state.answeredCorrectly = false;
+
+      // تحديث الترويسة وشريط التقدم
+      sectionBadge.textContent = section.title;
+      sectionBadge.className = `px-3.5 py-1.5 rounded-xl font-bold text-xs sm:text-sm ${section.badgeClass}`;
+
+      const total = section.questions.length;
+      const currentNum = state.questionIndex + 1;
+      questionCounter.textContent = `${currentNum} / ${total}`;
+      progressBar.style.width = `${(currentNum / total) * 100}%`;
+
+      // تحديث محتوى السؤال
+      visualCue.textContent = qData.visual;
+      questionText.textContent = qData.question;
+      questionHint.textContent = qData.hint;
+
+      // إخفاء رسالة التغذية الراجعة وتعطيل زر التالي حتى يجيب الطفل
+      feedbackBanner.classList.add('hidden');
+      nextQuestionBtn.disabled = true;
+
+      // بناء أزرار الخيارات
+      optionsGrid.innerHTML = '';
+      qData.options.forEach((optionText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn kid-btn p-4 sm:p-5 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-b-4 border-sky-200 text-slate-800 font-black text-2xl sm:text-3xl shadow-sm flex items-center justify-center gap-2';
+        btn.textContent = optionText;
+
+        btn.addEventListener('click', () => handleOptionClick(idx, btn));
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    // معالجة اختيار الطفل لإحدى الإجابات
+    function handleOptionClick(selectedIndex, buttonEl) {
+      if (state.answeredCorrectly) return;
+
+      // 1) تشغيل صوت خفيف عند اختيار الإجابة أولاً
+      SoundEngine.play('optionSelect');
+
+      const section = SECTIONS_DATA[state.currentSection];
+      const qData = section.questions[state.questionIndex];
+      const isCorrect = selectedIndex === qData.correctIndex;
+
+      if (isCorrect) {
+        state.answeredCorrectly = true;
+        state.score += 10;
+        scoreDisplay.textContent = state.score;
+
+        // تمييز الزر الصحيح
+        buttonEl.className = 'option-btn kid-btn p-4 sm:p-5 rounded-2xl bg-emerald-500 border-2 border-b-4 border-emerald-700 text-white font-black text-2xl sm:text-3xl shadow-md animate-glow flex items-center justify-center gap-2';
+        buttonEl.innerHTML = `<span>${qData.options[selectedIndex]}</span><span class="text-2xl">✅</span>`;
+
+        // تعطيل بقية الأزرار
+        document.querySelectorAll('.option-btn').forEach((b) => {
+          b.disabled = true;
+        });
+
+        // اختيار عبارة تشجيعية عشوائية
+        const randomPhrase = ENCOURAGING_PHRASES[Math.floor(Math.random() * ENCOURAGING_PHRASES.length)];
+        feedbackEmoji.textContent = '🌟👏';
+        feedbackMessage.textContent = randomPhrase;
+        feedbackBanner.className = 'mt-6 p-4 sm:p-5 rounded-2xl text-center font-extrabold text-lg sm:text-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-800 animate-pop';
+        feedbackBanner.classList.remove('hidden');
+
+        // تفعيل زر السؤال التالي
+        nextQuestionBtn.disabled = false;
+
+        // تشغيل صوت التصفيق والاحتفال + إطلاق النجوم واللمعان
+        setTimeout(() => {
+          SoundEngine.play('correctApplause');
+          CelebrationFX.launch();
+        }, 90);
+
+      } else {
+        // الإجابة الخاطئة: تنبيه لطيف وعبارة مشجعة دون إحباط
+        buttonEl.className = 'option-btn kid-btn p-4 sm:p-5 rounded-2xl bg-amber-100 border-2 border-b-4 border-amber-300 text-amber-900 font-black text-2xl sm:text-3xl animate-gentle-shake flex items-center justify-center gap-2';
+
+        feedbackEmoji.textContent = '💪✨';
+        feedbackMessage.textContent = RETRY_PHRASE;
+        feedbackBanner.className = 'mt-6 p-4 sm:p-5 rounded-2xl text-center font-extrabold text-lg sm:text-xl bg-amber-50 border-2 border-amber-300 text-amber-800 animate-pop';
+        feedbackBanner.classList.remove('hidden');
+
+        setTimeout(() => {
+          SoundEngine.play('gentleRetry');
+        }, 90);
+      }
+    }
+
+    // مستمعو الأحداث للأزرار
+    soundToggleBtn.addEventListener('click', () => {
+      SoundEngine.toggle();
+      updateSoundButtonUI();
+    });
+
+    sectionTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetSection = tab.dataset.section;
+        if (targetSection === state.currentSection) {
+          SoundEngine.play('buttonClick');
+          return;
+        }
+        state.currentSection = targetSection;
+        state.questionIndex = 0;
+        SoundEngine.play('sectionSwitch');
+        updateTabsUI();
+        renderQuestion();
+      });
+    });
+
+    nextQuestionBtn.addEventListener('click', () => {
+      SoundEngine.play('buttonClick');
+      const section = SECTIONS_DATA[state.currentSection];
+      if (state.questionIndex + 1 < section.questions.length) {
+        state.questionIndex += 1;
+      } else {
+        // الانتقال تلقائيًا للقسم التالي عند إنهاء جميع أسئلة القسم الحالي
+        const keys = Object.keys(SECTIONS_DATA);
+        const nextSecIndex = (keys.indexOf(state.currentSection) + 1) % keys.length;
+        state.currentSection = keys[nextSecIndex];
+        state.questionIndex = 0;
+        SoundEngine.play('sectionSwitch');
+        updateTabsUI();
+      }
+      renderQuestion();
+    });
+
+    resetSectionBtn.addEventListener('click', () => {
+      SoundEngine.play('buttonClick');
+      state.questionIndex = 0;
+      renderQuestion();
+    });
+
+    // أزرار لوحة اختبار المؤثرات الصوتية
+    document.querySelectorAll('.test-sound-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const soundKey = btn.dataset.testSound;
+        SoundEngine.play(soundKey);
+        if (soundKey === 'correctApplause') {
+          CelebrationFX.launch();
+        }
+      });
+    });
+
+    // تهيئة العرض الأولي عند فتح الصفحة (بدون تشغيل أي صوت تلقائيًا)
+    updateSoundButtonUI();
+    updateTabsUI();
+    renderQuestion();
+  </script>
+</body>
+</html>

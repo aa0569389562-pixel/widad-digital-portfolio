@@ -1,0 +1,2633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>فرصتي المهنية | MY CAREER PATH — مساعدك الذكي للمسار والتوظيف</title>
+
+  <!-- خطوط عربية واضحة ومريحة للعين -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            beige: {
+              50: '#F9F6F2',
+              100: '#F3EEE8',
+              200: '#E8DFD5',
+              300: '#D8C9B8',
+            },
+            mauve: {
+              50: '#F7F4F9',
+              100: '#ECE5F2',
+              200: '#D8CCE3',
+              300: '#BFAED0',
+              400: '#A189B7',
+              500: '#84699C',
+              600: '#6D5384',
+              700: '#56406A',
+              800: '#413050',
+              900: '#2E213A',
+            }
+          },
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', '"Tajawal"', 'sans-serif'],
+            display: ['"Tajawal"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 6px 24px -4px rgba(86, 64, 106, 0.08)',
+            'card': '0 2px 14px -2px rgba(109, 83, 132, 0.07)',
+            'float': '0 14px 36px -6px rgba(46, 33, 58, 0.18)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #FAF8F5;
+      color: #2E213A;
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EEE8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8CCE3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #84699C;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-mauve-900 min-h-screen flex flex-col lg:flex-row selection:bg-mauve-200 selection:text-mauve-900">
+
+  <!-- ==================== الشريط الجانبي للكمبيوتر ==================== -->
+  <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-beige-100/95 border-l border-beige-200 z-30">
+    <div class="p-6 border-b border-beige-200">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-mauve-500 to-mauve-800 flex items-center justify-center text-white shadow-soft shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-lg text-mauve-900 leading-tight">فرصتي المهنية</h1>
+          <p class="text-[11px] font-medium text-mauve-600 tracking-wide">MY CAREER PATH</p>
+        </div>
+      </div>
+    </div>
+
+    <nav id="desktop-nav" class="flex-1 px-3.5 py-4 space-y-1 overflow-y-auto"></nav>
+
+    <div class="p-4 m-3.5 rounded-2xl bg-ivory border border-beige-200 shadow-card space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold text-mauve-800 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          تخزين محلي نشط
+        </span>
+        <button onclick="openBackupModal()" class="text-[11px] font-semibold text-mauve-600 hover:text-mauve-900 underline">
+          نسخة احتياطية
+        </button>
+      </div>
+      <p id="ai-status-badge" class="text-[10px] text-stone-500 leading-relaxed"></p>
+    </div>
+  </aside>
+
+  <!-- ==================== الهيدر العلوي للجوال والتابلت ==================== -->
+  <header class="lg:hidden sticky top-0 z-30 bg-ivory/95 backdrop-blur-md border-b border-beige-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-mauve-500 to-mauve-800 flex items-center justify-center text-white shadow-xs">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-display font-bold text-base text-mauve-900 leading-none">فرصتي المهنية</h1>
+        <p class="text-[10px] text-mauve-600 mt-0.5">MY CAREER PATH • مكة المكرمة</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="switchTab('reminders')" class="relative p-2.5 rounded-xl bg-beige-100 text-mauve-800 hover:bg-mauve-100 transition" aria-label="التذكيرات">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg>
+        <span id="mobile-rem-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
+      </button>
+      <button onclick="openBackupModal()" class="p-2.5 rounded-xl bg-beige-100 text-mauve-800 hover:bg-mauve-100 transition" aria-label="النسخ الاحتياطي والبيانات">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582 4 8 4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== المحتوى الرئيسي ==================== -->
+  <main class="flex-1 lg:mr-72 pb-24 lg:pb-10">
+    <!-- شريط علوي للكمبيوتر -->
+    <div class="hidden lg:flex items-center justify-between px-8 py-4 border-b border-beige-200 bg-ivory/85 backdrop-blur-xs sticky top-0 z-20">
+      <div class="flex items-center gap-2 text-xs text-stone-600">
+        <span class="px-2.5 py-1 rounded-lg bg-mauve-50 text-mauve-800 font-semibold" id="topbar-profile-summary"></span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="openJobModal()" class="px-4 py-2 rounded-xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs font-semibold shadow-xs transition">
+          + تسجيل فرصة وظيفية
+        </button>
+        <button onclick="openApplicationModal()" class="px-4 py-2 rounded-xl bg-beige-100 hover:bg-beige-200 text-mauve-900 border border-beige-300 text-xs font-semibold transition">
+          + إضافة طلب تقديم
+        </button>
+        <button onclick="openBackupModal()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-beige-50 text-mauve-800 border border-beige-200 text-xs font-semibold transition">
+          البيانات و API
+        </button>
+      </div>
+    </div>
+
+    <!-- حاوية الأقسام -->
+    <div id="app-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 lg:pt-7"></div>
+  </main>
+
+  <!-- ==================== شريط التنقل السفلي للجوال ==================== -->
+  <nav id="mobile-nav" class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-beige-200 z-30 safe-bottom shadow-[0_-4px_20px_rgba(46,33,58,0.06)]">
+    <div class="grid grid-cols-6 items-center px-1 pt-1.5 pb-1" id="mobile-nav-items"></div>
+  </nav>
+
+  <!-- ==================== النوافذ المنبثقة (Modals) ==================== -->
+
+  <!-- 1. نافذة إضافة / تعديل فرصة وظيفية -->
+  <div id="job-modal" class="hidden fixed inset-0 z-50 bg-mauve-900/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-ivory w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl border border-beige-200 shadow-float p-6 fade-in max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+        <div>
+          <h3 id="job-modal-title" class="font-display font-bold text-lg text-mauve-900">تسجيل فرصة وظيفية حقيقية</h3>
+          <p class="text-[11px] text-stone-500">أدخل بيانات الإعلان الوظيفي الفعلي لتحليل ملاءمته لملفك المهني</p>
+        </div>
+        <button onclick="closeModal('job-modal')" class="p-2 rounded-xl text-stone-400 hover:bg-beige-100 hover:text-stone-700">✕</button>
+      </div>
+
+      <form id="job-form" onsubmit="saveJob(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="job-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">المسمى الوظيفي <span class="text-rose-500">*</span></label>
+            <input type="text" id="job-title" required placeholder="مثال: باحث اجتماعي، مساعد إداري..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">الجهة / الشركة <span class="text-rose-500">*</span></label>
+            <input type="text" id="job-company" required placeholder="مثال: جمعية خيرية بمكة، مركز صحي..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">المدينة</label>
+            <input type="text" id="job-city" value="مكة المكرمة" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">القطاع</label>
+            <select id="job-sector" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm">
+              <option value="الجمعيات والمؤسسات غير الربحية">الجمعيات والمؤسسات غير الربحية</option>
+              <option value="المستشفيات والمراكز الصحية">المستشفيات والمراكز الصحية</option>
+              <option value="إدارية في الفنادق">إدارية في الفنادق</option>
+              <option value="أعمال إدارية واستقبال">أعمال إدارية واستقبال</option>
+              <option value="خدمة عملاء غير بيعية">خدمة عملاء غير بيعية</option>
+              <option value="إدخال بيانات وأرشفة">إدخال بيانات وأرشفة</option>
+              <option value="مبيعات أو تسويق بيعي">مبيعات أو تسويق بيعي</option>
+              <option value="كاشير">كاشير</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">حالة الإعلان</label>
+            <select id="job-status" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm">
+              <option value="active" selected>نشط</option>
+              <option value="expired">منتهي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">رابط الإعلان الرسمي (اختياري)</label>
+            <input type="url" id="job-url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" dir="ltr" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">آخر موعد للتقديم (اختياري)</label>
+            <input type="date" id="job-deadline" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-mauve-900 mb-1">المهارات المطلوبة (مفصولة بفاصلة)</label>
+          <input type="text" id="job-skills" placeholder="مثال: التواصل، إعداد التقارير، Microsoft Office، خدمة اجتماعية" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-mauve-900 mb-1">المؤهلات والشروط وملخص الوصف الوظيفي</label>
+          <textarea id="job-requirements" rows="3" placeholder="انسخ الشروط والمهام المذكورة في الإعلان ليتم تحليل ملاءمتها بدقة..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-beige-200">
+          <button type="button" onclick="closeModal('job-modal')" class="px-4 py-2.5 rounded-xl bg-beige-100 text-stone-700 text-xs font-semibold hover:bg-beige-200">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-mauve-600 text-white text-xs font-bold hover:bg-mauve-700 shadow-xs">حفظ وتحليل الملاءمة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. نافذة إضافة / تعديل طلب تقديم -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 bg-mauve-900/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-ivory w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl border border-beige-200 shadow-float p-6 fade-in max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+        <h3 id="app-modal-title" class="font-display font-bold text-lg text-mauve-900">متابعة طلب تقديم</h3>
+        <button onclick="closeModal('app-modal')" class="p-2 rounded-xl text-stone-400 hover:bg-beige-100 hover:text-stone-700">✕</button>
+      </div>
+      <form id="app-form" onsubmit="saveApplication(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="app-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">اسم الشركة أو الجهة <span class="text-rose-500">*</span></label>
+            <input type="text" id="app-company" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">المسمى الوظيفي <span class="text-rose-500">*</span></label>
+            <input type="text" id="app-role" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-mauve-900 mb-1">رابط التقديم</label>
+          <input type="url" id="app-url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" dir="ltr" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">تاريخ نشر الإعلان</label>
+            <input type="date" id="app-posted" class="w-full px-3 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">آخر موعد للتقديم</label>
+            <input type="date" id="app-deadline" class="w-full px-3 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">تاريخ تقديم الطلب</label>
+            <input type="date" id="app-applied" class="w-full px-3 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-mauve-900 mb-1">حالة الطلب</label>
+          <select id="app-status" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm">
+            <option value="لم أقدم">لم أقدم</option>
+            <option value="تم التقديم">تم التقديم</option>
+            <option value="قيد المراجعة">قيد المراجعة</option>
+            <option value="مقابلة">مقابلة</option>
+            <option value="قبول">قبول</option>
+            <option value="رفض">رفض</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-mauve-900 mb-1">ملاحظات خاصة بالوظيفة</label>
+          <textarea id="app-notes" rows="2" placeholder="مثال: تم إرفاق السيرة المحدثة، موعد متابعة مقترح..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-beige-200">
+          <button type="button" onclick="closeModal('app-modal')" class="px-4 py-2.5 rounded-xl bg-beige-100 text-stone-700 text-xs font-semibold hover:bg-beige-200">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-mauve-600 text-white text-xs font-bold hover:bg-mauve-700 shadow-xs">حفظ الطلب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. نافذة إضافة تذكير مخصص -->
+  <div id="rem-modal" class="hidden fixed inset-0 z-50 bg-mauve-900/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-ivory w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-beige-200 shadow-float p-6 fade-in">
+      <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+        <h3 class="font-display font-bold text-lg text-mauve-900">إضافة تذكير مهني</h3>
+        <button onclick="closeModal('rem-modal')" class="p-2 rounded-xl text-stone-400 hover:bg-beige-100 hover:text-stone-700">✕</button>
+      </div>
+      <form id="rem-form" onsubmit="saveCustomReminder(event)" class="space-y-4 mt-4">
+        <div>
+          <label class="block text-xs font-bold text-mauve-900 mb-1">نص التذكير <span class="text-rose-500">*</span></label>
+          <input type="text" id="rem-title" required placeholder="مثال: متابعة طلب باحث اجتماعي مع الجمعية..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">النوع</label>
+            <select id="rem-category" class="w-full px-3 py-2.5 rounded-xl bg-white border border-beige-200 outline-none text-xs">
+              <option value="تقديم اليوم">تقديم اليوم</option>
+              <option value="انتهاء تقديم">انتهاء تقديم</option>
+              <option value="متابعة طلب">متابعة طلب</option>
+              <option value="بحث يومي">بحث يومي</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">التاريخ</label>
+            <input type="date" id="rem-date" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-beige-200 outline-none text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mauve-900 mb-1">الوقت</label>
+            <input type="time" id="rem-time" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-beige-200 outline-none text-xs" />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-beige-200">
+          <button type="button" onclick="closeModal('rem-modal')" class="px-4 py-2.5 rounded-xl bg-beige-100 text-stone-700 text-xs font-semibold">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-mauve-600 text-white text-xs font-bold hover:bg-mauve-700">حفظ التذكير</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. نافذة النسخ الاحتياطي وإعدادات Gemini API الاختيارية -->
+  <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-mauve-900/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-ivory w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl border border-beige-200 shadow-float p-6 fade-in max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+        <div>
+          <h3 class="font-display font-bold text-lg text-mauve-900">إدارة البيانات وإعدادات الذكاء الاصطناعي</h3>
+          <p class="text-[11px] text-stone-500">حفظ محلي دائم عبر LocalStorage + ربط حقيقي اختياري بـ Gemini API</p>
+        </div>
+        <button onclick="closeModal('backup-modal')" class="p-2 rounded-xl text-stone-400 hover:bg-beige-100 hover:text-stone-700">✕</button>
+      </div>
+
+      <div class="space-y-4 mt-4">
+        <!-- إعداد مفتاح Gemini API الاختياري -->
+        <div class="p-4 rounded-2xl bg-mauve-50/80 border border-mauve-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-xs text-mauve-900">ربط حقيقي اختياري بـ Gemini API</h4>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white text-mauve-700 border border-mauve-200 font-semibold">اختياري</span>
+          </div>
+          <p class="text-[11px] text-stone-600 leading-relaxed">
+            عند إدخال مفتاح Gemini API الخاص بك، سيستخدم المدرب المهني ومحاكي المقابلات استدعاءً فعليًا للنموذج. في حال عدم إدخال مفتاح، يعمل الموقع بمحرك قواعدي موضوعي محلي دون أي ادعاء بوجود ذكاء اصطناعي متصل.
+          </p>
+          <div class="flex items-center gap-2">
+            <input type="password" id="gemini-api-key-input" placeholder="AIzaSy..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-mauve-200 text-xs outline-none" dir="ltr" />
+            <button onclick="saveGeminiApiKey()" class="px-3.5 py-2 rounded-xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs font-semibold shrink-0">حفظ المفتاح</button>
+          </div>
+        </div>
+
+        <!-- تصدير واستيراد JSON -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-white border border-beige-200 flex flex-col justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-xs text-mauve-900">تصدير نسخة احتياطية (JSON)</h4>
+              <p class="text-[11px] text-stone-500 mt-1">تنزيل ملف كامل بملفك المهني والوظائف والطلبات والتقييمات.</p>
+            </div>
+            <button onclick="exportAllData()" class="w-full py-2 rounded-xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs font-semibold transition">تصدير JSON</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-beige-200 flex flex-col justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-xs text-mauve-900">استيراد نسخة احتياطية</h4>
+              <p class="text-[11px] text-stone-500 mt-1">استعادة البيانات من ملف JSON تم تصديره مسبقًا.</p>
+            </div>
+            <label class="w-full py-2 rounded-xl bg-beige-100 hover:bg-beige-200 text-mauve-900 border border-beige-300 text-xs font-semibold text-center cursor-pointer transition">
+              اختيار ملف JSON
+              <input type="file" id="import-json-input" accept=".json,application/json" onchange="importAllData(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- مسح البيانات بتأكيد -->
+        <div class="p-4 rounded-2xl bg-rose-50/80 border border-rose-200">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-xs text-rose-800">مسح جميع البيانات والعودة للوضع الافتراضي</h4>
+              <p class="text-[11px] text-rose-600/80 mt-0.5">سيتم حذف الوظائف والطلبات والتقييمات والمقابلات المحفوظة.</p>
+            </div>
+            <button onclick="showDangerResetConfirm()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shrink-0">مسح البيانات</button>
+          </div>
+          <div id="danger-reset-confirm" class="hidden mt-3 pt-3 border-t border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-xs font-bold text-rose-900">تأكيد نهائي: هل تريد مسح جميع البيانات المحفوظة؟</span>
+            <div class="flex items-center gap-2">
+              <button onclick="hideDangerResetConfirm()" class="px-3 py-1.5 rounded-lg bg-white text-stone-700 text-xs border border-stone-200">إلغاء</button>
+              <button onclick="confirmClearAllData()" class="px-3 py-1.5 rounded-lg bg-rose-700 text-white text-xs font-bold">نعم، امسح الكل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. نافذة تنبيه التذكير عند حلول الموعد -->
+  <div id="due-reminder-modal" class="hidden fixed inset-0 z-50 bg-mauve-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-md rounded-3xl border-2 border-mauve-400 shadow-float p-6 text-center fade-in">
+      <div class="w-14 h-14 rounded-2xl bg-mauve-100 text-mauve-700 flex items-center justify-center mx-auto mb-3 text-2xl">🔔</div>
+      <span id="due-rem-badge" class="inline-block px-3 py-0.5 rounded-full bg-mauve-100 text-mauve-800 text-[11px] font-bold mb-2">تذكير مهني</span>
+      <h3 id="due-rem-title" class="font-display font-bold text-lg text-mauve-900 mb-1"></h3>
+      <p id="due-rem-time" class="text-xs text-stone-500 mb-5"></p>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button onclick="snoozeDueReminder(15)" class="px-3.5 py-2 rounded-xl bg-beige-100 hover:bg-beige-200 text-mauve-900 text-xs font-semibold">تأجيل 15 دقيقة</button>
+        <button onclick="snoozeDueReminder(60)" class="px-3.5 py-2 rounded-xl bg-beige-100 hover:bg-beige-200 text-mauve-900 text-xs font-semibold">تأجيل ساعة</button>
+        <button onclick="dismissDueReminder()" class="px-4 py-2 rounded-xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs font-bold">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- حاوية إشعارات Toast -->
+  <div id="toast-box" class="fixed top-4 left-4 right-4 sm:right-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== الكود البرمجي الكامل للتطبيق ==================== -->
+  <script>
+    const STORAGE_KEY = 'my_career_path_v1_store';
+
+    // البوابات الرسمية والموثوقة للبحث اليدوي (دون اختلاق وظائف أو روابط وهمية)
+    const trustedJobPortals = [
+      {
+        name: 'منصة جدارات (الوظائف الحكومية والمدنية)',
+        region: 'مكة المكرمة وجميع المناطق',
+        focus: 'أخصائي اجتماعي، باحث اجتماعي، مساعد إداري، منسق إداري، استقبال',
+        url: 'https://jadarat.sa/'
+      },
+      {
+        name: 'منصة طاقات (صندوق تنمية الموارد البشرية)',
+        region: 'مكة المكرمة أولًا',
+        focus: 'أعمال إدارية، استقبال، خدمة عملاء، إدخال بيانات، منشآت القطاع الخاص',
+        url: 'https://www.taqat.sa/'
+      },
+      {
+        name: 'لينكد إن (LinkedIn Jobs)',
+        region: 'مكة المكرمة',
+        focus: 'الجمعيات، المستشفيات والمراكز الصحية، الفنادق، العمل الإداري والاجتماعي',
+        url: 'https://www.linkedin.com/jobs/'
+      },
+      {
+        name: 'المركز الوطني لتنمية القطاع غير الربحي',
+        region: 'الجمعيات والمؤسسات الأهلية بمكة',
+        focus: 'باحث اجتماعي، أخصائي خدمة اجتماعية، منسق مشاريع وبرامج، إداري',
+        url: 'https://ncnp.gov.sa/'
+      },
+      {
+        name: 'تجمع مكة المكرمة الصحي',
+        region: 'مستشفيات ومراكز مكة الصحية',
+        focus: 'أخصائي خدمة اجتماعية طبية، استقبال وعلاقات مرضى، تنسيق إداري',
+        url: 'https://mhc.moh.gov.sa/'
+      }
+    ];
+
+    // الكلمات المستبعدة افتراضيًا (المبيعات والكاشير والتسويق البيعي)
+    const defaultExcludedKeywords = [
+      'مبيعات', 'مندوب مبيعات', 'أخصائي مبيعات', 'مسؤول مبيعات',
+      'كاشير', 'محاسب زبائن', 'أمين صندوق',
+      'تسويق بيعي', 'مسوق', 'ترويج', 'telemarketing', 'sales', 'cashier'
+    ];
+
+    // الكلمات المستهدفة للملف المهني الافتراضي
+    const defaultTargetRoles = [
+      'مساعد إداري', 'باحث اجتماعي', 'أخصائي اجتماعي', 'خدمة اجتماعية',
+      'موظف استقبال', 'استقبال', 'خدمة عملاء', 'إدخال بيانات',
+      'منسق إداري', 'أرشفة', 'تطوع', 'فنادق', 'مستشفى', 'مركز صحي', 'جمعية'
+    ];
+
+    // أسئلة محاكي المقابلات الوظيفية (سؤال واحد في كل مرة)
+    const interviewQuestionBank = [
+      {
+        id: 'q1',
+        roleFocus: 'الخدمة الاجتماعية والعمل الإداري',
+        question: 'بحكم تخرجك في الخدمة الاجتماعية من جامعة أم القرى عام 1437هـ وخبرتك في الأعمال الإدارية والاستقبال وخدمة العملاء، كيف توظف مهاراتك في التعامل مع المستفيدين داخل جمعية أو منشأة صحية في مكة المكرمة؟',
+        keyPoints: ['التعاطف المهني والسرية', 'تنظيم الملفات والتقارير', 'فهم احتياجات المستفيدين', 'الالتزام الإداري']
+      },
+      {
+        id: 'q2',
+        roleFocus: 'الاستقبال وإدخال البيانات والتنظيم',
+        question: 'إذا تزامن ضغط مراجعين في الاستقبال مع طلب عاجل لإعداد تقرير أو إدخال بيانات دقيقة على Microsoft Office، كيف ترتب أولوياتك وتتجنب الأخطاء؟',
+        keyPoints: ['ترتيب الأولويات حسب الأثر والوقت', 'الدقة في البيانات والتوثيق', 'الهدوء واللباقة في التواصل', 'الشفافية في تحديث الموقف']
+      },
+      {
+        id: 'q3',
+        roleFocus: 'التطوير المهني واللغة الإنجليزية',
+        question: 'نلاحظ أن تخرجك كان في 1437هـ ومستوى لغتك الإنجليزية مبتدئ؛ ما الخطوات العملية التي اتخذتها أو تتخذها حاليًا لتطوير جاهزيتك المهنية واللغوية؟',
+        keyPoints: ['الصدق والشفافية دون تبرير مفرط', 'خطة واضحة لتطوير الإنجليزية العملية', 'استثمار الخبرات التطوعية والإدارية', 'القابلية للتعلم السريع']
+      },
+      {
+        id: 'q4',
+        roleFocus: 'العمل المؤسسي في الفنادق أو المستشفيات',
+        question: 'ما الفرق بين خدمة المستفيد في العمل الاجتماعي أو الصحي وبين خدمة الضيف في القطاع الفندقي، وكيف تتكيف مع بيئة العمل المنظمة؟',
+        keyPoints: ['التركيز على جودة التجربة والانضباط', 'احترام الخصوصية والمعايير المؤسسية', 'المرونة والعمل بروح الفريق']
+      }
+    ];
+
+    // الحالة الافتراضية الكاملة
+    const initialStore = {
+      profile: {
+        degree: 'بكالوريوس خدمة اجتماعية',
+        university: 'جامعة أم القرى',
+        graduationYear: '1437هـ',
+        targetCity: 'مكة المكرمة',
+        allowOtherCities: false,
+        experience: 'خدمة عملاء، استقبال، أعمال إدارية، أرشفة وتنظيم ملفات، إدخال بيانات، والعمل التطوعي',
+        skills: 'التواصل، التعامل مع المستفيدين، التنظيم، إعداد التقارير، Microsoft Office',
+        englishLevel: 'مبتدئ',
+        cvSummary: 'خريجة بكالوريوس خدمة اجتماعية من جامعة أم القرى (1437هـ)، أمتلك خبرة عملية في الاستقبال، خدمة العملاء غير البيعية، الأعمال الإدارية، أرشفة وتنظيم الملفات، إدخال البيانات، والعمل التطوعي، مع إجادة التعامل مع المستفيدين وإعداد التقارير وتطبيقات Microsoft Office.',
+        coverLetterTemplate: 'أتقدم بطلبي لشغل هذه الوظيفة في مكة المكرمة مستندة إلى مؤهلي في الخدمة الاجتماعية من جامعة أم القرى وخبرتي المتراكمة في الأعمال الإدارية والاستقبال وخدمة العملاء وتنظيم الملفات وإعداد التقارير، وحرصي على تقديم عمل منظم يخدم المستفيدين والجهة بكفاءة عالية.'
+      },
+      excludeSalesAndCashier: true,
+      customExcludedKeywords: '',
+      geminiApiKey: '',
+      jobs: [],            // { id, title, company, city, sector, status: 'active'|'expired', url, deadline, skills, requirements, updatedAt }
+      applications: [],    // { id, company, role, url, postedDate, deadlineDate, appliedDate, status, notes, updatedAt }
+      customReminders: [], // { id, title, category, datetime, triggered, dismissed }
+      dismissedSmartAlerts: [], // مفاتيح التنبيهات الذكية المغلقة لليوم
+      evaluations: [],     // { id, date, score, strengths, weaknesses, fixes, suggestions, plan, mode }
+      interviewSession: {
+        currentIndex: 0,
+        answers: []        // { questionId, question, answer, score, feedback, improvedAnswer, discussed }
+      }
+    };
+
+    let store = loadStore();
+    let currentTab = 'dashboard';
+    let jobSearchQuery = '';
+    let jobSectorFilter = 'all';
+    let jobStatusFilter = 'all';
+    let selectedJobForAnalysisId = null;
+    let appStatusFilter = 'all';
+    let activeDueReminderId = null;
+    let isRunningCoach = false;
+    let isRunningInterviewEval = false;
+
+    /* ==================== أدوات مساعدة ==================== */
+    function getTodayStr() {
+      const n = new Date();
+      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDateOffsetStr(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      const cls = type === 'error'
+        ? 'bg-rose-700 text-white border-rose-800'
+        : type === 'info'
+        ? 'bg-mauve-800 text-white border-mauve-900'
+        : 'bg-mauve-700 text-ivory border-mauve-800';
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-float text-xs font-medium flex items-center justify-between gap-2 fade-in ${cls}`;
+      el.innerHTML = `<span>${escapeHTML(msg)}</span><button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100">✕</button>`;
+      box.appendChild(el);
+      setTimeout(() => { if (el.parentElement) el.remove(); }, 3400);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    /* ==================== التخزين المحلي (LocalStorage) ==================== */
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(initialStore));
+        const p = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(initialStore)),
+          ...p,
+          profile: { ...initialStore.profile, ...(p.profile || {}) },
+          interviewSession: { ...initialStore.interviewSession, ...(p.interviewSession || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(initialStore));
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        refreshHeaderBadges();
+      } catch (e) {
+        showToast('تعذر حفظ البيانات محليًا، يرجى التحقق من مساحة المتصفح', 'error');
+      }
+    }
+
+    function refreshHeaderBadges() {
+      const topSummary = document.getElementById('topbar-profile-summary');
+      if (topSummary) {
+        topSummary.textContent = `${store.profile.degree} • ${store.profile.graduationYear} • ${store.profile.targetCity}`;
+      }
+      const aiBadge = document.getElementById('ai-status-badge');
+      if (aiBadge) {
+        aiBadge.textContent = store.geminiApiKey && store.geminiApiKey.trim()
+          ? 'Gemini API مفعّل للتحليل والمقابلات'
+          : 'وضع التحليل القواعدي المحلي (بدون API خارجي)';
+      }
+      const mobileDot = document.getElementById('mobile-rem-dot');
+      if (mobileDot) {
+        const smartAlerts = computeSmartReminders();
+        const activeCustom = store.customReminders.filter(r => !r.dismissed);
+        mobileDot.classList.toggle('hidden', smartAlerts.length === 0 && activeCustom.length === 0);
+      }
+    }
+
+    /* ==================== محرك تحليل ملاءمة الوظيفة (Job Fit Analyzer) ==================== */
+    function isExcludedJob(job) {
+      if (!store.excludeSalesAndCashier) return false;
+      const text = `${job.title || ''} ${job.sector || ''} ${job.requirements || ''}`.toLowerCase();
+      const extra = (store.customExcludedKeywords || '')
+        .split(/[,،\n]+/)
+        .map(s => s.trim().toLowerCase())
+        .filter(Boolean);
+      const allExcluded = [...defaultExcludedKeywords.map(k => k.toLowerCase()), ...extra];
+      return allExcluded.some(kw => kw && text.includes(kw));
+    }
+
+    function analyzeJobFit(job, prof = store.profile) {
+      const combinedText = `${job.title || ''} ${job.sector || ''} ${job.skills || ''} ${job.requirements || ''}`.toLowerCase();
+      const reasons = [];
+      const strengths = [];
+      const gaps = [];
+
+      // 1. توافق التخصص والمجال (بحد أقصى 30 نقطة)
+      let specialtyScore = 10;
+      let specialtyMatchText = 'توافق جزئي أو عام مع التخصص';
+      const socialKeywords = ['اجتماع', 'نفسي', 'أسري', 'تطوع', 'مستفيد', 'رعاية', 'إرشاد', 'جمعية', 'مجتمع', 'صحي'];
+      const adminKeywords = ['إدار', 'استقبال', 'منسق', 'أرشف', 'بيانات', 'تقارير', 'مكتب', 'سكرتار', 'خدمة عملاء', 'فندق'];
+
+      const hasSocial = socialKeywords.some(k => combinedText.includes(k));
+      const hasAdmin = adminKeywords.some(k => combinedText.includes(k));
+
+      if (hasSocial) {
+        specialtyScore = 30;
+        specialtyMatchText = `توافق عالٍ مع مؤهل (${prof.degree})`;
+        strengths.push(`مواءمة مباشرة مع تخصص ${prof.degree} من ${prof.university}`);
+        reasons.push('+30 نقطة: الوظيفة ترتبط بالخدمة الاجتماعية أو رعاية المستفيدين والعمل المجتمعي.');
+      } else if (hasAdmin) {
+        specialtyScore = 24;
+        specialtyMatchText = 'توافق جيد عبر المسار الإداري والتنظيمي المساند للتخصص';
+        strengths.push('القدرة على توظيف مهارات التواصل والتنظيم في بيئة العمل الإدارية');
+        reasons.push('+24 نقطة: طبيعة الدور إدارية/تنظيمية تخدم المسار الوظيفي لخريجي الخدمة الاجتماعية.');
+      } else {
+        gaps.push('قد تتطلب الوظيفة توضيحًا إضافيًا لكيفية ربط الخدمة الاجتماعية بالمهام المطلوبة.');
+        reasons.push('+10 نقاط: توافق عام يتطلب مواءمة إضافية مع المؤهل.');
+      }
+
+      // 2. توافق الخبرات (بحد أقصى 30 نقطة)
+      let expScore = 8;
+      let expMatchText = 'توافق محدود مع الخبرات المسجلة';
+      const expItems = (prof.experience || '').split(/[,،\n]+/).map(s => s.trim()).filter(Boolean);
+      let matchedExpCount = 0;
+
+      expItems.forEach(exp => {
+        const cleanExp = exp.replace(/^(ال|و)/, '').toLowerCase();
+        if (cleanExp.length >= 3 && combinedText.includes(cleanExp)) {
+          matchedExpCount++;
+          strengths.push(`خبرة مطابقة في: ${exp}`);
+        }
+      });
+
+      if (matchedExpCount >= 2) {
+        expScore = 30;
+        expMatchText = `تطابق قوي مع عدة خبرات (${matchedExpCount} خبرات مطابقة)`;
+        reasons.push(`+30 نقطة: تطابق واضح مع خبراتك المسجلة (${matchedExpCount} مجالات).`);
+      } else if (matchedExpCount === 1 || hasAdmin || hasSocial) {
+        expScore = 22;
+        expMatchText = 'توافق جيد مع الخبرات الإدارية والتعامل مع المستفيدين';
+        reasons.push('+22 نقطة: خبراتك في الاستقبال والخدمة والتنظيم تدعم أداء هذه المهام.');
+      } else {
+        gaps.push('إبراز الأمثلة العملية من الخبرات السابقة والعمل التطوعي في السيرة الذاتية.');
+        reasons.push('+8 نقاط: تطابق جزئي مع الخبرات المذكورة.');
+      }
+
+      // 3. المهارات المطلوبة (بحد أقصى 25 نقطة)
+      const skillItems = (prof.skills || '').split(/[,،\n]+/).map(s => s.trim()).filter(Boolean);
+      let matchedSkills = [];
+      skillItems.forEach(sk => {
+        const key = sk.toLowerCase();
+        if (key && combinedText.includes(key)) {
+          matchedSkills.push(sk);
+          strengths.push(`امتلاك مهارة: ${sk}`);
+        }
+      });
+
+      let skillScore = 10;
+      if (skillItems.length > 0 && matchedSkills.length > 0) {
+        skillScore = Math.min(25, 10 + Math.round((matchedSkills.length / skillItems.length) * 15));
+        reasons.push(`+${skillScore - 10} إضافية للمهارات: تطابق (${matchedSkills.join('، ')}) مع متطلبات الوصف.`);
+      } else {
+        reasons.push('+10 نقاط: أساس مهاري عام في التواصل والتنظيم وMicrosoft Office.');
+      }
+
+      // 4. الموقع واللغة والمؤهلات (بحد أقصى 15 نقطة)
+      let fitBonus = 5;
+      const targetCityLower = (prof.targetCity || 'مكة المكرمة').trim().toLowerCase();
+      const jobCityLower = (job.city || '').trim().toLowerCase();
+
+      if (jobCityLower && jobCityLower.includes(targetCityLower)) {
+        fitBonus += 7;
+        strengths.push(`الموقع في المدينة المستهدفة (${job.city})`);
+        reasons.push(`+7 نقاط: الوظيفة في ${job.city} وهي المدينة المستهدفة.`);
+      } else if (jobCityLower) {
+        gaps.push(`الوظيفة تقع خارج المدينة المستهدفة (${job.city} مقابل ${prof.targetCity}).`);
+      }
+
+      const needsEnglish = /english|إنجليزي|انجليزي|fluent|متقدم|b2|c1/i.test(combinedText);
+      const isBeginnerEnglish = /مبتدئ|beginner|أساسي/i.test(prof.englishLevel || '');
+      if (needsEnglish && isBeginnerEnglish) {
+        gaps.push('الإعلان يذكر متطلبات لغة إنجليزية أعلى من المستوى المبتدئ الحالي؛ يُنصح بتطوير المصطلحات المهنية الأساسية.');
+        reasons.push('-3 نقاط: متطلب اللغة الإنجليزية أعلى من المستوى المبتدئ.');
+        fitBonus = Math.max(0, fitBonus - 3);
+      } else {
+        fitBonus += 3;
+      }
+
+      const totalScore = Math.max(0, Math.min(100, specialtyScore + expScore + skillScore + fitBonus));
+
+      const qualificationsSummary = job.requirements && job.requirements.trim()
+        ? job.requirements.trim()
+        : `مؤهل جامعي مناسب (مثل ${prof.degree}) وقدرة على العمل الإداري والتواصل مع المستفيدين.`;
+
+      const requiredSkillsSummary = job.skills && job.skills.trim()
+        ? job.skills.trim()
+        : 'التواصل الفعال، التنظيم، إعداد التقارير، والعمل على Microsoft Office.';
+
+      return {
+        score: totalScore,
+        specialtyMatchText,
+        expMatchText,
+        requiredSkillsSummary,
+        qualificationsSummary,
+        strengths: [...new Set(strengths)],
+        gaps: [...new Set(gaps)],
+        reasons
+      };
+    }
+
+    /* ==================== نظام التذكيرات الذكي ==================== */
+    function computeSmartReminders() {
+      const today = getTodayStr();
+      const alerts = [];
+
+      // 1. تذكير يومي بالوظائف المناسبة
+      const suitableJobs = store.jobs.filter(j => !isExcludedJob(j) && j.status === 'active' && analyzeJobFit(j).score >= 60);
+      if (suitableJobs.length > 0) {
+        alerts.push({
+          key: `daily-suitable-${today}`,
+          type: 'تذكير يومي بالوظائف المناسبة',
+          title: `لديك ${suitableJobs.length} وظائف نشطة ومناسبة لملفك المهني (ملاءمة 60% فأكثر)`,
+          detail: 'راجع قسم البحث والتحليل لمراجعة نسب الملاءمة ونقل المناسب لمتابعة التقديم.',
+          actionTab: 'search'
+        });
+      } else {
+        alerts.push({
+          key: `daily-check-${today}`,
+          type: 'تذكير يومي بالبحث',
+          title: 'ابدأ جولة البحث اليومية عن الوظائف في مكة المكرمة',
+          detail: 'يمكنك تصفح البوابات الرسمية الموثوقة أو تسجيل أي إعلان جديد تجده لتحليل ملاءمته.',
+          actionTab: 'search'
+        });
+      }
+
+      // 2. تنبيه بمواعيد انتهاء التقديم القريبة (خلال 3 أيام)
+      const soonDeadlines = store.applications.filter(a => {
+        if (!a.deadlineDate) return false;
+        if (['قبول', 'رفض'].includes(a.status)) return false;
+        const diffDays = Math.ceil((new Date(a.deadlineDate + 'T23:59:59') - new Date()) / (1000 * 60 * 60 * 24));
+        return diffDays >= 0 && diffDays <= 3;
+      });
+      if (soonDeadlines.length > 0) {
+        alerts.push({
+          key: `deadline-soon-${today}`,
+          type: 'تنبيه بمواعيد انتهاء التقديم',
+          title: `ينتهي التقديم قريبًا على ${soonDeadlines.length} فرص في لوحة المتابعة`,
+          detail: soonDeadlines.map(d => `${d.role} (${d.company}) - ${d.deadlineDate}`).join(' | '),
+          actionTab: 'applications'
+        });
+      }
+
+      // 3. تذكير بمتابعة الطلبات التي تم التقديم عليها
+      const pendingFollowup = store.applications.filter(a => {
+        if (!['تم التقديم', 'قيد المراجعة'].includes(a.status)) return false;
+        if (!a.appliedDate) return true;
+        const daysSinceApplied = Math.floor((new Date() - new Date(a.appliedDate + 'T00:00:00')) / (1000 * 60 * 60 * 24));
+        return daysSinceApplied >= 5;
+      });
+      if (pendingFollowup.length > 0) {
+        alerts.push({
+          key: `followup-apps-${today}`,
+          type: 'تذكير بمتابعة الطلبات المقدمة',
+          title: `يستحسن متابعة ${pendingFollowup.length} طلبات مقدمة مسبقًا`,
+          detail: 'تحقق من تحديث حالة الطلبات أو التواصل المهني عند إتاحة قناة متابعة.',
+          actionTab: 'applications'
+        });
+      }
+
+      // 4. قائمة الوظائف الواجب التقديم عليها اليوم
+      const applyTodayList = store.applications.filter(a => a.status === 'لم أقدم' && (!a.deadlineDate || a.deadlineDate >= today));
+      if (applyTodayList.length > 0) {
+        alerts.push({
+          key: `apply-today-${today}`,
+          type: 'الوظائف الواجب التقديم عليها اليوم',
+          title: `قائمة التقديم اليومي تضم ${applyTodayList.length} وظائف بحالة "لم أقدم"`,
+          detail: applyTodayList.map(x => `${x.role} — ${x.company}`).slice(0, 3).join(' • '),
+          actionTab: 'applications'
+        });
+      }
+
+      // 5. تنبيه للوظائف غير المستكملة (وظائف مسجلة لم تُنقل للتقديم أو طلبات ناقصة)
+      const incompleteApps = store.applications.filter(a => a.status === 'لم أقدم' && (!a.appliedDate && !a.notes));
+      if (incompleteApps.length > 0) {
+        alerts.push({
+          key: `incomplete-apps-${today}`,
+          type: 'تنبيه للوظائف غير المستكملة',
+          title: `يوجد ${incompleteApps.length} طلبات لم يُستكمل التقديم عليها أو توثيق ملاحظاتها`,
+          detail: 'أكمل التقديم أو حدّث حالتها وملاحظاتها في لوحة متابعة التقديم.',
+          actionTab: 'applications'
+        });
+      }
+
+      return alerts.filter(al => !(store.dismissedSmartAlerts || []).includes(al.key));
+    }
+
+    function dismissSmartAlert(key) {
+      if (!store.dismissedSmartAlerts.includes(key)) {
+        store.dismissedSmartAlerts.push(key);
+        saveStore();
+        renderCurrentView();
+      }
+    }
+
+    function requestBrowserNotificationPermission() {
+      if (!('Notification' in window)) {
+        showToast('هذا المتصفح لا يدعم Notification API', 'info');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          showToast('تم منح إذن إشعارات المتصفح بنجاح');
+        } else {
+          showToast('لم يتم منح إذن إشعارات المتصفح؛ ستعمل التنبيهات داخل الصفحة', 'info');
+        }
+        renderCurrentView();
+      });
+    }
+
+    function checkCustomRemindersLoop() {
+      if (activeDueReminderId) return;
+      const now = new Date();
+      const due = store.customReminders.find(r => !r.dismissed && !r.triggered && new Date(r.datetime) <= now);
+      if (due) {
+        due.triggered = true;
+        activeDueReminderId = due.id;
+        saveStore();
+
+        document.getElementById('due-rem-badge').textContent = due.category || 'تذكير مهني';
+        document.getElementById('due-rem-title').textContent = due.title;
+        document.getElementById('due-rem-time').textContent = `موعد التذكير: ${due.datetime.replace('T', ' — ')}`;
+        document.getElementById('due-reminder-modal').classList.remove('hidden');
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification('فرصتي المهنية | MY CAREER PATH', { body: due.title });
+          } catch (e) {}
+        }
+      }
+    }
+
+    function snoozeDueReminder(mins) {
+      if (!activeDueReminderId) return;
+      const item = store.customReminders.find(r => r.id === activeDueReminderId);
+      if (item) {
+        const next = new Date(Date.now() + mins * 60000);
+        item.datetime = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}T${String(next.getHours()).padStart(2, '0')}:${String(next.getMinutes()).padStart(2, '0')}`;
+        item.triggered = false;
+        saveStore();
+        showToast(`تم تأجيل التذكير ${mins} دقيقة`);
+      }
+      activeDueReminderId = null;
+      document.getElementById('due-reminder-modal').classList.add('hidden');
+      if (currentTab === 'reminders') renderCurrentView();
+    }
+
+    function dismissDueReminder() {
+      if (!activeDueReminderId) return;
+      const item = store.customReminders.find(r => r.id === activeDueReminderId);
+      if (item) {
+        item.dismissed = true;
+        saveStore();
+      }
+      activeDueReminderId = null;
+      document.getElementById('due-reminder-modal').classList.add('hidden');
+      if (currentTab === 'reminders') renderCurrentView();
+    }
+
+    /* ==================== التقييم والنقد المهني الصارم (Career Coach) ==================== */
+    async function callGeminiIfConfigured(promptText) {
+      const apiKey = (store.geminiApiKey || '').trim();
+      if (!apiKey) return null;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }]
+        })
+      });
+      if (!res.ok) {
+        throw new Error(`فشل استدعاء Gemini API (${res.status})`);
+      }
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('لم يرد نموذج Gemini بنص');
+      return text;
+    }
+
+    function buildStrictRuleBasedEvaluation(prof, targetRole, interviewNotes) {
+      const strengths = [];
+      const weaknesses = [];
+      const fixes = [];
+      const suggestions = [];
+      const plan = [];
+
+      let score = 62; // نقطة انطلاق موضوعية ومصرّح بها
+
+      if (prof.degree && prof.university) {
+        strengths.push(`مؤهل أكاديمي واضح: ${prof.degree} من ${prof.university} (${prof.graduationYear || 'سنة غير محددة'}).`);
+        score += 6;
+      }
+
+      const expText = (prof.experience || '').trim();
+      if (expText.length > 10) {
+        strengths.push('تنوع عملي في مجالات الاستقبال، خدمة العملاء غير البيعية، الأعمال الإدارية، الأرشفة، وإدخال البيانات والعمل التطوعي.');
+        score += 7;
+      } else {
+        weaknesses.push('وصف الخبرات مختصر جدًا ويفتقر إلى توضيح المهام الفعلية والأثر.');
+        fixes.push('تفصيل كل خبرة أو تجربة تطوعية في 2–3 نقاط عملية محددة.');
+        score -= 6;
+      }
+
+      // تقييم فجوة سنة التخرج (1437هـ)
+      if ((prof.graduationYear || '').includes('1437')) {
+        weaknesses.push('سنة التخرج (1437هـ) قد تُقرأ كفجوة زمنية إذا لم تُدعم بأمثلة حديثة ومستمرة في العمل الإداري أو التطوعي أو التقني.');
+        fixes.push('تقديم الخبرات الحديثة والمهارات الفعالة في أعلى السيرة الذاتية بدل الاكتفاء بسنة التخرج فقط.');
+        score -= 5;
+      }
+
+      // تقييم مستوى اللغة الإنجليزية
+      if (/مبتدئ|beginner/i.test(prof.englishLevel || '')) {
+        weaknesses.push('مستوى اللغة الإنجليزية (مبتدئ) يحد من الترشح للأدوار التي تتطلب مراسلات أو أنظمة إنجليزية في الفنادق أو المستشفيات.');
+        fixes.push('تجنب الادعاء بمستوى أعلى في السيرة، وتحديد مستوى الإنجليزية بدقة مع توضيح الجاهزية للتعلم العملي.');
+        suggestions.push('إتقان المصطلحات الإدارية والصحية والفندقية الأساسية بالإنجليزية خلال 60 يومًا.');
+        score -= 5;
+      }
+
+      const cvLen = (prof.cvSummary || '').trim().length;
+      const coverLen = (prof.coverLetterTemplate || '').trim().length;
+      if (cvLen < 60) {
+        weaknesses.push('ملخص السيرة الذاتية قصير ولا يبرز القيمة المضافة للجهة في مكة المكرمة.');
+        fixes.push('صياغة نبذة مهنية مركزة من 3–4 أسطر تربط الخدمة الاجتماعية والمهارات الإدارية باحتياج الجهة.');
+        score -= 4;
+      } else {
+        score += 5;
+      }
+
+      if (coverLen < 60) {
+        weaknesses.push('خطاب التقديم عام ويحتاج إلى تخصيص أكبر حسب نوع الجهة (جمعية، مستشفى، فندق، أو منشأة إدارية).');
+        fixes.push('تخصيص الفقرة الأولى من خطاب التقديم لكل جهة مع ذكر أمثلة ملموسة من خبراتك.');
+        score -= 4;
+      } else {
+        score += 4;
+      }
+
+      if (interviewNotes && interviewNotes.trim().length > 15) {
+        score += 3;
+        suggestions.push('مراجعة إجاباتك في المقابلات لتكون مبنية على موقف وتصرف ونتيجة (STAR) باختصار ووضوح.');
+      } else {
+        weaknesses.push('لم تُضف نموذجًا لإجاباتك في المقابلات الشخصية أو طريقة تقديم نفسك ليتم نقدها مباشرة.');
+        fixes.push('إدراج إجابة نموذجية عن "حدثني عن نفسك" أو استخدام قسم التدريب على المقابلات.');
+      }
+
+      suggestions.push(`التركيز في التقديم على الجهات داخل ${prof.targetCity || 'مكة المكرمة'} التي تقدر الخدمة الاجتماعية والعمل الإداري المنظم، واستبعاد مسميات المبيعات والكاشير.`);
+
+      plan.push('الأسبوع 1: تحديث السيرة الذاتية وبناء نسختين مختصرتين (للعمل الاجتماعي/الغير ربحي، وللعمل الإداري/الاستقبال).');
+      plan.push('الأسبوع 2: تجهيز خطاب تقديم قابل للتخصيص لكل جهة وحصر 10 جهات مستهدفة في مكة المكرمة.');
+      plan.push('الأسابيع 3–4: التدرب اليومي على أسئلة المقابلات وإتمام درس يومي في المصطلحات الإدارية والمهنية بالإنجليزية.');
+
+      score = Math.max(25, Math.min(92, score));
+
+      return {
+        mode: 'rule-based',
+        score,
+        targetRole: targetRole || 'الأدوار الإدارية والاجتماعية في مكة المكرمة',
+        strengths,
+        weaknesses,
+        fixes,
+        suggestions,
+        plan
+      };
+    }
+
+    async function runCareerEvaluation(e) {
+      e.preventDefault();
+      if (isRunningCoach) return;
+      isRunningCoach = true;
+
+      const targetRole = document.getElementById('coach-target-role').value.trim();
+      const interviewSample = document.getElementById('coach-interview-sample').value.trim();
+      const prof = store.profile;
+
+      let result = null;
+
+      if (store.geminiApiKey && store.geminiApiKey.trim()) {
+        try {
+          showToast('جاري التقييم عبر Gemini API...', 'info');
+          const prompt = `أنت مدرب مهني صارم وموضوعي جدًا باللغة العربية، لا تجامل إطلاقًا.
+قيّم الملف المهني التالي:
+- المؤهل: ${prof.degree}
+- الجامعة: ${prof.university}
+- سنة التخرج: ${prof.graduationYear}
+- المدينة المستهدفة: ${prof.targetCity}
+- الخبرات: ${prof.experience}
+- المهارات: ${prof.skills}
+- اللغة الإنجليزية: ${prof.englishLevel}
+- السيرة الذاتية / الملخص: ${prof.cvSummary}
+- خطاب التقديم: ${prof.coverLetterTemplate}
+- الدور المستهدف: ${targetRole || 'عام ضمن التخصص والخبرات'}
+- نموذج إجابة مقابلة / تقديم نفس: ${interviewSample || 'غير مزود'}
+
+أعد النتيجة بصيغة JSON فقط بالمفاتيح التالية:
+{"score": رقم من 0 إلى 100, "strengths": [نصوص], "weaknesses": [نصوص], "fixes": [نصوص], "suggestions": [نصوص], "plan": [نصوص]}`;
+
+          const rawReply = await callGeminiIfConfigured(prompt);
+          const jsonMatch = rawReply.match(/\{[\s\S]*\}/);
+          if (jsonMatch) {
+            const parsed = JSON.parse(jsonMatch[0]);
+            result = {
+              mode: 'gemini-api',
+              score: Math.max(0, Math.min(100, Number(parsed.score) || 60)),
+              targetRole: targetRole || 'عام',
+              strengths: Array.isArray(parsed.strengths) ? parsed.strengths : [],
+              weaknesses: Array.isArray(parsed.weaknesses) ? parsed.weaknesses : [],
+              fixes: Array.isArray(parsed.fixes) ? parsed.fixes : [],
+              suggestions: Array.isArray(parsed.suggestions) ? parsed.suggestions : [],
+              plan: Array.isArray(parsed.plan) ? parsed.plan : []
+            };
+          }
+        } catch (err) {
+          showToast(`تعذر الاتصال بـ Gemini API (${err.message})، تم استخدام التقييم القواعدي المحلي.`, 'error');
+        }
+      }
+
+      if (!result) {
+        result = buildStrictRuleBasedEvaluation(prof, targetRole, interviewSample);
+      }
+
+      store.evaluations.unshift({
+        id: generateId(),
+        date: getTodayStr(),
+        ...result
+      });
+      saveStore();
+      isRunningCoach = false;
+      renderCurrentView();
+      showToast('تم إصدار التقييم المهني');
+    }
+
+    /* ==================== محاكي المقابلات الوظيفية (سؤال واحد في كل مرة) ==================== */
+    function evaluateInterviewAnswerRuleBased(questionObj, answerText) {
+      const clean = (answerText || '').trim();
+      const len = clean.length;
+      const mistakes = [];
+      let score = 50;
+
+      if (len < 40) {
+        mistakes.push('الإجابة مختصرة جدًا ولا تقدم أمثلة أو تفاصيل عملية مقنعة للمُقابل.');
+        score -= 15;
+      } else if (len >= 100) {
+        score += 15;
+      }
+
+      if (/ما أعرف|عادي|مدري|بسيط/i.test(clean)) {
+        mistakes.push('استخدام تعابير غير مهنية أو تقليل من قيمة الخبرة أمام لجنة المقابلة.');
+        score -= 12;
+      }
+
+      if (!/مثال|موقف|تعامل|نظم|تقرير|مستفيد|أولوي|تطوير|خطة/i.test(clean)) {
+        mistakes.push('غياب الأمثلة العملية أو خطوات التنفيذ الواضحة المرتبطة بالسؤال.');
+        score -= 8;
+      } else {
+        score += 10;
+      }
+
+      score = Math.max(20, Math.min(95, score));
+
+      const improvedAnswer = `أبدأ بتوضيح خلفيتي في ${store.profile.degree} من ${store.profile.university} وخبرتي في ${store.profile.experience}؛ فعند مواجهة هذا الموقف أحرص أولًا على فهم المطلوب بدقة وترتيب الأولويات، ثم أتعامل بهدوء ووضوح مع المستفيدين أو فريق العمل مع الالتزام بالسرية والتوثيق الصحيح، وأعمل باستمرار على تطوير مهاراتي وأدواتي المهنية بما يخدم العمل في ${store.profile.targetCity}.`;
+
+      return {
+        mode: 'rule-based',
+        score,
+        mistakes: mistakes.length > 0 ? mistakes : ['يمكن تعزيز الإجابة بمثال رقمي أو موقف واقعي محدد أكثر اختصارًا وتركيزًا.'],
+        improvedAnswer
+      };
+    }
+
+    async function submitInterviewAnswer(e) {
+      e.preventDefault();
+      if (isRunningInterviewEval) return;
+
+      const session = store.interviewSession;
+      const qObj = interviewQuestionBank[session.currentIndex] || interviewQuestionBank[0];
+      const existingIdx = session.answers.findIndex(a => a.questionId === qObj.id);
+
+      // منع الانتقال أو إعادة التقييم دون مناقشة التقييم الحالي إذا كان مقيمًا ولم يُناقش
+      if (existingIdx !== -1 && !session.answers[existingIdx].discussed) {
+        showToast('يرجى مراجعة التقييم الحالي والضغط على "مناقشة التقييم والانتقال للسؤال التالي"', 'info');
+        return;
+      }
+
+      const answerInput = document.getElementById('interview-answer-input');
+      const answerText = answerInput ? answerInput.value.trim() : '';
+      if (!answerText) {
+        showToast('يرجى كتابة إجابتك أولًا ليتم تقييمها', 'error');
+        return;
+      }
+
+      isRunningInterviewEval = true;
+      let evalData = null;
+
+      if (store.geminiApiKey && store.geminiApiKey.trim()) {
+        try {
+          showToast('جاري تقييم إجابتك عبر Gemini API...', 'info');
+          const prompt = `أنت مقيم مقابلات وظيفية صارم وموضوعي باللغة العربية.
+الملف المهني: ${store.profile.degree}، ${store.profile.university}، تخرج ${store.profile.graduationYear}، ${store.profile.targetCity}، الخبرات: ${store.profile.experience}، الإنجليزية: ${store.profile.englishLevel}.
+السؤال: ${qObj.question}
+إجابة المتقدم: ${answerText}
+
+أعد JSON فقط بالشكل التالي:
+{"score": رقم من 0 إلى 100, "mistakes": [نصوص الأخطاء أو النواقص], "improvedAnswer": "إجابة محسنة احترافية ومباشرة"}`;
+
+          const reply = await callGeminiIfConfigured(prompt);
+          const match = reply.match(/\{[\s\S]*\}/);
+          if (match) {
+            const p = JSON.parse(match[0]);
+            evalData = {
+              mode: 'gemini-api',
+              score: Math.max(0, Math.min(100, Number(p.score) || 60)),
+              mistakes: Array.isArray(p.mistakes) && p.mistakes.length ? p.mistakes : ['راجع وضوح الشواهد العملية في الإجابة.'],
+              improvedAnswer: p.improvedAnswer || evaluateInterviewAnswerRuleBased(qObj, answerText).improvedAnswer
+            };
+          }
+        } catch (err) {
+          showToast(`تعذر الاتصال بـ Gemini API (${err.message})، تم التقييم محليًا.`, 'error');
+        }
+      }
+
+      if (!evalData) {
+        evalData = evaluateInterviewAnswerRuleBased(qObj, answerText);
+      }
+
+      const record = {
+        questionId: qObj.id,
+        question: qObj.question,
+        answer: answerText,
+        score: evalData.score,
+        mistakes: evalData.mistakes,
+        improvedAnswer: evalData.improvedAnswer,
+        discussionNote: '',
+        discussed: false
+      };
+
+      if (existingIdx !== -1) {
+        session.answers[existingIdx] = record;
+      } else {
+        session.answers.push(record);
+      }
+
+      saveStore();
+      isRunningInterviewEval = false;
+      renderCurrentView();
+    }
+
+    function saveDiscussionAndNextQuestion(qId) {
+      const noteEl = document.getElementById('interview-discussion-note');
+      const noteText = noteEl ? noteEl.value.trim() : '';
+      const session = store.interviewSession;
+      const item = session.answers.find(a => a.questionId === qId);
+      if (item) {
+        item.discussionNote = noteText;
+        item.discussed = true;
+      }
+      if (session.currentIndex < interviewQuestionBank.length - 1) {
+        session.currentIndex++;
+      } else {
+        showToast('أنهيت جميع الأسئلة المتاحة في الجلسة! يمكنك مراجعة التقييمات أو بدء جولة جديدة.');
+      }
+      saveStore();
+      renderCurrentView();
+    }
+
+    function resetInterviewSession() {
+      store.interviewSession = { currentIndex: 0, answers: [] };
+      saveStore();
+      renderCurrentView();
+      showToast('تم بدء جلسة مقابلة جديدة');
+    }
+
+    /* ==================== التنقل والواجهات ==================== */
+    const navItems = [
+      { id: 'dashboard', label: 'لوحة التحكم', short: 'الرئيسية', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>` },
+      { id: 'profile', label: 'ملفي المهني', short: 'ملفي', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>` },
+      { id: 'search', label: 'البحث والملاءمة', short: 'الوظائف', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>` },
+      { id: 'applications', label: 'متابعة التقديم', short: 'التقديم', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>` },
+      { id: 'coach', label: 'التقييم المهني', short: 'التقييم', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>` },
+      { id: 'interview', label: 'محاكي المقابلات', short: 'المقابلات', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>` },
+      { id: 'reminders', label: 'التذكيرات الذكية', short: 'التذكيرات', desktopOnly: true, icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>` },
+      { id: 'stats', label: 'الإحصائيات والرسوم', short: 'الإحصائيات', desktopOnly: true, icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>` }
+    ];
+
+    function renderNavigation() {
+      const dNav = document.getElementById('desktop-nav');
+      const mNav = document.getElementById('mobile-nav-items');
+
+      dNav.innerHTML = navItems.map(item => {
+        const active = currentTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-medium transition ${
+              active ? 'bg-mauve-600 text-white shadow-soft font-semibold' : 'text-stone-700 hover:bg-beige-200/70 hover:text-mauve-900'
+            }">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${item.icon}</svg>
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      const mobileList = navItems.filter(i => !i.desktopOnly);
+      mNav.innerHTML = mobileList.map(item => {
+        const active = currentTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')"
+            class="flex flex-col items-center justify-center py-1 px-0.5 rounded-xl transition ${
+              active ? 'text-mauve-700 font-bold' : 'text-stone-400 hover:text-mauve-700'
+            }">
+            <div class="p-1 rounded-xl ${active ? 'bg-mauve-100 text-mauve-800' : ''}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="${active ? '2.3' : '1.9'}" viewBox="0 0 24 24">${item.icon}</svg>
+            </div>
+            <span class="text-[10px] mt-0.5 truncate max-w-full">${item.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      renderNavigation();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentView() {
+      const container = document.getElementById('app-content');
+      switch (currentTab) {
+        case 'dashboard': container.innerHTML = renderDashboardView(); break;
+        case 'profile': container.innerHTML = renderProfileView(); break;
+        case 'search': container.innerHTML = renderSearchView(); break;
+        case 'applications': container.innerHTML = renderApplicationsView(); break;
+        case 'coach': container.innerHTML = renderCoachView(); break;
+        case 'interview': container.innerHTML = renderInterviewView(); break;
+        case 'reminders': container.innerHTML = renderRemindersView(); break;
+        case 'stats':
+          container.innerHTML = renderStatsView();
+          setTimeout(renderStatsCharts, 40);
+          break;
+      }
+    }
+
+    /* ==================== 1. لوحة التحكم الرئيسية ==================== */
+    function renderDashboardView() {
+      const validJobs = store.jobs.filter(j => !isExcludedJob(j));
+      const suitableJobs = validJobs.filter(j => analyzeJobFit(j).score >= 60);
+      const appliedCount = store.applications.filter(a => ['تم التقديم', 'قيد المراجعة', 'مقابلة', 'قبول'].includes(a.status)).length;
+      const interviewCount = store.applications.filter(a => a.status === 'مقابلة').length;
+      const avgMatch = validJobs.length > 0
+        ? Math.round(validJobs.reduce((acc, j) => acc + analyzeJobFit(j).score, 0) / validJobs.length)
+        : 0;
+
+      const smartAlerts = computeSmartReminders();
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- بطاقة الترحيب والملف السريع -->
+          <div class="rounded-3xl bg-gradient-to-bl from-mauve-600 via-mauve-700 to-mauve-900 text-white p-6 sm:p-7 shadow-soft">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="space-y-1.5">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-medium">مساعدك المهني الذكي • ${escapeHTML(store.profile.targetCity)}</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl">أهلًا بك في «فرصتي المهنية»</h2>
+                <p class="text-xs sm:text-sm text-mauve-100 max-w-2xl leading-relaxed">
+                  ${escapeHTML(store.profile.degree)} — ${escapeHTML(store.profile.university)} (${escapeHTML(store.profile.graduationYear)}) • الإنجليزية: ${escapeHTML(store.profile.englishLevel)}
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2.5 shrink-0">
+                <button onclick="switchTab('search')" class="px-4 py-2.5 rounded-2xl bg-white text-mauve-900 hover:bg-beige-100 text-xs font-bold transition shadow-xs">
+                  البحث وتحليل الملاءمة
+                </button>
+                <button onclick="switchTab('profile')" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold border border-white/20 transition">
+                  تعديل ملفي المهني
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- بطاقات المؤشرات -->
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+            <div onclick="switchTab('search')" class="cursor-pointer bg-white rounded-2xl p-4 border border-beige-200 shadow-card hover:border-mauve-300 transition">
+              <p class="text-[11px] text-stone-500 font-medium">الوظائف المسجلة</p>
+              <p class="font-display font-bold text-2xl text-mauve-900 mt-1">${validJobs.length}</p>
+              <p class="text-[10px] text-stone-400 mt-1">بعد استبعاد المبيعات/الكاشير</p>
+            </div>
+            <div onclick="switchTab('search')" class="cursor-pointer bg-white rounded-2xl p-4 border border-beige-200 shadow-card hover:border-mauve-300 transition">
+              <p class="text-[11px] text-stone-500 font-medium">الوظائف المناسبة</p>
+              <p class="font-display font-bold text-2xl text-emerald-700 mt-1">${suitableJobs.length}</p>
+              <p class="text-[10px] text-stone-400 mt-1">ملاءمة 60% فأكثر</p>
+            </div>
+            <div onclick="switchTab('applications')" class="cursor-pointer bg-white rounded-2xl p-4 border border-beige-200 shadow-card hover:border-mauve-300 transition">
+              <p class="text-[11px] text-stone-500 font-medium">الطلبات المقدمة</p>
+              <p class="font-display font-bold text-2xl text-mauve-900 mt-1">${appliedCount}</p>
+              <p class="text-[10px] text-stone-400 mt-1">من أصل ${store.applications.length} متابعة</p>
+            </div>
+            <div onclick="switchTab('applications')" class="cursor-pointer bg-white rounded-2xl p-4 border border-beige-200 shadow-card hover:border-mauve-300 transition">
+              <p class="text-[11px] text-stone-500 font-medium">المقابلات</p>
+              <p class="font-display font-bold text-2xl text-mauve-700 mt-1">${interviewCount}</p>
+              <p class="text-[10px] text-stone-400 mt-1">حالة مقابلة</p>
+            </div>
+            <div onclick="switchTab('stats')" class="cursor-pointer col-span-2 lg:col-span-1 bg-white rounded-2xl p-4 border border-beige-200 shadow-card hover:border-mauve-300 transition">
+              <p class="text-[11px] text-stone-500 font-medium">متوسط الملاءمة</p>
+              <p class="font-display font-bold text-2xl text-mauve-800 mt-1">${avgMatch}%</p>
+              <p class="text-[10px] text-stone-400 mt-1">توافق مع ملفك</p>
+            </div>
+          </div>
+
+          <!-- التنبيهات الذكية + البوابات الرسمية الموثوقة -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-base text-mauve-900">التنبيهات الذكية لليوم</h3>
+                <button onclick="switchTab('reminders')" class="text-xs text-mauve-600 font-semibold hover:underline">إدارة التذكيرات</button>
+              </div>
+              ${smartAlerts.length === 0 ? `
+                <p class="text-xs text-stone-500 py-6 text-center bg-beige-50 rounded-2xl">لا توجد تنبيهات ذكية غير مقروءة لليوم.</p>
+              ` : `
+                <div class="space-y-3">
+                  ${smartAlerts.slice(0, 4).map(al => `
+                    <div class="p-3.5 rounded-2xl bg-ivory border border-beige-200 flex items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <span class="text-[10px] font-bold text-mauve-700 bg-mauve-50 px-2 py-0.5 rounded-md">${escapeHTML(al.type)}</span>
+                        <p class="text-xs sm:text-sm font-bold text-mauve-950 mt-1">${escapeHTML(al.title)}</p>
+                        <p class="text-[11px] text-stone-500 mt-0.5 leading-relaxed">${escapeHTML(al.detail)}</p>
+                        <button onclick="switchTab('${al.actionTab}')" class="text-[11px] font-bold text-mauve-600 hover:underline mt-1.5 inline-block">الانتقال إلى القسم ←</button>
+                      </div>
+                      <button onclick="dismissSmartAlert('${al.key}')" class="text-stone-400 hover:text-stone-700 text-xs p-1">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-base text-mauve-900">بوابات التوظيف الرسمية الموثوقة</h3>
+                <span class="text-[10px] text-stone-400">مكة المكرمة أولًا</span>
+              </div>
+              <p class="text-[11px] text-stone-500 mb-3 leading-relaxed">
+                لضمان الشفافية وعدم اختلاق إعلانات، لا يربط الموقع تلقائيًا بقاعدة بيانات خارجية مغلقة؛ افتح البوابات الرسمية أدناه ثم سجّل الفرص المناسبة لتحليل ملاءمتها.
+              </p>
+              <div class="space-y-2.5">
+                ${trustedJobPortals.map(p => `
+                  <a href="${p.url}" target="_blank" rel="noopener noreferrer"
+                    class="block p-3 rounded-2xl bg-ivory hover:bg-mauve-50 border border-beige-200 hover:border-mauve-300 transition">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-mauve-900">${escapeHTML(p.name)}</span>
+                      <span class="text-[11px] font-semibold text-mauve-600 shrink-0">فتح ↗</span>
+                    </div>
+                    <p class="text-[11px] text-stone-500 mt-0.5">${escapeHTML(p.focus)}</p>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== 2. ملفي المهني (Editable Profile) ==================== */
+    function renderProfileView() {
+      const p = store.profile;
+      return `
+        <div class="space-y-6 fade-in">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-mauve-900">ملفي المهني</h2>
+            <p class="text-xs text-stone-500 mt-1">تُستخدم هذه البيانات مباشرة في حساب نسب الملاءمة وتقييم السيرة الذاتية وتدريب المقابلات</p>
+          </div>
+
+          <form onsubmit="saveProfileData(event)" class="bg-white rounded-3xl p-5 sm:p-7 border border-beige-200 shadow-card space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-mauve-900 mb-1.5">المؤهل العلمي</label>
+                <input type="text" id="prof-degree" value="${escapeHTML(p.degree)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-mauve-900 mb-1.5">الجامعة</label>
+                <input type="text" id="prof-university" value="${escapeHTML(p.university)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-mauve-900 mb-1.5">سنة التخرج</label>
+                <input type="text" id="prof-grad-year" value="${escapeHTML(p.graduationYear)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-mauve-900 mb-1.5">المدينة المستهدفة</label>
+                <input type="text" id="prof-city" value="${escapeHTML(p.targetCity)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+                <label class="inline-flex items-center gap-2 mt-2 text-xs text-stone-600 cursor-pointer">
+                  <input type="checkbox" id="prof-allow-other-cities" ${p.allowOtherCities ? 'checked' : ''} class="rounded text-mauve-600" />
+                  <span>إظهار خيارات مدن أخرى عند الطلب في البحث</span>
+                </label>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-mauve-900 mb-1.5">مستوى اللغة الإنجليزية</label>
+                <select id="prof-english" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm">
+                  <option value="مبتدئ" ${p.englishLevel === 'مبتدئ' ? 'selected' : ''}>مبتدئ</option>
+                  <option value="متوسط" ${p.englishLevel === 'متوسط' ? 'selected' : ''}>متوسط</option>
+                  <option value="جيد جدًا" ${p.englishLevel === 'جيد جدًا' ? 'selected' : ''}>جيد جدًا</option>
+                  <option value="متقدم" ${p.englishLevel === 'متقدم' ? 'selected' : ''}>متقدم</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-mauve-900 mb-1.5">الخبرات العملية والتطوعية</label>
+              <textarea id="prof-experience" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm leading-relaxed">${escapeHTML(p.experience)}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-mauve-900 mb-1.5">المهارات المهنية والتقنية</label>
+              <textarea id="prof-skills" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm leading-relaxed">${escapeHTML(p.skills)}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-mauve-900 mb-1.5">ملخص السيرة الذاتية</label>
+              <textarea id="prof-cv" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm leading-relaxed">${escapeHTML(p.cvSummary)}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-mauve-900 mb-1.5">نموذج خطاب التقديم (Cover Letter)</label>
+              <textarea id="prof-cover" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm leading-relaxed">${escapeHTML(p.coverLetterTemplate)}</textarea>
+            </div>
+
+            <div class="flex justify-end pt-3 border-t border-beige-100">
+              <button type="submit" class="px-6 py-2.5 rounded-2xl bg-mauve-600 hover:bg-mauve-700 text-white text-sm font-bold shadow-xs transition">
+                حفظ تحديثات الملف المهني
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function saveProfileData(e) {
+      e.preventDefault();
+      store.profile = {
+        degree: document.getElementById('prof-degree').value.trim(),
+        university: document.getElementById('prof-university').value.trim(),
+        graduationYear: document.getElementById('prof-grad-year').value.trim(),
+        targetCity: document.getElementById('prof-city').value.trim(),
+        allowOtherCities: document.getElementById('prof-allow-other-cities').checked,
+        englishLevel: document.getElementById('prof-english').value,
+        experience: document.getElementById('prof-experience').value.trim(),
+        skills: document.getElementById('prof-skills').value.trim(),
+        cvSummary: document.getElementById('prof-cv').value.trim(),
+        coverLetterTemplate: document.getElementById('prof-cover').value.trim()
+      };
+      saveStore();
+      renderCurrentView();
+      showToast('تم حفظ بيانات ملفك المهني بنجاح');
+    }
+
+    /* ==================== 3. محرك البحث وتحليل الملاءمة ==================== */
+    function renderSearchView() {
+      const targetCity = (store.profile.targetCity || 'مكة المكرمة').trim().toLowerCase();
+
+      // تطبيق التصفية والاستبعاد
+      let list = store.jobs.filter(job => {
+        if (isExcludedJob(job)) return false;
+        if (!store.profile.allowOtherCities && job.city && !job.city.toLowerCase().includes(targetCity)) {
+          return false;
+        }
+        if (jobSectorFilter !== 'all' && job.sector !== jobSectorFilter) return false;
+        if (jobStatusFilter !== 'all' && job.status !== jobStatusFilter) return false;
+        if (jobSearchQuery.trim()) {
+          const q = jobSearchQuery.trim().toLowerCase();
+          const hay = `${job.title} ${job.company} ${job.city} ${job.sector} ${job.skills} ${job.requirements}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      // أولوية المدينة المستهدفة أولًا ثم أعلى نسبة ملاءمة
+      list.sort((a, b) => {
+        const aInCity = (a.city || '').toLowerCase().includes(targetCity) ? 1 : 0;
+        const bInCity = (b.city || '').toLowerCase().includes(targetCity) ? 1 : 0;
+        if (aInCity !== bInCity) return bInCity - aInCity;
+        return analyzeJobFit(b).score - analyzeJobFit(a).score;
+      });
+
+      const selectedJob = store.jobs.find(j => j.id === selectedJobForAnalysisId) || list[0] || null;
+      const selectedAnalysis = selectedJob ? analyzeJobFit(selectedJob) : null;
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-mauve-900">محرك البحث وتحليل الملاءمة</h2>
+              <p class="text-xs text-stone-500 mt-1">
+                الأولوية لـ <strong>${escapeHTML(store.profile.targetCity)}</strong> • استبعاد المبيعات والكاشير والتسويق البيعي: <strong>${store.excludeSalesAndCashier ? 'مفعّل' : 'متوقف'}</strong>
+              </p>
+            </div>
+            <button onclick="openJobModal()" class="px-5 py-2.5 rounded-2xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+              + تسجيل فرصة وظيفية
+            </button>
+          </div>
+
+          <!-- شريط الصدق التقني وإعدادات الفلترة -->
+          <div class="bg-beige-100/90 rounded-2xl p-4 border border-beige-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <p class="text-stone-700 leading-relaxed">
+              <strong>تنويه شفاف:</strong> لا يتم اختلاق أي وظيفة أو رابط وهمي. أضف الإعلانات التي تجدها من البوابات الرسمية لكي يحسب الموقع نسبة الملاءمة والفجوات ونقاط القوة بدقة.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <label class="inline-flex items-center gap-1.5 font-semibold text-mauve-900 cursor-pointer">
+                <input type="checkbox" ${store.excludeSalesAndCashier ? 'checked' : ''} onchange="toggleExcludeSales(this.checked)" class="rounded text-mauve-600" />
+                <span>استبعاد المبيعات والكاشير</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 font-semibold text-mauve-900 cursor-pointer">
+                <input type="checkbox" ${store.profile.allowOtherCities ? 'checked' : ''} onchange="toggleOtherCities(this.checked)" class="rounded text-mauve-600" />
+                <span>عرض مدن أخرى</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- أدوات البحث والتصفية -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" value="${escapeHTML(jobSearchQuery)}" oninput="updateJobSearchQuery(this.value)"
+              placeholder="ابحث بالمسمى: باحث اجتماعي، مساعد إداري، استقبال..."
+              class="px-4 py-2.5 rounded-2xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-xs sm:text-sm" />
+            <select onchange="updateJobSectorFilter(this.value)" class="px-3.5 py-2.5 rounded-2xl bg-white border border-beige-200 outline-none text-xs sm:text-sm">
+              <option value="all" ${jobSectorFilter === 'all' ? 'selected' : ''}>جميع القطاعات المستهدفة</option>
+              <option value="الجمعيات والمؤسسات غير الربحية" ${jobSectorFilter === 'الجمعيات والمؤسسات غير الربحية' ? 'selected' : ''}>الجمعيات والمؤسسات غير الربحية</option>
+              <option value="المستشفيات والمراكز الصحية" ${jobSectorFilter === 'المستشفيات والمراكز الصحية' ? 'selected' : ''}>المستشفيات والمراكز الصحية</option>
+              <option value="إدارية في الفنادق" ${jobSectorFilter === 'إدارية في الفنادق' ? 'selected' : ''}>إدارية في الفنادق</option>
+              <option value="أعمال إدارية واستقبال" ${jobSectorFilter === 'أعمال إدارية واستقبال' ? 'selected' : ''}>أعمال إدارية واستقبال</option>
+              <option value="خدمة عملاء غير بيعية" ${jobSectorFilter === 'خدمة عملاء غير بيعية' ? 'selected' : ''}>خدمة عملاء غير بيعية</option>
+              <option value="إدخال بيانات وأرشفة" ${jobSectorFilter === 'إدخال بيانات وأرشفة' ? 'selected' : ''}>إدخال بيانات وأرشفة</option>
+            </select>
+            <select onchange="updateJobStatusFilter(this.value)" class="px-3.5 py-2.5 rounded-2xl bg-white border border-beige-200 outline-none text-xs sm:text-sm">
+              <option value="all" ${jobStatusFilter === 'all' ? 'selected' : ''}>نشطة ومنتهية</option>
+              <option value="active" ${jobStatusFilter === 'active' ? 'selected' : ''}>الوظائف النشطة فقط</option>
+              <option value="expired" ${jobStatusFilter === 'expired' ? 'selected' : ''}>الوظائف المنتهية</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- قائمة الوظائف المسجلة -->
+            <div class="lg:col-span-6 space-y-3">
+              ${list.length === 0 ? `
+                <div class="bg-white rounded-3xl p-8 text-center border border-beige-200 shadow-card space-y-3">
+                  <p class="text-sm font-bold text-mauve-900">لا توجد فرص وظيفية مطابقة حاليًا في قائمتك</p>
+                  <p class="text-xs text-stone-500 leading-relaxed">
+                    سجّل أي فرصة وظيفية تجدها في مكة المكرمة (مثل باحث اجتماعي، مساعد إداري، منسق إداري، استقبال، أو في الجمعيات والمستشفيات والفنادق) ليقوم المحلل بتقييمها فورًا.
+                  </p>
+                  <button onclick="openJobModal()" class="px-5 py-2.5 rounded-xl bg-mauve-600 text-white text-xs font-bold hover:bg-mauve-700">+ إضافة فرصة وظيفية</button>
+                </div>
+              ` : list.map(job => {
+                const an = analyzeJobFit(job);
+                const isSelected = selectedJob && selectedJob.id === job.id;
+                const isActive = job.status === 'active';
+                return `
+                  <div onclick="selectJobForAnalysis('${job.id}')"
+                    class="cursor-pointer bg-white rounded-2xl p-4 border transition shadow-card ${
+                      isSelected ? 'border-mauve-600 ring-2 ring-mauve-100' : 'border-beige-200 hover:border-mauve-300'
+                    }">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                            isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-stone-100 text-stone-500'
+                          }">${isActive ? 'نشط' : 'منتهي'}</span>
+                          <span class="px-2 py-0.5 rounded-md bg-mauve-50 text-mauve-800 text-[10px] font-semibold">${escapeHTML(job.city)}</span>
+                          <span class="text-[10px] text-stone-400">آخر تحديث: ${job.updatedAt || getTodayStr()}</span>
+                        </div>
+                        <h4 class="font-bold text-sm sm:text-base text-mauve-950 truncate">${escapeHTML(job.title)}</h4>
+                        <p class="text-xs text-stone-600 truncate">${escapeHTML(job.company)} • ${escapeHTML(job.sector)}</p>
+                      </div>
+
+                      <div class="text-center px-3 py-1.5 rounded-2xl bg-mauve-50 border border-mauve-200 shrink-0">
+                        <span class="font-display font-bold text-base text-mauve-800">${an.score}%</span>
+                        <p class="text-[9px] text-mauve-600">ملاءمة</p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-beige-100 text-xs">
+                      <button onclick="event.stopPropagation(); moveJobToApplications('${job.id}')" class="text-mauve-700 hover:underline font-bold">
+                        نقل إلى متابعة التقديم ←
+                      </button>
+                      <div class="flex items-center gap-2">
+                        <button onclick="event.stopPropagation(); openJobModal('${job.id}')" class="text-stone-500 hover:text-mauve-800 text-xs">تعديل</button>
+                        <button onclick="event.stopPropagation(); deleteJob('${job.id}')" class="text-stone-400 hover:text-rose-600 text-xs">حذف</button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- لوحة تحليل ملاءمة الوظيفة التفصيلي -->
+            <div class="lg:col-span-6">
+              ${!selectedJob || !selectedAnalysis ? `
+                <div class="bg-white rounded-3xl p-6 border border-beige-200 shadow-card text-center text-xs text-stone-500">
+                  اختر أو أضف فرصة وظيفية لعرض تحليل الملاءمة المفصل من 100%.
+                </div>
+              ` : `
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card space-y-4 sticky top-20">
+                  <div class="flex items-center justify-between gap-3 pb-3 border-b border-beige-100">
+                    <div>
+                      <span class="text-[11px] font-bold text-mauve-600">تحليل ملاءمة الوظيفة</span>
+                      <h3 class="font-display font-bold text-lg text-mauve-950">${escapeHTML(selectedJob.title)}</h3>
+                      <p class="text-xs text-stone-500">${escapeHTML(selectedJob.company)} — ${escapeHTML(selectedJob.city)}</p>
+                    </div>
+                    <div class="w-16 h-16 rounded-2xl bg-mauve-600 text-white flex flex-col items-center justify-center shrink-0 shadow-xs">
+                      <span class="font-display font-bold text-xl leading-none">${selectedAnalysis.score}%</span>
+                      <span class="text-[10px] mt-0.5 opacity-90">ملاءمة</span>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-2xl bg-ivory border border-beige-200">
+                      <p class="font-bold text-mauve-900 mb-1">مدى التوافق مع التخصص</p>
+                      <p class="text-stone-600 leading-relaxed">${escapeHTML(selectedAnalysis.specialtyMatchText)}</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-ivory border border-beige-200">
+                      <p class="font-bold text-mauve-900 mb-1">مدى التوافق مع الخبرات</p>
+                      <p class="text-stone-600 leading-relaxed">${escapeHTML(selectedAnalysis.expMatchText)}</p>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-2xl bg-beige-50 border border-beige-200 text-xs space-y-1.5">
+                    <p><strong class="text-mauve-900">المهارات المطلوبة:</strong> <span class="text-stone-700">${escapeHTML(selectedAnalysis.requiredSkillsSummary)}</span></p>
+                    <p><strong class="text-mauve-900">المؤهلات والشروط:</strong> <span class="text-stone-700">${escapeHTML(selectedAnalysis.qualificationsSummary)}</span></p>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                      <p class="font-bold text-emerald-900 mb-1.5">نقاط القوة لديك</p>
+                      <ul class="space-y-1 text-emerald-800 list-disc list-inside">
+                        ${(selectedAnalysis.strengths.length ? selectedAnalysis.strengths : ['توافق عام مع المهام الإدارية والتواصل']).map(s => `<li>${escapeHTML(s)}</li>`).join('')}
+                      </ul>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200">
+                      <p class="font-bold text-amber-900 mb-1.5">الفجوات التي تحتاج لتطوير</p>
+                      <ul class="space-y-1 text-amber-800 list-disc list-inside">
+                        ${(selectedAnalysis.gaps.length ? selectedAnalysis.gaps : ['لا توجد فجوات حرجة ظاهرة في البيانات المدخلة']).map(g => `<li>${escapeHTML(g)}</li>`).join('')}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-2xl bg-mauve-50/70 border border-mauve-200 text-xs">
+                    <p class="font-bold text-mauve-900 mb-1">أسباب نسبة الملاءمة (${selectedAnalysis.score}%):</p>
+                    <ul class="space-y-1 text-mauve-800 list-disc list-inside">
+                      ${selectedAnalysis.reasons.map(r => `<li>${escapeHTML(r)}</li>`).join('')}
+                    </ul>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    ${selectedJob.url ? `<a href="${escapeHTML(selectedJob.url)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-beige-100 hover:bg-beige-200 text-mauve-900 text-xs font-bold">فتح رابط الإعلان ↗</a>` : '<span></span>'}
+                    <button onclick="moveJobToApplications('${selectedJob.id}')" class="px-5 py-2.5 rounded-xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs font-bold shadow-xs">
+                      نقل إلى لوحة متابعة التقديم
+                    </button>
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateJobSearchQuery(v) { jobSearchQuery = v; renderCurrentView(); }
+    function updateJobSectorFilter(v) { jobSectorFilter = v; renderCurrentView(); }
+    function updateJobStatusFilter(v) { jobStatusFilter = v; renderCurrentView(); }
+    function selectJobForAnalysis(id) { selectedJobForAnalysisId = id; renderCurrentView(); }
+    function toggleExcludeSales(val) { store.excludeSalesAndCashier = val; saveStore(); renderCurrentView(); }
+    function toggleOtherCities(val) { store.profile.allowOtherCities = val; saveStore(); renderCurrentView(); }
+
+    function openJobModal(jobId = null) {
+      const form = document.getElementById('job-form');
+      form.reset();
+      if (jobId) {
+        const j = store.jobs.find(x => x.id === jobId);
+        if (!j) return;
+        document.getElementById('job-modal-title').textContent = 'تعديل الفرصة الوظيفية';
+        document.getElementById('job-id').value = j.id;
+        document.getElementById('job-title').value = j.title;
+        document.getElementById('job-company').value = j.company;
+        document.getElementById('job-city').value = j.city || store.profile.targetCity;
+        document.getElementById('job-sector').value = j.sector || 'أعمال إدارية واستقبال';
+        document.getElementById('job-status').value = j.status || 'active';
+        document.getElementById('job-url').value = j.url || '';
+        document.getElementById('job-deadline').value = j.deadline || '';
+        document.getElementById('job-skills').value = j.skills || '';
+        document.getElementById('job-requirements').value = j.requirements || '';
+      } else {
+        document.getElementById('job-modal-title').textContent = 'تسجيل فرصة وظيفية حقيقية';
+        document.getElementById('job-id').value = '';
+        document.getElementById('job-city').value = store.profile.targetCity || 'مكة المكرمة';
+      }
+      document.getElementById('job-modal').classList.remove('hidden');
+    }
+
+    function saveJob(e) {
+      e.preventDefault();
+      const id = document.getElementById('job-id').value;
+      const title = document.getElementById('job-title').value.trim();
+      const company = document.getElementById('job-company').value.trim();
+      const city = document.getElementById('job-city').value.trim() || 'مكة المكرمة';
+      const sector = document.getElementById('job-sector').value;
+      const status = document.getElementById('job-status').value;
+      const url = document.getElementById('job-url').value.trim();
+      const deadline = document.getElementById('job-deadline').value;
+      const skills = document.getElementById('job-skills').value.trim();
+      const requirements = document.getElementById('job-requirements').value.trim();
+
+      if (!title || !company) {
+        showToast('يرجى إدخال المسمى الوظيفي واسم الجهة', 'error');
+        return;
+      }
+
+      if (id) {
+        const idx = store.jobs.findIndex(x => x.id === id);
+        if (idx !== -1) {
+          store.jobs[idx] = { ...store.jobs[idx], title, company, city, sector, status, url, deadline, skills, requirements, updatedAt: getTodayStr() };
+          selectedJobForAnalysisId = id;
+          showToast('تم تحديث الفرصة الوظيفية وتحليلها');
+        }
+      } else {
+        const newId = generateId();
+        store.jobs.unshift({
+          id: newId,
+          title,
+          company,
+          city,
+          sector,
+          status,
+          url,
+          deadline,
+          skills,
+          requirements,
+          updatedAt: getTodayStr()
+        });
+        selectedJobForAnalysisId = newId;
+        showToast('تم تسجيل الفرصة وحساب نسبة الملاءمة');
+      }
+
+      saveStore();
+      closeModal('job-modal');
+      renderCurrentView();
+    }
+
+    function deleteJob(id) {
+      store.jobs = store.jobs.filter(x => x.id !== id);
+      if (selectedJobForAnalysisId === id) selectedJobForAnalysisId = null;
+      saveStore();
+      renderCurrentView();
+      showToast('تم حذف الفرصة الوظيفية', 'info');
+    }
+
+    function moveJobToApplications(jobId) {
+      const job = store.jobs.find(x => x.id === jobId);
+      if (!job) return;
+      store.applications.unshift({
+        id: generateId(),
+        company: job.company,
+        role: job.title,
+        url: job.url || '',
+        postedDate: job.updatedAt || getTodayStr(),
+        deadlineDate: job.deadline || '',
+        appliedDate: '',
+        status: 'لم أقدم',
+        notes: `نُقلت من محلل الملاءمة (${analyzeJobFit(job).score}% ملاءمة) — ${job.city}`,
+        updatedAt: getTodayStr()
+      });
+      saveStore();
+      showToast('تم نقل الوظيفة إلى لوحة متابعة التقديم');
+      switchTab('applications');
+    }
+
+    /* ==================== 4. متابعة التقديم (Applications Tracker) ==================== */
+    const applicationStatuses = ['لم أقدم', 'تم التقديم', 'قيد المراجعة', 'مقابلة', 'قبول', 'رفض'];
+
+    function getStatusBadgeStyle(st) {
+      switch (st) {
+        case 'قبول': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        case 'مقابلة': return 'bg-mauve-100 text-mauve-900 border-mauve-300';
+        case 'قيد المراجعة': return 'bg-sky-50 text-sky-800 border-sky-200';
+        case 'تم التقديم': return 'bg-amber-50 text-amber-800 border-amber-200';
+        case 'رفض': return 'bg-rose-50 text-rose-700 border-rose-200';
+        default: return 'bg-beige-100 text-stone-700 border-beige-300';
+      }
+    }
+
+    function renderApplicationsView() {
+      const filtered = appStatusFilter === 'all'
+        ? store.applications
+        : store.applications.filter(a => a.status === appStatusFilter);
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-mauve-900">متابعة التقديم</h2>
+              <p class="text-xs text-stone-500 mt-1">تتبع حالة كل طلب ومواعيد التقديم والملاحظات الخاصة بكل جهة</p>
+            </div>
+            <button onclick="openApplicationModal()" class="px-5 py-2.5 rounded-2xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+              + إضافة طلب تقديم
+            </button>
+          </div>
+
+          <!-- فلترة حسب حالة الطلب -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="setAppStatusFilter('all')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${appStatusFilter === 'all' ? 'bg-mauve-600 text-white' : 'bg-white text-stone-600 border border-beige-200'}">
+              الكل (${store.applications.length})
+            </button>
+            ${applicationStatuses.map(st => `
+              <button onclick="setAppStatusFilter('${st}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${appStatusFilter === st ? 'bg-mauve-600 text-white' : 'bg-white text-stone-600 border border-beige-200'}">
+                ${st} (${store.applications.filter(a => a.status === st).length})
+              </button>
+            `).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-3xl p-10 text-center border border-beige-200 shadow-card">
+              <p class="text-sm font-bold text-mauve-900">لا توجد طلبات تقديم مسجلة في هذا التصنيف</p>
+              <p class="text-xs text-stone-500 mt-1 mb-4">أضف طلبًا جديدًا أو انقل فرصة مباشرة من قسم البحث والملاءمة.</p>
+              <button onclick="openApplicationModal()" class="px-5 py-2.5 rounded-xl bg-mauve-600 text-white text-xs font-bold hover:bg-mauve-700">+ إضافة طلب تقديم</button>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${filtered.map(app => `
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-beige-200 shadow-card space-y-3">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h4 class="font-bold text-base text-mauve-950">${escapeHTML(app.role)}</h4>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getStatusBadgeStyle(app.status)}">${escapeHTML(app.status)}</span>
+                      </div>
+                      <p class="text-xs font-medium text-mauve-700 mt-0.5">${escapeHTML(app.company)}</p>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <select onchange="quickUpdateAppStatus('${app.id}', this.value)" class="px-3 py-1.5 rounded-xl bg-ivory border border-beige-300 text-xs font-semibold text-mauve-900 outline-none">
+                        ${applicationStatuses.map(s => `<option value="${s}" ${app.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                      </select>
+                      <button onclick="openApplicationModal('${app.id}')" class="px-3 py-1.5 rounded-xl bg-beige-100 hover:bg-beige-200 text-xs font-semibold text-stone-700">تعديل</button>
+                      <button onclick="deleteApplication('${app.id}')" class="px-2.5 py-1.5 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 text-xs">✕</button>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-stone-500 bg-ivory p-3 rounded-xl border border-beige-100">
+                    <span>تاريخ النشر: <strong>${app.postedDate || 'غير محدد'}</strong></span>
+                    <span>آخر موعد للتقديم: <strong>${app.deadlineDate || 'غير محدد'}</strong></span>
+                    <span>تاريخ تقديم الطلب: <strong>${app.appliedDate || 'لم يُحدد'}</strong></span>
+                  </div>
+
+                  ${app.notes ? `<p class="text-xs text-stone-600 leading-relaxed"><strong class="text-mauve-900">ملاحظات:</strong> ${escapeHTML(app.notes)}</p>` : ''}
+
+                  ${app.url ? `<a href="${escapeHTML(app.url)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-mauve-600 hover:underline">رابط التقديم ↗</a>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setAppStatusFilter(st) { appStatusFilter = st; renderCurrentView(); }
+
+    function openApplicationModal(appId = null) {
+      const form = document.getElementById('app-form');
+      form.reset();
+      if (appId) {
+        const a = store.applications.find(x => x.id === appId);
+        if (!a) return;
+        document.getElementById('app-modal-title').textContent = 'تعديل طلب التقديم';
+        document.getElementById('app-id').value = a.id;
+        document.getElementById('app-company').value = a.company;
+        document.getElementById('app-role').value = a.role;
+        document.getElementById('app-url').value = a.url || '';
+        document.getElementById('app-posted').value = a.postedDate || '';
+        document.getElementById('app-deadline').value = a.deadlineDate || '';
+        document.getElementById('app-applied').value = a.appliedDate || '';
+        document.getElementById('app-status').value = a.status || 'لم أقدم';
+        document.getElementById('app-notes').value = a.notes || '';
+      } else {
+        document.getElementById('app-modal-title').textContent = 'إضافة طلب تقديم جديد';
+        document.getElementById('app-id').value = '';
+        document.getElementById('app-posted').value = getTodayStr();
+      }
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+
+    function saveApplication(e) {
+      e.preventDefault();
+      const id = document.getElementById('app-id').value;
+      const company = document.getElementById('app-company').value.trim();
+      const role = document.getElementById('app-role').value.trim();
+      const url = document.getElementById('app-url').value.trim();
+      const postedDate = document.getElementById('app-posted').value;
+      const deadlineDate = document.getElementById('app-deadline').value;
+      const appliedDate = document.getElementById('app-applied').value;
+      const status = document.getElementById('app-status').value;
+      const notes = document.getElementById('app-notes').value.trim();
+
+      if (!company || !role) {
+        showToast('يرجى إدخال اسم الجهة والمسمى الوظيفي', 'error');
+        return;
+      }
+
+      if (id) {
+        const idx = store.applications.findIndex(x => x.id === id);
+        if (idx !== -1) {
+          store.applications[idx] = { ...store.applications[idx], company, role, url, postedDate, deadlineDate, appliedDate, status, notes, updatedAt: getTodayStr() };
+          showToast('تم تحديث طلب التقديم');
+        }
+      } else {
+        store.applications.unshift({
+          id: generateId(),
+          company,
+          role,
+          url,
+          postedDate,
+          deadlineDate,
+          appliedDate,
+          status,
+          notes,
+          updatedAt: getTodayStr()
+        });
+        showToast('تمت إضافة الطلب إلى لوحة المتابعة');
+      }
+
+      saveStore();
+      closeModal('app-modal');
+      renderCurrentView();
+    }
+
+    function quickUpdateAppStatus(id, newStatus) {
+      const item = store.applications.find(x => x.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      if (newStatus === 'تم التقديم' && !item.appliedDate) {
+        item.appliedDate = getTodayStr();
+      }
+      item.updatedAt = getTodayStr();
+      saveStore();
+      renderCurrentView();
+      showToast(`تم تحديث الحالة إلى "${newStatus}"`);
+    }
+
+    function deleteApplication(id) {
+      store.applications = store.applications.filter(x => x.id !== id);
+      saveStore();
+      renderCurrentView();
+      showToast('تم حذف سجل التقديم', 'info');
+    }
+
+    /* ==================== 5. نظام التذكيرات الذكي ==================== */
+    function renderRemindersView() {
+      const smartAlerts = computeSmartReminders();
+      const notifPerm = ('Notification' in window) ? Notification.permission : 'unsupported';
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-mauve-900">نظام التذكيرات الذكي</h2>
+              <p class="text-xs text-stone-500 mt-1">تنبيهات يومية للوظائف المناسبة، مواعيد الانتهاء، متابعة الطلبات، التقديم اليومي، والوظائف غير المستكملة</p>
+            </div>
+            <button onclick="openCustomReminderModal()" class="px-5 py-2.5 rounded-2xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+              + إضافة تذكير بموعد
+            </button>
+          </div>
+
+          <!-- توضيح حدود المتصفح التقنية بوضوح -->
+          <div class="bg-beige-100 rounded-2xl p-4 border border-beige-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1 text-stone-700 leading-relaxed">
+              <p class="font-bold text-mauve-900">حدود إمكانيات المتصفح (بكل شفافية):</p>
+              <p>تعمل التذكيرات المجدولة وإشعارات المتصفح أثناء فتح/تحديث الصفحة أو عند منح إذن الإشعارات، ولا يرسل التطبيق إشعارات خارجية في الخلفية بعد إغلاق المتصفح لعدم وجود خادم دفع (Push Server).</p>
+              <p class="text-[11px] text-mauve-700">حالة إذن إشعارات المتصفح الحالية: <strong>${notifPerm === 'granted' ? 'مسموح' : notifPerm === 'denied' ? 'مرفوض من المتصفح' : 'غير محدد بعد'}</strong></p>
+            </div>
+            ${('Notification' in window && Notification.permission === 'default') ? `
+              <button onclick="requestBrowserNotificationPermission()" class="px-4 py-2 rounded-xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs font-bold shrink-0">
+                تفعيل إشعارات المتصفح
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- التنبيهات الذكية التلقائية -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card space-y-3">
+            <h3 class="font-display font-bold text-base text-mauve-900">التنبيهات الذكية الفورية (${smartAlerts.length})</h3>
+            ${smartAlerts.length === 0 ? `
+              <p class="text-xs text-stone-500 py-5 text-center bg-beige-50 rounded-2xl">تم إغلاق جميع التنبيهات الذكية الحالية.</p>
+            ` : smartAlerts.map(al => `
+              <div class="p-4 rounded-2xl bg-ivory border border-beige-200 flex items-start justify-between gap-3">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-md bg-mauve-100 text-mauve-800 text-[10px] font-bold">${escapeHTML(al.type)}</span>
+                  <h4 class="font-bold text-sm text-mauve-950 mt-1">${escapeHTML(al.title)}</h4>
+                  <p class="text-xs text-stone-600 mt-0.5">${escapeHTML(al.detail)}</p>
+                  <button onclick="switchTab('${al.actionTab}')" class="mt-2 text-xs font-bold text-mauve-700 hover:underline">الانتقال للقسم المعني ←</button>
+                </div>
+                <button onclick="dismissSmartAlert('${al.key}')" class="px-2.5 py-1 rounded-lg bg-beige-100 hover:bg-beige-200 text-xs text-stone-600">إغلاق</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- التذكيرات المجدولة حسب التاريخ والوقت -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card space-y-3">
+            <h3 class="font-display font-bold text-base text-mauve-900">التذكيرات المجدولة بمواعيد (${store.customReminders.length})</h3>
+            ${store.customReminders.length === 0 ? `
+              <p class="text-xs text-stone-500 py-5 text-center bg-beige-50 rounded-2xl">لا توجد تذكيرات مخصصة بموعد محدد حاليًا.</p>
+            ` : store.customReminders.map(r => `
+              <div class="p-3.5 rounded-2xl bg-ivory border border-beige-200 flex items-center justify-between gap-3 ${r.dismissed ? 'opacity-60' : ''}">
+                <div>
+                  <span class="text-[10px] font-bold text-mauve-700 bg-mauve-50 px-2 py-0.5 rounded-md">${escapeHTML(r.category)}</span>
+                  <p class="text-xs sm:text-sm font-bold text-mauve-950 mt-1">${escapeHTML(r.title)}</p>
+                  <p class="text-[11px] text-stone-500 mt-0.5">⏰ ${escapeHTML(r.datetime.replace('T', ' — '))}</p>
+                </div>
+                <button onclick="deleteCustomReminder('${r.id}')" class="p-2 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 text-xs">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openCustomReminderModal() {
+      document.getElementById('rem-form').reset();
+      document.getElementById('rem-date').value = getTodayStr();
+      const d = new Date(Date.now() + 30 * 60000);
+      document.getElementById('rem-time').value = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      document.getElementById('rem-modal').classList.remove('hidden');
+    }
+
+    function saveCustomReminder(e) {
+      e.preventDefault();
+      const title = document.getElementById('rem-title').value.trim();
+      const category = document.getElementById('rem-category').value;
+      const date = document.getElementById('rem-date').value;
+      const time = document.getElementById('rem-time').value;
+      if (!title || !date || !time) return;
+
+      store.customReminders.unshift({
+        id: generateId(),
+        title,
+        category,
+        datetime: `${date}T${time}`,
+        triggered: false,
+        dismissed: false
+      });
+      saveStore();
+      closeModal('rem-modal');
+      renderCurrentView();
+      showToast('تم حفظ التذكير المجدول');
+    }
+
+    function deleteCustomReminder(id) {
+      store.customReminders = store.customReminders.filter(r => r.id !== id);
+      saveStore();
+      renderCurrentView();
+      showToast('تم حذف التذكير', 'info');
+    }
+
+    /* ==================== 6. التقييم والنقد المهني الصارم ==================== */
+    function renderCoachView() {
+      const latest = store.evaluations[0] || null;
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-mauve-900">التقييم والنقد المهني</h2>
+            <p class="text-xs text-stone-500 mt-1">نقد موضوعي وصريح بلا مجاملات لتقييم سيرتك الذاتية وخطاب التقديم وملاءمة خبراتك ونقاط ضعفك</p>
+          </div>
+
+          <form onsubmit="runCareerEvaluation(event)" class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-mauve-900 mb-1">المسمى أو القطاع المستهدف للتقييم</label>
+                <input type="text" id="coach-target-role" placeholder="مثال: باحث اجتماعي في جمعية أو مساعد إداري في مكة" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm" />
+              </div>
+              <div class="flex items-end">
+                <p class="text-[11px] text-stone-500 bg-beige-50 px-3.5 py-2.5 rounded-xl border border-beige-200 w-full">
+                  يأخذ التقييم في الاعتبار: <strong>${escapeHTML(store.profile.degree)}</strong> (${escapeHTML(store.profile.graduationYear)})، <strong>${escapeHTML(store.profile.targetCity)}</strong>، والإنجليزية: <strong>${escapeHTML(store.profile.englishLevel)}</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-mauve-900 mb-1">نموذج إجابة في مقابلة أو طريقة تقديم نفسك (اختياري لزيادة دقة النقد)</label>
+              <textarea id="coach-interview-sample" rows="2" placeholder="اكتب كيف تقدم نفسك أو تجيب عن سؤال لماذا نختارك؟..." class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-beige-200 focus:border-mauve-500 outline-none text-sm"></textarea>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="px-6 py-2.5 rounded-2xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                إصدار التقييم المهني الصارم
+              </button>
+            </div>
+          </form>
+
+          ${latest ? `
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-beige-200 shadow-card space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-beige-100">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-md bg-mauve-50 text-mauve-800 text-[10px] font-bold">
+                    ${latest.mode === 'gemini-api' ? 'تقييم عبر Gemini API' : 'تقييم قواعدي موضوعي محلي'} • ${latest.date}
+                  </span>
+                  <h3 class="font-display font-bold text-xl text-mauve-950 mt-1">تقرير التقييم المهني</h3>
+                </div>
+                <div class="px-5 py-3 rounded-2xl bg-mauve-700 text-white text-center shrink-0">
+                  <span class="font-display font-bold text-2xl">${latest.score}</span>
+                  <span class="text-xs opacity-85"> / 100</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                  <h4 class="font-bold text-emerald-950 mb-2">1 & 2) نقاط القوة</h4>
+                  <ul class="space-y-1.5 text-emerald-900 list-disc list-inside leading-relaxed">
+                    ${latest.strengths.map(x => `<li>${escapeHTML(x)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                  <h4 class="font-bold text-rose-950 mb-2">3) نقاط الضعف</h4>
+                  <ul class="space-y-1.5 text-rose-900 list-disc list-inside leading-relaxed">
+                    ${latest.weaknesses.map(x => `<li>${escapeHTML(x)}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+                  <h4 class="font-bold text-amber-950 mb-2">4) الأخطاء التي تحتاج إلى تصحيح</h4>
+                  <ul class="space-y-1.5 text-amber-900 list-disc list-inside leading-relaxed">
+                    ${(latest.fixes.length ? latest.fixes : ['لا توجد أخطاء نصية حرجة مسجلة']).map(x => `<li>${escapeHTML(x)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-mauve-50/80 border border-mauve-200">
+                  <h4 class="font-bold text-mauve-950 mb-2">5) التعديلات المقترحة</h4>
+                  <ul class="space-y-1.5 text-mauve-900 list-disc list-inside leading-relaxed">
+                    ${(latest.suggestions.length ? latest.suggestions : ['تخصيص السيرة وخطاب التقديم لكل جهة']).map(x => `<li>${escapeHTML(x)}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-beige-100 border border-beige-200 text-xs sm:text-sm">
+                <h4 class="font-bold text-mauve-950 mb-2">6) خطة تطوير عملية</h4>
+                <ul class="space-y-1.5 text-stone-800 list-disc list-inside leading-relaxed">
+                  ${latest.plan.map(x => `<li>${escapeHTML(x)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* ==================== 7. التدريب على المقابلات (سؤال واحد في كل مرة) ==================== */
+    function renderInterviewView() {
+      const session = store.interviewSession;
+      const qObj = interviewQuestionBank[session.currentIndex] || interviewQuestionBank[0];
+      const existingEval = session.answers.find(a => a.questionId === qObj.id) || null;
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-mauve-900">التدريب على المقابلات</h2>
+              <p class="text-xs text-stone-500 mt-1">سؤال واحد في كل مرة — تقييم من 100، توضيح الأخطاء، وإجابة محسّنة قبل الانتقال للسؤال التالي</p>
+            </div>
+            <button onclick="resetInterviewSession()" class="px-4 py-2 rounded-xl bg-beige-100 hover:bg-beige-200 text-mauve-900 border border-beige-300 text-xs font-bold">
+              بدء جلسة جديدة
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 sm:p-7 border border-beige-200 shadow-card space-y-5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-3 py-1 rounded-full bg-mauve-100 text-mauve-900 font-bold">
+                السؤال ${session.currentIndex + 1} من ${interviewQuestionBank.length}
+              </span>
+              <span class="text-stone-500">${escapeHTML(qObj.roleFocus)}</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-ivory border border-beige-200">
+              <p class="font-display font-bold text-base sm:text-lg text-mauve-950 leading-relaxed">${escapeHTML(qObj.question)}</p>
+            </div>
+
+            <form onsubmit="submitInterviewAnswer(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-mauve-900 mb-1.5">إجابتك على السؤال الحالي:</label>
+                <textarea id="interview-answer-input" rows="4" ${existingEval && !existingEval.discussed ? 'readonly' : ''}
+                  placeholder="اكتب إجابتك بوضوح وواقعية كما ستقولها في المقابلة..."
+                  class="w-full px-4 py-3 rounded-2xl bg-white border border-beige-200 focus:border-mauve-500 outline-none text-sm leading-relaxed">${existingEval ? escapeHTML(existingEval.answer) : ''}</textarea>
+              </div>
+
+              ${!existingEval ? `
+                <div class="flex justify-end">
+                  <button type="submit" class="px-6 py-2.5 rounded-2xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                    إرسال الإجابة للتقييم
+                  </button>
+                </div>
+              ` : ''}
+            </form>
+
+            ${existingEval ? `
+              <div class="pt-4 border-t border-beige-200 space-y-4 fade-in">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-display font-bold text-base text-mauve-900">تقييم إجابتك</h4>
+                  <span class="px-4 py-1.5 rounded-xl bg-mauve-700 text-white font-display font-bold text-base">${existingEval.score} / 100</span>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 text-xs sm:text-sm">
+                  <p class="font-bold text-rose-900 mb-1.5">الأخطاء والملاحظات على إجابتك:</p>
+                  <ul class="space-y-1 text-rose-800 list-disc list-inside">
+                    ${existingEval.mistakes.map(m => `<li>${escapeHTML(m)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm">
+                  <p class="font-bold text-emerald-900 mb-1.5">الإجابة المحسّنة المقترحة:</p>
+                  <p class="text-emerald-950 leading-relaxed">${escapeHTML(existingEval.improvedAnswer)}</p>
+                </div>
+
+                <!-- مناقشة التقييم قبل الانتقال للسؤال التالي -->
+                <div class="p-4 rounded-2xl bg-beige-100 border border-beige-200 space-y-3">
+                  <label class="block text-xs font-bold text-mauve-900">مناقشة التقييم (اختياري: دوّن ملاحظتك أو ما ستعدله قبل الانتقال للسؤال التالي):</label>
+                  <input type="text" id="interview-discussion-note" value="${escapeHTML(existingEval.discussionNote || '')}"
+                    placeholder="مثال: سأضيف مثالًا من تجربتي في تنظيم الملفات والتواصل مع المستفيدين..."
+                    class="w-full px-3.5 py-2 rounded-xl bg-white border border-beige-300 text-xs outline-none" />
+                  <div class="flex justify-end">
+                    <button onclick="saveDiscussionAndNextQuestion('${qObj.id}')" class="px-5 py-2.5 rounded-xl bg-mauve-600 hover:bg-mauve-700 text-white text-xs font-bold shadow-xs">
+                      ${session.currentIndex < interviewQuestionBank.length - 1 ? 'مناقشة التقييم والانتقال للسؤال التالي ←' : 'إنهاء مناقشة السؤال الأخير ✓'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== 8. لوحة الإحصائيات والرسوم البيانية ==================== */
+    function renderStatsView() {
+      const validJobs = store.jobs.filter(j => !isExcludedJob(j));
+      const suitableCount = validJobs.filter(j => analyzeJobFit(j).score >= 60).length;
+      const appliedCount = store.applications.filter(a => ['تم التقديم', 'قيد المراجعة', 'مقابلة', 'قبول'].includes(a.status)).length;
+      const interviewCount = store.applications.filter(a => a.status === 'مقابلة').length;
+      const acceptedCount = store.applications.filter(a => a.status === 'قبول').length;
+      const rejectedCount = store.applications.filter(a => a.status === 'رفض').length;
+      const avgCompatibility = validJobs.length > 0
+        ? Math.round(validJobs.reduce((s, j) => s + analyzeJobFit(j).score, 0) / validJobs.length)
+        : 0;
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-mauve-900">الإحصائيات والرسوم البيانية</h2>
+            <p class="text-xs text-stone-500 mt-1">مؤشرات حقيقية مبنية على بياناتك المسجلة دون أي أرقام وهمية</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-beige-200 shadow-card">
+              <p class="text-[11px] text-stone-500">الوظائف المسجلة</p>
+              <p class="font-display font-bold text-2xl text-mauve-900 mt-1">${validJobs.length}</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-beige-200 shadow-card">
+              <p class="text-[11px] text-stone-500">الوظائف المناسبة (≥60%)</p>
+              <p class="font-display font-bold text-2xl text-emerald-700 mt-1">${suitableCount}</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-beige-200 shadow-card">
+              <p class="text-[11px] text-stone-500">الطلبات المقدمة</p>
+              <p class="font-display font-bold text-2xl text-mauve-900 mt-1">${appliedCount}</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-beige-200 shadow-card">
+              <p class="text-[11px] text-stone-500">معدل توافق الوظائف</p>
+              <p class="font-display font-bold text-2xl text-mauve-700 mt-1">${avgCompatibility}%</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-beige-200 shadow-card flex items-center justify-between">
+              <span class="text-xs font-semibold text-stone-600">عدد المقابلات</span>
+              <span class="font-display font-bold text-xl text-mauve-800">${interviewCount}</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-beige-200 shadow-card flex items-center justify-between">
+              <span class="text-xs font-semibold text-stone-600">حالات القبول</span>
+              <span class="font-display font-bold text-xl text-emerald-700">${acceptedCount}</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-beige-200 shadow-card flex items-center justify-between">
+              <span class="text-xs font-semibold text-stone-600">حالات الرفض</span>
+              <span class="font-display font-bold text-xl text-rose-700">${rejectedCount}</span>
+            </div>
+          </div>
+
+          <!-- رسمان بيانيان تفاعليان بـ Canvas -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card">
+              <h3 class="font-display font-bold text-base text-mauve-900 mb-1">توزيع حالات التقديم</h3>
+              <p class="text-xs text-stone-400 mb-4">عدد الطلبات حسب الحالة الحالية</p>
+              <div class="w-full h-56">
+                <canvas id="apps-status-chart" class="w-full h-full block"></canvas>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-beige-200 shadow-card">
+              <h3 class="font-display font-bold text-base text-mauve-900 mb-1">تطور الأداء المهني (التقييمات والمقابلات)</h3>
+              <p class="text-xs text-stone-400 mb-4">درجات التقييم المهني والمقابلات المسجلة</p>
+              <div class="w-full h-56">
+                <canvas id="performance-trend-chart" class="w-full h-full block"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStatsCharts() {
+      drawAppsStatusChart();
+      drawPerformanceTrendChart();
+    }
+
+    function drawAppsStatusChart() {
+      const canvas = document.getElementById('apps-status-chart');
+      if (!canvas) return;
+      const parent = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const w = parent.clientWidth;
+      const h = parent.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const counts = applicationStatuses.map(st => store.applications.filter(a => a.status === st).length);
+      const maxVal = Math.max(4, ...counts);
+      const padL = 28, padR = 12, padT = 16, padB = 34;
+      const cw = w - padL - padR;
+      const ch = h - padT - padB;
+
+      ctx.font = '10px "IBM Plex Sans Arabic", sans-serif';
+      ctx.strokeStyle = '#E8DFD5';
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (ch / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillStyle = '#8C8292';
+        ctx.textAlign = 'right';
+        ctx.fillText(Math.round(maxVal - (maxVal / 4) * i), padL - 6, y + 3);
+      }
+
+      const stepW = cw / applicationStatuses.length;
+      const barW = Math.min(24, stepW * 0.5);
+
+      applicationStatuses.forEach((st, idx) => {
+        const bh = (counts[idx] / maxVal) * ch;
+        const x = padL + stepW * idx + (stepW - barW) / 2;
+        const y = padT + ch - bh;
+        ctx.fillStyle = '#6D5384';
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, bh, [5, 5, 0, 0]);
+        ctx.fill();
+
+        ctx.fillStyle = '#413050';
+        ctx.textAlign = 'center';
+        ctx.fillText(st, padL + stepW * idx + stepW / 2, h - 10);
+      });
+    }
+
+    function drawPerformanceTrendChart() {
+      const canvas = document.getElementById('performance-trend-chart');
+      if (!canvas) return;
+      const parent = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const w = parent.clientWidth;
+      const h = parent.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const points = [
+        ...store.evaluations.slice().reverse().map((e, i) => ({ label: `تقييم ${i + 1}`, val: e.score })),
+        ...store.interviewSession.answers.map((a, i) => ({ label: `مقابلة ${i + 1}`, val: a.score }))
+      ];
+
+      ctx.font = '11px "IBM Plex Sans Arabic", sans-serif';
+      if (points.length === 0) {
+        ctx.fillStyle = '#8C8292';
+        ctx.textAlign = 'center';
+        ctx.fillText('أجرِ تقييمًا مهنيًا أو تدريب مقابلة ليظهر منحنى التطور هنا', w / 2, h / 2);
+        return;
+      }
+
+      const padL = 34, padR = 20, padT = 20, padB = 34;
+      const cw = w - padL - padR;
+      const ch = h - padT - padB;
+
+      ctx.strokeStyle = '#E8DFD5';
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (ch / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillStyle = '#8C8292';
+        ctx.textAlign = 'right';
+        ctx.fillText(`${100 - i * 25}`, padL - 6, y + 4);
+      }
+
+      ctx.strokeStyle = '#6D5384';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+
+      points.forEach((pt, idx) => {
+        const x = points.length === 1 ? padL + cw / 2 : padL + (cw / (points.length - 1)) * idx;
+        const y = padT + ch - (pt.val / 100) * ch;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      points.forEach((pt, idx) => {
+        const x = points.length === 1 ? padL + cw / 2 : padL + (cw / (points.length - 1)) * idx;
+        const y = padT + ch - (pt.val / 100) * ch;
+        ctx.fillStyle = '#6D5384';
+        ctx.beginPath();
+        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#413050';
+        ctx.textAlign = 'center';
+        ctx.fillText(pt.label, x, h - 10);
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentTab === 'stats') renderStatsCharts();
+    });
+
+    /* ==================== النسخ الاحتياطي وتصدير واستيراد JSON ==================== */
+    function openBackupModal() {
+      document.getElementById('gemini-api-key-input').value = store.geminiApiKey || '';
+      hideDangerResetConfirm();
+      document.getElementById('backup-modal').classList.remove('hidden');
+    }
+
+    function saveGeminiApiKey() {
+      const key = document.getElementById('gemini-api-key-input').value.trim();
+      store.geminiApiKey = key;
+      saveStore();
+      showToast(key ? 'تم حفظ مفتاح Gemini API محليًا' : 'تمت إزالة مفتاح API والعودة للوضع المحلي');
+    }
+
+    function exportAllData() {
+      try {
+        const payload = {
+          app: 'فرصتي المهنية | MY CAREER PATH',
+          exportedAt: new Date().toISOString(),
+          store
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `my-career-path-backup-${getTodayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير النسخة الاحتياطية بنجاح');
+      } catch (err) {
+        showToast('تعذر تصدير النسخة الاحتياطية', 'error');
+      }
+    }
+
+    function importAllData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const imported = parsed.store ? parsed.store : parsed;
+          if (!imported || typeof imported !== 'object' || !imported.profile) {
+            throw new Error('ملف غير صالح');
+          }
+          store = {
+            ...JSON.parse(JSON.stringify(initialStore)),
+            ...imported,
+            profile: { ...initialStore.profile, ...(imported.profile || {}) },
+            interviewSession: { ...initialStore.interviewSession, ...(imported.interviewSession || {}) }
+          };
+          saveStore();
+          closeModal('backup-modal');
+          renderCurrentView();
+          showToast('تمت استعادة النسخة الاحتياطية بنجاح');
+        } catch (err) {
+          showToast('تعذر استيراد الملف، تأكد من أنه ملف JSON صالح', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function showDangerResetConfirm() {
+      document.getElementById('danger-reset-confirm').classList.remove('hidden');
+    }
+
+    function hideDangerResetConfirm() {
+      const box = document.getElementById('danger-reset-confirm');
+      if (box) box.classList.add('hidden');
+    }
+
+    function confirmClearAllData() {
+      store = JSON.parse(JSON.stringify(initialStore));
+      saveStore();
+      hideDangerResetConfirm();
+      closeModal('backup-modal');
+      renderCurrentView();
+      showToast('تم مسح البيانات وإعادة ضبط الملف المهني الافتراضي', 'info');
+    }
+
+    /* ==================== تشغيل التطبيق ==================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshHeaderBadges();
+      renderNavigation();
+      renderCurrentView();
+      checkCustomRemindersLoop();
+      setInterval(checkCustomRemindersLoop, 10000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مستكشف الصغار 🌈 | منصة تعليمية تفاعلية لرياض الأطفال</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            beigeWarm: '#FDF8F2',
+            beigeSoft: '#F6EFE4',
+            plumDeep: '#4B2E6D',
+            plumMid: '#7C4DFF',
+            plumLight: '#EDE4FF',
+            mintPastel: '#D8F5E8',
+            mintDark: '#1E7E5A',
+            skyPastel: '#DCF2FF',
+            skyDark: '#196B9B',
+            peachPastel: '#FFE7D6',
+            peachDark: '#A84A14',
+            rosePastel: '#FFE1EE',
+            roseDark: '#9E2A5B',
+            lemonPastel: '#FFF6CC',
+            lemonDark: '#8A6700',
+          },
+          boxShadow: {
+            toy: '0 8px 0 rgba(75, 46, 109, 0.14), 0 14px 24px rgba(75, 46, 109, 0.1)',
+            toySm: '0 5px 0 rgba(75, 46, 109, 0.14), 0 8px 14px rgba(75, 46, 109, 0.08)',
+            toyActive: '0 2px 0 rgba(75, 46, 109, 0.16), 0 4px 8px rgba(75, 46, 109, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #FDF8F2;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(220, 242, 255, 0.85) 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(255, 225, 238, 0.85) 0%, transparent 34%),
+        radial-gradient(circle at 82% 84%, rgba(216, 245, 232, 0.85) 0%, transparent 36%),
+        radial-gradient(circle at 18% 86%, rgba(255, 231, 214, 0.8) 0%, transparent 35%);
+      color: #35214E;
+      overflow-x: hidden;
+    }
+
+    .toy-btn {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, background-color 0.2s ease;
+    }
+    .toy-btn:hover {
+      transform: translateY(-3px);
+    }
+    .toy-btn:active {
+      transform: translateY(4px);
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    @keyframes nurseTalk {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.04) translateY(-3px); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes wiggleSoft {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-4deg); }
+      75% { transform: rotate(4deg); }
+    }
+
+    .animate-float {
+      animation: floatGentle 4s ease-in-out infinite;
+    }
+
+    .animate-nurse-talk {
+      animation: nurseTalk 0.9s ease-in-out infinite;
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-wiggle {
+      animation: wiggleSoft 0.45s ease-in-out;
+    }
+
+    .speaking-dot {
+      animation: pulseRing 1.3s infinite;
+    }
+
+    /* إخفاء شريط التمرير الأفقي مع بقاء قابلية التمرير السلس في شريط الأقسام */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* تنسيق الطباعة الخاص بالشهادات وتقارير المعلمة */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-container {
+        box-shadow: none !important;
+        border: 2px solid #7C4DFF !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-plumMid selection:text-white">
+
+  <!-- تنبيه صوتي لطيف في حال عدم دعم المتصفح لصوت عربي أو احتياج تفعيل -->
+  <div id="ttsBanner" class="hidden no-print bg-lemonPastel border-b-2 border-amber-300 px-4 py-2.5 text-amber-950 text-sm font-bold flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span>🔊</span>
+      <span id="ttsBannerText">نظام الصوت التفاعلي جاهز! اضغط على أي زر أو صورة لسماع صوت المعلمة «نور».</span>
+    </div>
+    <button type="button" onclick="dismissBanner()" class="px-3 py-1 rounded-full bg-white/80 hover:bg-white text-xs font-extrabold border border-amber-300">
+      حسناً
+    </button>
+  </div>
+
+  <!-- الشريط العلوي الثابت -->
+  <header class="sticky top-0 z-40 no-print bg-white/90 backdrop-blur-md border-b-2 border-plumLight shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- الشعار واسم المنصة -->
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-right toy-btn group">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-plumMid via-purple-500 to-pink-400 flex items-center justify-center shadow-toySm text-white shrink-0">
+          <!-- أيقونة قوس قزح ونجمة SVG -->
+          <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+            <path d="M5 25C5 16.1634 12.1634 9 21 9C29.8366 9 37 16.1634 37 25" stroke="#FFF6CC" stroke-width="3.5" stroke-linecap="round" transform="translate(-3,0)"/>
+            <path d="M8 25C8 17.8203 13.8203 12 21 12C28.1797 12 34 17.8203 34 25" stroke="#D8F5E8" stroke-width="3" stroke-linecap="round" transform="translate(-3,0)"/>
+            <circle cx="27" cy="9" r="3.5" fill="#FFE1EE"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg sm:text-xl font-black text-plumDeep tracking-tight">مستكشف الصغار</span>
+            <span class="hidden sm:inline-block text-xs font-extrabold px-2 py-0.5 rounded-full bg-plumLight text-plumDeep">٣–٦ سنوات</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-purple-800/75 font-bold">نتعلّم بالصوت والصورة واللعب</p>
+        </div>
+      </button>
+
+      <!-- ملف الطفل النشط وأزرار التحكم السريع -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- بطاقة الطفل النشط -->
+        <button type="button" onclick="openChildSwitcherModal()" class="flex items-center gap-2 bg-beigeSoft hover:bg-plumLight/70 border-2 border-plumLight px-2.5 sm:px-3.5 py-1.5 rounded-2xl toy-btn" title="تبديل ملف الطفل">
+          <span id="headerChildAvatar" class="text-xl sm:text-2xl leading-none">🦁</span>
+          <div class="text-right leading-tight">
+            <div id="headerChildName" class="text-xs sm:text-sm font-extrabold text-plumDeep max-w-[78px] sm:max-w-[120px] truncate">صديق نور</div>
+            <div class="flex items-center gap-1 text-[11px] font-bold text-amber-700">
+              <span>⭐</span>
+              <span id="headerChildStars">0</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- زر تشغيل/إيقاف الصوت العام -->
+        <button id="soundToggleBtn" type="button" onclick="toggleSoundSystem()" class="toy-btn flex items-center gap-1.5 px-3 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-mintPastel text-mintDark border-2 border-emerald-300 shadow-toySm" aria-label="تشغيل أو إيقاف الصوت">
+          <span id="soundToggleIcon" class="text-base sm:text-lg">🔊</span>
+          <span id="soundToggleLabel" class="hidden md:inline">الصوت يعمل</span>
+        </button>
+
+        <!-- زر لوحة المعلمة -->
+        <button type="button" onclick="navigateTo('teacher')" class="toy-btn flex items-center gap-1.5 px-3 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-skyPastel text-skyDark border-2 border-sky-300 shadow-toySm">
+          <span class="text-base sm:text-lg">👩‍🏫</span>
+          <span class="hidden sm:inline">لوحة المعلمة</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط التنقل السريع بين الأقسام والألعاب والشهادات -->
+    <nav class="bg-beigeWarm/95 border-t border-plumLight/70">
+      <div id="topNavBar" class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        <!-- يتم تعبئته ديناميكياً عبر JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- منطقة رفيق المعلمة «أستاذة نور» وصندوق التوجيه الصوتي -->
+  <section class="no-print max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4">
+    <div class="bg-white/95 rounded-3xl border-2 border-plumLight shadow-toySm p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+      <div class="flex items-center gap-3 sm:gap-4 w-full sm:w-auto">
+        <!-- شخصية أستاذة نور الكرتونية SVG -->
+        <div id="nurseAvatarBox" class="relative shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-b from-plumLight to-rosePastel border-2 border-purple-200 flex items-center justify-center shadow-sm">
+          <span id="speakingPulse" class="hidden absolute -inset-1 rounded-3xl border-4 border-plumMid speaking-dot pointer-events-none"></span>
+          <svg id="nurseSvg" class="w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 80 80" fill="none">
+            <!-- حجاب / شعر لطيف بلون موف ناعم -->
+            <path d="M18 36C18 19 28 11 40 11C52 11 62 19 62 36C65 44 63 55 56 60H24C17 55 15 44 18 36Z" fill="#8B5CF6"/>
+            <!-- الوجه -->
+            <circle cx="40" cy="40" r="17" fill="#FFE3CC"/>
+            <!-- خدود وردية -->
+            <ellipse cx="29" cy="44" rx="4" ry="2.5" fill="#FF9EBB" opacity="0.75"/>
+            <ellipse cx="51" cy="44" rx="4" ry="2.5" fill="#FF9EBB" opacity="0.75"/>
+            <!-- العيون -->
+            <circle cx="34" cy="38" r="2.8" fill="#35214E"/>
+            <circle cx="46" cy="38" r="2.8" fill="#35214E"/>
+            <circle cx="35" cy="37" r="1" fill="#FFFFFF"/>
+            <circle cx="47" cy="37" r="1" fill="#FFFFFF"/>
+            <!-- الابتسامة / الفم -->
+            <path id="nurseMouth" d="M34 46C36.5 50 43.5 50 46 46" stroke="#9E2A5B" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- قبعة/تاج صغير للمعلمة -->
+            <path d="M27 16L40 9L53 16L40 22L27 16Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.5"/>
+            <circle cx="40" cy="9" r="2.5" fill="#F43F5E"/>
+            <!-- ياقة لطيفة -->
+            <path d="M26 61C30 57 50 57 54 61L58 72H22L26 61Z" fill="#A7F3D0"/>
+          </svg>
+        </div>
+
+        <!-- كلام المعلمة -->
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="text-sm sm:text-base font-black text-plumDeep">أستاذة نور</span>
+            <span id="voiceStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-mintPastel text-mintDark">
+              <span id="voiceStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="voiceStatusText">جاهزة للتحدث</span>
+            </span>
+          </div>
+          <p id="nurseSpeechText" class="text-sm sm:text-base font-bold text-gray-800 leading-relaxed">
+            أهلاً بك يا بطل في «مستكشف الصغار»! اختر قسماً أو لعبة لنبدأ رحلتنا الممتعة معاً.
+          </p>
+        </div>
+      </div>
+
+      <!-- أزرار إعادة سماع الصوت والعودة للرئيسية -->
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-end shrink-0">
+        <button id="replaySpeechBtn" type="button" onclick="replayLastSpeech()" class="toy-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-plumMid text-white font-extrabold text-xs sm:text-sm shadow-toySm">
+          <span>🔊</span>
+          <span>إعادة سماع الصوت</span>
+        </button>
+        <button id="backHomeBtn" type="button" onclick="navigateTo('home')" class="hidden toy-btn flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-peachPastel text-peachDark border-2 border-orange-200 font-extrabold text-xs sm:text-sm shadow-toySm">
+          <span>🏠</span>
+          <span>الرئيسية</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي الديناميكي -->
+  <main id="appContainer" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <!-- يتم حقن الصفحات والأقسام والألعاب هنا -->
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="no-print bg-white/85 border-t-2 border-plumLight mt-10 py-5 px-4 text-center">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm font-bold text-purple-900/75">
+      <div>🌈 منصة «مستكشف الصغار» التفاعلية لرياض الأطفال (٣ – ٦ سنوات)</div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onclick="navigateTo('smart-eval')" class="hover:text-plumMid underline decoration-dotted">التقييم الذكي والشهادات</button>
+        <span>•</span>
+        <button type="button" onclick="navigateTo('teacher')" class="hover:text-plumMid underline decoration-dotted">لوحة المعلمة والتقارير</button>
+        <span>•</span>
+        <span>حفظ محلي آمن بدون بيانات حساسة</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة منبثقة لتبديل الطفل النشط بسرعة -->
+  <div id="childSwitcherModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 border-4 border-plumLight shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg sm:text-xl font-black text-plumDeep">اختر بطل اليوم 🌟</h3>
+        <button type="button" onclick="closeChildSwitcherModal()" class="w-9 h-9 rounded-full bg-beigeSoft hover:bg-rosePastel font-black text-plumDeep">✕</button>
+      </div>
+      <div id="switcherChildrenList" class="space-y-2.5 max-h-72 overflow-y-auto mb-4">
+        <!-- يُملأ ديناميكياً -->
+      </div>
+      <button type="button" onclick="closeChildSwitcherModal(); navigateTo('teacher');" class="w-full toy-btn py-3 rounded-2xl bg-plumMid text-white font-extrabold text-sm shadow-toySm">
+        ➕ إضافة طفل جديد من لوحة المعلمة
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة نتيجة نشاط / تقييم فوري -->
+  <div id="resultModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div id="resultModalCard" class="bg-white rounded-3xl max-w-lg w-full p-6 border-4 border-plumLight shadow-2xl text-center animate-pop">
+      <!-- يُملأ ديناميكياً -->
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       ١. البيانات التعليمية الغنية (الحروف، الأرقام، الألوان، الأشكال، الحيوانات، الكلمات، الألغاز، الألعاب)
+       ========================================================================= */
+
+    const ALPHABET_DATA = [
+      { letter: 'أ', name: 'ألف', word: 'أرنب', emoji: '🐰', soundText: 'ألف، أرنب لطيف يقفز بسرعة' },
+      { letter: 'ب', name: 'باء', word: 'بطة', emoji: '🦆', soundText: 'باء، بطة جميلة تسبح في الماء' },
+      { letter: 'ت', name: 'تاء', word: 'تفاحة', emoji: '🍎', soundText: 'تاء، تفاحة حمراء لذيذة ومفيدة' },
+      { letter: 'ث', name: 'ثاء', word: 'ثعلب', emoji: '🦊', soundText: 'ثاء، ثعلب ذكي بذيل كثيف' },
+      { letter: 'ج', name: 'جيم', word: 'جمل', emoji: '🐪', soundText: 'جيم، جمل صبور يعيش في الصحراء' },
+      { letter: 'ح', name: 'حاء', word: 'حصان', emoji: '🐴', soundText: 'حاء، حصان سريع وجميل' },
+      { letter: 'خ', name: 'خاء', word: 'خروف', emoji: '🐑', soundText: 'خاء، خروف أبيض بصوف ناعم' },
+      { letter: 'د', name: 'دال', word: 'دب', emoji: '🧸', soundText: 'دال، دب لطيف وصديق للأطفال' },
+      { letter: 'ر', name: 'راء', word: 'رمان', emoji: '🫐', soundText: 'راء، رمان حلو ومليء بالحبات' },
+      { letter: 'س', name: 'سين', word: 'سمكة', emoji: '🐠', soundText: 'سين، سمكة ملونة تسبح في البحر' },
+      { letter: 'ش', name: 'شين', word: 'شمس', emoji: '☀️', soundText: 'شين، شمس مشرقة تنير النهار' },
+      { letter: 'ص', name: 'صاد', word: 'صاروخ', emoji: '🚀', soundText: 'صاد، صاروخ ينطلق نحو الفضاء' },
+      { letter: 'ض', name: 'ضاد', word: 'ضفدع', emoji: '🐸', soundText: 'ضاد، ضفدع أخضر يقفز قرب البركة' },
+      { letter: 'ط', name: 'طاء', word: 'طائرة', emoji: '✈️', soundText: 'طاء، طائرة تحلق عالياً في السماء' },
+      { letter: 'ع', name: 'عين', word: 'عنب', emoji: '🍇', soundText: 'عين، عنب لذيذ من فواكه الصيف' },
+      { letter: 'ف', name: 'فاء', word: 'فراشة', emoji: '🦋', soundText: 'فاء، فراشة رقيقة بألوان زاهية' },
+      { letter: 'ق', name: 'قاف', word: 'قمر', emoji: '🌙', soundText: 'قاف، قمر منير يظهر في الليل' },
+      { letter: 'ك', name: 'كاف', word: 'كلب', emoji: '🐶', soundText: 'كاف، كلب وفيّ يحب اللعب' },
+      { letter: 'ل', name: 'لام', word: 'ليمون', emoji: '🍋', soundText: 'لام، ليمون أصفر منعش' },
+      { letter: 'م', name: 'ميم', word: 'موز', emoji: '🍌', soundText: 'ميم، موز أصفر حلو ومغذي' },
+      { letter: 'ن', name: 'نون', word: 'نجمة', emoji: '⭐', soundText: 'نون، نجمة لامعة في السماء' },
+      { letter: 'هـ', name: 'هاء', word: 'هدهد', emoji: '🐦', soundText: 'هاء، هدهد جميل بتاج فوق رأسه' },
+      { letter: 'و', name: 'واو', word: 'وردة', emoji: '🌹', soundText: 'واو، وردة جميلة ذات رائحة عطرة' },
+      { letter: 'ي', name: 'ياء', word: 'يد', emoji: '✋', soundText: 'ياء، يد نكتب بها ونصافح أصدقاءنا' }
+    ];
+
+    const NUMBERS_DATA = [
+      { num: 1, word: 'واحد', emoji: '🌟', colorBg: 'bg-rosePastel', borderColor: 'border-pink-300' },
+      { num: 2, word: 'اثنان', emoji: '🦋', colorBg: 'bg-skyPastel', borderColor: 'border-sky-300' },
+      { num: 3, word: 'ثلاثة', emoji: '🍎', colorBg: 'bg-mintPastel', borderColor: 'border-emerald-300' },
+      { num: 4, word: 'أربعة', emoji: '🎈', colorBg: 'bg-peachPastel', borderColor: 'border-orange-300' },
+      { num: 5, word: 'خمسة', emoji: '🧁', colorBg: 'bg-plumLight', borderColor: 'border-purple-300' },
+      { num: 6, word: 'ستة', emoji: '🐠', colorBg: 'bg-lemonPastel', borderColor: 'border-amber-300' },
+      { num: 7, word: 'سبعة', emoji: '🌸', colorBg: 'bg-rosePastel', borderColor: 'border-rose-300' },
+      { num: 8, word: 'ثمانية', emoji: '🍓', colorBg: 'bg-skyPastel', borderColor: 'border-blue-300' },
+      { num: 9, word: 'تسعة', emoji: '🧩', colorBg: 'bg-mintPastel', borderColor: 'border-teal-300' },
+      { num: 10, word: 'عشرة', emoji: '🌈', colorBg: 'bg-plumLight', borderColor: 'border-violet-300' }
+    ];
+
+    const COLORS_DATA = [
+      { id: 'red', name: 'أحمر', hex: '#EF4444', cardBg: 'bg-red-50', border: 'border-red-300', examples: ['🍎 تفاحة', '🍓 فراولة', '❤️ قلب'] },
+      { id: 'blue', name: 'أزرق', hex: '#3B82F6', cardBg: 'bg-blue-50', border: 'border-blue-300', examples: ['🌊 بحر', '🐳 حوت', '🚙 سيارة'] },
+      { id: 'yellow', name: 'أصفر', hex: '#EAB308', cardBg: 'bg-yellow-50', border: 'border-yellow-300', examples: ['☀️ شمس', '🍌 موز', '🐥 كتكوت'] },
+      { id: 'green', name: 'أخضر', hex: '#22C55E', cardBg: 'bg-emerald-50', border: 'border-emerald-300', examples: ['🌳 شجرة', '🐸 ضفدع', '🥦 بروكلي'] },
+      { id: 'orange', name: 'برتقالي', hex: '#F97316', cardBg: 'bg-orange-50', border: 'border-orange-300', examples: ['🍊 برتقالة', '🥕 جزرة', '🦊 ثعلب'] },
+      { id: 'purple', name: 'بنفسجي', hex: '#8B5CF6', cardBg: 'bg-purple-50', border: 'border-purple-300', examples: ['🍇 عنب', '🪻 زهرة', '🦄 وحيد القرن'] },
+      { id: 'pink', name: 'وردي', hex: '#EC4899', cardBg: 'bg-pink-50', border: 'border-pink-300', examples: ['🌸 زهرة الكرز', '🦩 فلامنجو', '🎀 شريطة'] },
+      { id: 'brown', name: 'بني', hex: '#92400E', cardBg: 'bg-amber-50', border: 'border-amber-700/30', examples: ['🍫 شوكولاتة', '🐻 دب', '🪵 جذع شجرة'] }
+    ];
+
+    const SHAPES_DATA = [
+      {
+        id: 'circle',
+        name: 'الدائرة',
+        hint: 'مستديرة وناعمة وليس لها أضلاع أو زوايا، مثل الكرة والشمس.',
+        example: '⚽ كرة',
+        svgType: 'circle',
+        fill: '#60A5FA'
+      },
+      {
+        id: 'square',
+        name: 'المربع',
+        hint: 'له أربعة أضلاع متساوية في الطول وأربع زوايا جميلة، مثل صندوق الهدايا.',
+        example: '🎁 هدية',
+        svgType: 'square',
+        fill: '#F472B6'
+      },
+      {
+        id: 'triangle',
+        name: 'المثلث',
+        hint: 'له ثلاثة أضلاع وثلاث زوايا، يشبه قبعة الحفلات أو قطعة البيتزا.',
+        example: '🍕 بيتزا',
+        svgType: 'triangle',
+        fill: '#FBBF24'
+      },
+      {
+        id: 'rectangle',
+        name: 'المستطيل',
+        hint: 'له أربعة أضلاع؛ كل ضلعين متقابلين متساويان، يشبه الباب والكتاب.',
+        example: '📘 كتاب',
+        svgType: 'rectangle',
+        fill: '#34D399'
+      },
+      {
+        id: 'star',
+        name: 'النجمة',
+        hint: 'تلمع في السماء ليلاً ولها أطراف مدببة جميلة.',
+        example: '⭐ نجمة الليل',
+        svgType: 'star',
+        fill: '#A78BFA'
+      },
+      {
+        id: 'heart',
+        name: 'القلب',
+        hint: 'رمز الحب والمودة بين الأهل والأصدقاء.',
+        example: '💖 قلب محب',
+        svgType: 'heart',
+        fill: '#FB7185'
+      }
+    ];
+
+    const ANIMALS_DATA = [
+      { id: 'cat', name: 'قطة', soundType: 'cat', soundLabel: 'مواء: مياو مياو', emoji: '🐱', desc: 'قطة لطيفة تحب الحليب واللعب بكرة الصوف.' },
+      { id: 'dog', name: 'كلب', soundType: 'dog', soundLabel: 'نباح: هاو هاو', emoji: '🐶', desc: 'كلب وفيّ يحب الجري في الحديقة.' },
+      { id: 'lion', name: 'أسد', soundType: 'lion', soundLabel: 'زئير قوي', emoji: '🦁', desc: 'الأسد ملك الغابة وله شعر كثيف حول رقبته.' },
+      { id: 'cow', name: 'بقرة', soundType: 'cow', soundLabel: 'خوار: مووو', emoji: '🐮', desc: 'البقرة تعطينا الحليب الطازج والمفيد.' },
+      { id: 'horse', name: 'حصان', soundType: 'horse', soundLabel: 'صهيل جميل', emoji: '🐴', desc: 'الحصان قوي وسريع ويحب الركض في المروج.' },
+      { id: 'bird', name: 'عصفور', soundType: 'bird', soundLabel: 'تغريد: زقزقة', emoji: '🐦', desc: 'عصفور صغير يغرد بصوت عذب فوق الأغصان.' },
+      { id: 'elephant', name: 'فيل', soundType: 'elephant', soundLabel: 'صوت الفيل الضخم', emoji: '🐘', desc: 'الفيل ضخم الجسم وله خرطوم طويل.' },
+      { id: 'penguin', name: 'بطريق', soundType: 'penguin', soundLabel: 'نداء البطريق', emoji: '🐧', desc: 'البطريق يعيش في المناطق الباردة ويحب السباحة.' }
+    ];
+
+    const WORDS_DATA = [
+      { word: 'بيت', category: 'عائلتي وحياتي', emoji: '🏠', sentence: 'نعيش بسعادة في بيتنا الدافئ.' },
+      { word: 'مدرسة', category: 'التعلم', emoji: '🏫', sentence: 'أذهب إلى الروضة والمدرسة لأتعلم أشياء جديدة.' },
+      { word: 'كتاب', category: 'التعلم', emoji: '📚', sentence: 'أقرأ قصصاً جميلة في الكتاب المصور.' },
+      { word: 'ماء', category: 'الطبيعة والغذاء', emoji: '💧', sentence: 'الماء نظيف وضروري لنشرب ونبقى بصحة.' },
+      { word: 'خبز', category: 'الطبيعة والغذاء', emoji: '🍞', sentence: 'نأكل الخبز الطازج في وجبة الفطور.' },
+      { word: 'حليب', category: 'الطبيعة والغذاء', emoji: '🥛', sentence: 'أشرب الحليب كل صباح لتقوى عظامي.' },
+      { word: 'شمس', category: 'الطبيعة والغذاء', emoji: '☀️', sentence: 'الشمس تشرق صباحاً وتدفئ الأرض.' },
+      { word: 'قمر', category: 'الطبيعة والغذاء', emoji: '🌙', sentence: 'القمر يضيء السماء في وقت النوم.' },
+      { word: 'لعبة', category: 'اللعب', emoji: '🧸', sentence: 'أرتب ألعابي بعد الانتهاء من اللعب.' },
+      { word: 'أمي', category: 'عائلتي وحياتي', emoji: '👩', sentence: 'أمي الحبيبة ترعاني وتحضنني بحنان.' },
+      { word: 'أبي', category: 'عائلتي وحياتي', emoji: '👨', sentence: 'أبي يساعدني ويعلّمني أشياء مفيدة.' },
+      { word: 'صديق', category: 'عائلتي وحياتي', emoji: '🤝', sentence: 'أشارك ألعابي مع صديقي بكل محبة.' }
+    ];
+
+    const RIDDLES_DATA = [
+      {
+        id: 'r1',
+        question: 'أنا حيوان أليف أقول مياو وأحب الحليب، فمن أكون؟',
+        hint: 'تلميح: أمتلك شاربين رقيقين وأحب اللعب بالخيط.',
+        options: [
+          { label: 'قطة', emoji: '🐱', correct: true },
+          { label: 'أسد', emoji: '🦁', correct: false },
+          { label: 'فيل', emoji: '🐘', correct: false }
+        ]
+      },
+      {
+        id: 'r2',
+        question: 'أشرق في الصباح وأعطي النور والدفء للجميع، فمن أنا؟',
+        hint: 'تلميح: أظهر في السماء نهاراً ولوني أصفر مشرق.',
+        options: [
+          { label: 'قمر', emoji: '🌙', correct: false },
+          { label: 'شمس', emoji: '☀️', correct: true },
+          { label: 'مظلة', emoji: '☂️', correct: false }
+        ]
+      },
+      {
+        id: 'r3',
+        question: 'لي ثلاثة أضلاع وثلاث زوايا، فما هو شكلي الهندسي؟',
+        hint: 'تلميح: أشبه قطعة البيتزا اللذيذة.',
+        options: [
+          { label: 'دائرة', emoji: '⚪', correct: false },
+          { label: 'مربع', emoji: '🟦', correct: false },
+          { label: 'مثلث', emoji: '🔺', correct: true }
+        ]
+      },
+      {
+        id: 'r4',
+        question: 'أعيش في البحر وأسبح بين الأعشاب المرجانية، فمن أنا؟',
+        hint: 'تلميح: اسمي يبدأ بحرف السين.',
+        options: [
+          { label: 'سمكة', emoji: '🐠', correct: true },
+          { label: 'حصان', emoji: '🐴', correct: false },
+          { label: 'عصفور', emoji: '🐦', correct: false }
+        ]
+      },
+      {
+        id: 'r5',
+        question: 'أساعدك على قراءة القصص ورؤية الرسومات الجميلة، فما أنا؟',
+        hint: 'تلميح: أفتح أوراقي صفحة تلو الأخرى.',
+        options: [
+          { label: 'كتاب', emoji: '📖', correct: true },
+          { label: 'ملعقة', emoji: '🥄', correct: false },
+          { label: 'حذاء', emoji: '👟', correct: false }
+        ]
+      },
+      {
+        id: 'r6',
+        question: 'لوني يجمع بين الأحمر والأبيض وأنا فاكهة لذيذة تبدأ بحرف التاء، فمن أكون؟',
+        hint: 'تلميح: أقول تاء... تاء...',
+        options: [
+          { label: 'موز', emoji: '🍌', correct: false },
+          { label: 'تفاحة', emoji: '🍎', correct: true },
+          { label: 'ليمون', emoji: '🍋', correct: false }
+        ]
+      }
+    ];
+
+    const SKILLS_CATALOG = [
+      { id: 'letters', title: 'الحروف العربية', section: 'letters', game: 'listen-pick' },
+      { id: 'numbers', title: 'الأرقام والعد', section: 'numbers', game: 'count-items' },
+      { id: 'colors', title: 'الألوان', section: 'colors', game: 'find-color' },
+      { id: 'shapes', title: 'الأشكال الهندسية', section: 'shapes', game: 'choose-right' },
+      { id: 'animals', title: 'الحيوانات وأصواتها', section: 'animals', game: 'animal-sound' },
+      { id: 'words', title: 'الكلمات اليومية', section: 'words', game: 'match-letter' },
+      { id: 'riddles', title: 'الألغاز والتفكير', section: 'riddles', game: 'choose-right' }
+    ];
+
+    const GAMES_LIST = [
+      {
+        id: 'listen-pick',
+        title: 'اسمع واختر الصورة',
+        desc: 'استمع لصوت المعلمة نور واختر الصورة المطابقة للكلمة أو الحرف.',
+        emoji: '👂',
+        skill: 'letters',
+        bg: 'bg-skyPastel',
+        border: 'border-sky-300'
+      },
+      {
+        id: 'match-letter',
+        title: 'توصيل الحرف بالصورة',
+        desc: 'اختر الحرف ثم اضغط على الصورة التي تبدأ بنفس هذا الحرف.',
+        emoji: '🔤',
+        skill: 'words',
+        bg: 'bg-plumLight',
+        border: 'border-purple-300'
+      },
+      {
+        id: 'count-items',
+        title: 'عد الأشياء',
+        desc: 'عدّ العناصر الظاهرة بتركيز واختر الرقم الصحيح من ١ إلى ١٠.',
+        emoji: '🔢',
+        skill: 'numbers',
+        bg: 'bg-mintPastel',
+        border: 'border-emerald-300'
+      },
+      {
+        id: 'find-color',
+        title: 'اكتشف اللون',
+        desc: 'اسمع اسم اللون واختر البطاقة الملونة الصحيحة.',
+        emoji: '🎨',
+        skill: 'colors',
+        bg: 'bg-rosePastel',
+        border: 'border-pink-300'
+      },
+      {
+        id: 'choose-right',
+        title: 'اختر الإجابة الصحيحة',
+        desc: 'أجب عن أسئلة ممتعة في الأشكال والعلوم والحياة اليومية.',
+        emoji: '💡',
+        skill: 'shapes',
+        bg: 'bg-peachPastel',
+        border: 'border-orange-300'
+      },
+      {
+        id: 'animal-sound',
+        title: 'تمييز أصوات الحيوانات',
+        desc: 'استمع لصوت الحيوان وتعرف على صاحبه بكل ذكاء.',
+        emoji: '🐾',
+        skill: 'animals',
+        bg: 'bg-lemonPastel',
+        border: 'border-amber-300'
+      }
+    ];
+
+    /* =========================================================================
+       ٢. حالة التطبيق والحفظ المحلي الآمن (localStorage)
+       ========================================================================= */
+
+    const STORAGE_KEY = 'mustakshif_al_sighar_v1';
+
+    function createDefaultState() {
+      return {
+        soundEnabled: true,
+        currentView: 'home', // home | letters | numbers | colors | shapes | animals | words | riddles | games | smart-eval | teacher | certificate
+        activeGameId: 'listen-pick',
+        activeChildId: 'child-1',
+        children: [
+          {
+            id: 'child-1',
+            name: 'سلمى',
+            age: 4,
+            avatar: '🦋',
+            stars: 12,
+            learnedLetters: ['أ', 'ب', 'ت', 'س', 'م'],
+            learnedNumbers: [1, 2, 3, 4, 5],
+            skillStats: {
+              letters: { correct: 6, wrong: 1 },
+              numbers: { correct: 5, wrong: 1 },
+              colors: { correct: 4, wrong: 0 },
+              shapes: { correct: 3, wrong: 1 },
+              animals: { correct: 5, wrong: 1 },
+              words: { correct: 3, wrong: 1 },
+              riddles: { correct: 2, wrong: 1 }
+            },
+            activityHistory: [
+              {
+                id: 'act-init-1',
+                title: 'لعبة عد الأشياء',
+                skill: 'numbers',
+                score: 4,
+                total: 5,
+                starsEarned: 4,
+                date: 'اليوم'
+              },
+              {
+                id: 'act-init-2',
+                title: 'لعبة اكتشف اللون',
+                skill: 'colors',
+                score: 4,
+                total: 4,
+                starsEarned: 4,
+                date: 'اليوم'
+              }
+            ]
+          },
+          {
+            id: 'child-2',
+            name: 'آدم',
+            age: 5,
+            avatar: '🦁',
+            stars: 9,
+            learnedLetters: ['أ', 'ج', 'ح', 'د'],
+            learnedNumbers: [1, 2, 3, 4],
+            skillStats: {
+              letters: { correct: 4, wrong: 1 },
+              numbers: { correct: 3, wrong: 2 },
+              colors: { correct: 3, wrong: 1 },
+              shapes: { correct: 2, wrong: 2 },
+              animals: { correct: 4, wrong: 1 },
+              words: { correct: 2, wrong: 1 },
+              riddles: { correct: 2, wrong: 1 }
+            },
+            activityHistory: [
+              {
+                id: 'act-init-3',
+                title: 'لعبة تمييز أصوات الحيوانات',
+                skill: 'animals',
+                score: 4,
+                total: 5,
+                starsEarned: 4,
+                date: 'اليوم'
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const init = createDefaultState();
+          saveAppState(init);
+          return init;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed.children || !Array.isArray(parsed.children) || parsed.children.length === 0) {
+          return createDefaultState();
+        }
+        return {
+          ...createDefaultState(),
+          ...parsed
+        };
+      } catch (err) {
+        return createDefaultState();
+      }
+    }
+
+    function saveAppState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // تجاهل خطأ التخزين في وضع التصفح الخاص إن حدث
+      }
+    }
+
+    let appState = loadAppState();
+    let userHasInteracted = false;
+    let lastSpokenText = 'أهلاً بك يا بطل في «مستكشف الصغار»! اختر قسماً أو لعبة لنبدأ رحلتنا الممتعة معاً.';
+
+    function getActiveChild() {
+      return appState.children.find(c => c.id === appState.activeChildId) || appState.children[0];
+    }
+
+    function markUserInteraction() {
+      if (!userHasInteracted) {
+        userHasInteracted = true;
+        ensureAudioContext();
+      }
+    }
+
+    /* =========================================================================
+       ٣. المنظومة الصوتية المتقدمة (Arabic TTS + Web Audio API المؤثرات والحيوانات)
+       ========================================================================= */
+
+    let audioCtx = null;
+    let selectedArabicVoice = null;
+    let ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+    function ensureAudioContext() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {
+        // تجاهل
+      }
+    }
+
+    function pickBestArabicVoice() {
+      if (!ttsSupported) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      const arabicVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+      if (!arabicVoices.length) return null;
+
+      // تفضيل الأصوات النسائية أو الواضحة العربية إن وجدت
+      const preferredKeywords = ['female', 'woman', 'salma', 'hoda', 'laila', 'zeina', 'nahed', 'tarik', 'ar-sa', 'ar-eg', 'ar-ae'];
+      for (const kw of preferredKeywords) {
+        const found = arabicVoices.find(v =>
+          (v.name && v.name.toLowerCase().includes(kw)) ||
+          (v.lang && v.lang.toLowerCase().includes(kw))
+        );
+        if (found) return found;
+      }
+      return arabicVoices[0];
+    }
+
+    if (ttsSupported) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        selectedArabicVoice = pickBestArabicVoice();
+      };
+    }
+
+    function setSpeakingVisual(isSpeaking, labelOverride) {
+      const pulse = document.getElementById('speakingPulse');
+      const mouth = document.getElementById('nurseMouth');
+      const avatarBox = document.getElementById('nurseAvatarBox');
+      const statusText = document.getElementById('voiceStatusText');
+      const statusDot = document.getElementById('voiceStatusDot');
+
+      if (!pulse || !mouth || !statusText || !statusDot) return;
+
+      if (!appState.soundEnabled) {
+        pulse.classList.add('hidden');
+        avatarBox?.classList.remove('animate-nurse-talk');
+        mouth.setAttribute('d', 'M34 46C36.5 48 43.5 48 46 46');
+        statusText.textContent = 'الصوت متوقف';
+        statusDot.className = 'w-2 h-2 rounded-full bg-gray-400';
+        return;
+      }
+
+      if (isSpeaking) {
+        pulse.classList.remove('hidden');
+        avatarBox?.classList.add('animate-nurse-talk');
+        mouth.setAttribute('d', 'M34 45C36 51 44 51 46 45Z');
+        statusText.textContent = labelOverride || 'أستاذة نور تتحدث...';
+        statusDot.className = 'w-2 h-2 rounded-full bg-purple-600 animate-ping';
+      } else {
+        pulse.classList.add('hidden');
+        avatarBox?.classList.remove('animate-nurse-talk');
+        mouth.setAttribute('d', 'M34 46C36.5 50 43.5 50 46 46');
+        statusText.textContent = ttsSupported ? 'جاهزة للتحدث' : 'وضع العرض البصري';
+        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      }
+    }
+
+    function showBanner(msg) {
+      const banner = document.getElementById('ttsBanner');
+      const textEl = document.getElementById('ttsBannerText');
+      if (banner && textEl) {
+        textEl.textContent = msg;
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function dismissBanner() {
+      const banner = document.getElementById('ttsBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    /**
+     * نطق نص عربي عبر المعلمة الافتراضية دون تشغيل أي صوت قبل تفاعل المستخدم
+     */
+    function speakArabic(text, options = {}) {
+      if (!text) return;
+      lastSpokenText = text;
+      const speechEl = document.getElementById('nurseSpeechText');
+      if (speechEl) {
+        speechEl.textContent = text;
+      }
+
+      // عدم تشغيل أي صوت تلقائياً قبل تفاعل المستخدم الأول
+      if (!userHasInteracted || !appState.soundEnabled) {
+        setSpeakingVisual(false);
+        return;
+      }
+
+      ensureAudioContext();
+
+      if (!ttsSupported) {
+        setSpeakingVisual(false);
+        if (options.warnIfUnsupported) {
+          showBanner('هذا المتصفح لا يدعم النطق الصوتي الآلي، لكن النصوص والرسوم والبطاقات الصوتية تعمل بالكامل.');
+        }
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        if (!selectedArabicVoice) {
+          selectedArabicVoice = pickBestArabicVoice();
+        }
+        if (selectedArabicVoice) {
+          utter.voice = selectedArabicVoice;
+        }
+        utter.lang = selectedArabicVoice?.lang || 'ar-SA';
+        utter.rate = options.rate || 0.92;
+        utter.pitch = options.pitch || 1.15;
+        utter.volume = 1.0;
+
+        utter.onstart = () => {
+          setSpeakingVisual(true, options.statusLabel || 'أستاذة نور تتحدث...');
+        };
+        utter.onend = () => {
+          setSpeakingVisual(false);
+        };
+        utter.onerror = () => {
+          setSpeakingVisual(false);
+          if (!selectedArabicVoice && options.warnIfUnsupported) {
+            showBanner('لم يتم العثور على صوت عربي مثبت في الجهاز حالياً؛ تم عرض النص والرسوم بوضوح.');
+          }
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        setSpeakingVisual(false);
+      }
+    }
+
+    function replayLastSpeech() {
+      markUserInteraction();
+      if (!appState.soundEnabled) {
+        appState.soundEnabled = true;
+        saveAppState(appState);
+        updateSoundToggleUI();
+      }
+      speakArabic(lastSpokenText, { warnIfUnsupported: true });
+    }
+
+    function toggleSoundSystem() {
+      markUserInteraction();
+      appState.soundEnabled = !appState.soundEnabled;
+      saveAppState(appState);
+      updateSoundToggleUI();
+      if (!appState.soundEnabled && ttsSupported) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        setSpeakingVisual(false);
+      } else if (appState.soundEnabled) {
+        playToneEffect('pop');
+        speakArabic('تم تشغيل الصوت التفاعلي! أنا سعيدة بالتحدث معك.', { statusLabel: 'أستاذة نور تتحدث...' });
+      }
+    }
+
+    function updateSoundToggleUI() {
+      const icon = document.getElementById('soundToggleIcon');
+      const label = document.getElementById('soundToggleLabel');
+      const btn = document.getElementById('soundToggleBtn');
+      if (!icon || !label || !btn) return;
+
+      if (appState.soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'الصوت يعمل';
+        btn.className = 'toy-btn flex items-center gap-1.5 px-3 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-mintPastel text-mintDark border-2 border-emerald-300 shadow-toySm';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'الصوت متوقف';
+        btn.className = 'toy-btn flex items-center gap-1.5 px-3 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-rosePastel text-roseDark border-2 border-pink-300 shadow-toySm';
+      }
+      setSpeakingVisual(false);
+    }
+
+    /* مؤثرات صوتية لطيفة بـ Web Audio API */
+    function playToneEffect(type) {
+      if (!userHasInteracted || !appState.soundEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+
+      try {
+        const now = audioCtx.currentTime;
+        if (type === 'pop') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.09);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } else if (type === 'correct') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.14, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.24);
+          });
+        } else if (type === 'wrong') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.linearRampToValueAtTime(240, now + 0.22);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === 'win') {
+          const melody = [523.25, 659.25, 783.99, 659.25, 1046.5];
+          melody.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            const start = now + i * 0.12;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.16, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.32);
+          });
+        }
+      } catch (e) {
+        // تجاهل
+      }
+    }
+
+    /* محاكاة صوتية للحيوانات عبر Web Audio API + نطق اسم الحيوان */
+    function playAnimalSound(animalType, arabicName) {
+      markUserInteraction();
+      if (!appState.soundEnabled) return;
+      ensureAudioContext();
+
+      if (audioCtx) {
+        try {
+          const now = audioCtx.currentTime;
+          if (animalType === 'cat') {
+            // مواء ناعم متدرج
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(580, now);
+            osc.frequency.exponentialRampToValueAtTime(840, now + 0.18);
+            osc.frequency.exponentialRampToValueAtTime(490, now + 0.55);
+            gain.gain.setValueAtTime(0.01, now);
+            gain.gain.linearRampToValueAtTime(0.18, now + 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.6);
+          } else if (animalType === 'dog') {
+            // نباح مزدوج لطيف
+            [0, 0.24].forEach(offset => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(250, now + offset);
+              osc.frequency.exponentialRampToValueAtTime(140, now + offset + 0.14);
+              gain.gain.setValueAtTime(0.14, now + offset);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.16);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + offset);
+              osc.stop(now + offset + 0.17);
+            });
+          } else if (animalType === 'lion') {
+            // زئير منخفض عميق
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(145, now);
+            osc.frequency.linearRampToValueAtTime(92, now + 0.65);
+            gain.gain.setValueAtTime(0.01, now);
+            gain.gain.linearRampToValueAtTime(0.18, now + 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.72);
+          } else if (animalType === 'cow') {
+            // خوار ممتد مووو
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(175, now);
+            osc.frequency.linearRampToValueAtTime(155, now + 0.65);
+            gain.gain.setValueAtTime(0.01, now);
+            gain.gain.linearRampToValueAtTime(0.15, now + 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.75);
+          } else if (animalType === 'horse') {
+            // صهيل نغمي
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(620, now + 0.16);
+            osc.frequency.exponentialRampToValueAtTime(380, now + 0.5);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.55);
+          } else if (animalType === 'bird') {
+            // تغريد عصافير متتابع
+            [0, 0.14, 0.28].forEach((offset, idx) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              const base = 1350 + idx * 240;
+              osc.frequency.setValueAtTime(base, now + offset);
+              osc.frequency.exponentialRampToValueAtTime(base + 450, now + offset + 0.09);
+              gain.gain.setValueAtTime(0.11, now + offset);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.11);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + offset);
+              osc.stop(now + offset + 0.12);
+            });
+          } else {
+            // صوت الفيل أو البطريق
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(330, now + 0.25);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.46);
+          }
+        } catch (e) {}
+      }
+
+      if (arabicName) {
+        setTimeout(() => {
+          speakArabic(`هذا صوت ${arabicName}!`, { statusLabel: `صوت ${arabicName}` });
+        }, 380);
+      }
+    }
+
+    /* =========================================================================
+       ٤. التقييم الذكي وتتبع تقدم الطفل
+       ========================================================================= */
+
+    const PRAISE_PHRASES = [
+      'أحسنت يا بطل! إجابة صحيحة ورائعة!',
+      'ممتاز! أنت نجم لامع في مستكشف الصغار!',
+      'بارك الله فيك يا بطل! تركيزك ممتاز جداً!'
+    ];
+
+    const ENCOURAGE_PHRASES = [
+      'لا بأس يا بطل، لنحاول مرة أخرى معاً! انظر جيداً واختر بثقة.',
+      'محاولة طيبة! هيا نركز قليلاً ونعيد المحاولة معاً.',
+      'أنت قريب جداً! انظر إلى الصورة جيداً واختر الإجابة المناسبة.'
+    ];
+
+    function recordAnswerAttempt(skillId, isCorrect) {
+      const child = getActiveChild();
+      if (!child.skillStats[skillId]) {
+        child.skillStats[skillId] = { correct: 0, wrong: 0 };
+      }
+      if (isCorrect) {
+        child.skillStats[skillId].correct += 1;
+        child.stars += 1;
+        playToneEffect('correct');
+        const phrase = PRAISE_PHRASES[Math.floor(Math.random() * PRAISE_PHRASES.length)];
+        speakArabic(`${phrase} لقد كسبت نجمة جديدة!`, { statusLabel: 'تشجيع المعلمة نور' });
+      } else {
+        child.skillStats[skillId].wrong += 1;
+        playToneEffect('wrong');
+        const phrase = ENCOURAGE_PHRASES[Math.floor(Math.random() * ENCOURAGE_PHRASES.length)];
+        speakArabic(phrase, { statusLabel: 'تشجيع المعلمة نور' });
+      }
+      saveAppState(appState);
+      updateHeaderChildUI();
+    }
+
+    function recordCompletedActivity(title, skillId, score, total) {
+      const child = getActiveChild();
+      const starsEarned = Math.max(1, Math.round((score / Math.max(1, total)) * 5));
+      child.stars += starsEarned;
+      child.activityHistory.unshift({
+        id: 'act-' + Date.now(),
+        title,
+        skill: skillId,
+        score,
+        total,
+        starsEarned,
+        date: new Date().toLocaleDateString('ar-SA', { day: 'numeric', month: 'short' })
+      });
+      if (child.activityHistory.length > 30) {
+        child.activityHistory = child.activityHistory.slice(0, 30);
+      }
+      saveAppState(appState);
+      updateHeaderChildUI();
+      playToneEffect('win');
+    }
+
+    function markLetterLearned(letter) {
+      const child = getActiveChild();
+      if (!child.learnedLetters.includes(letter)) {
+        child.learnedLetters.push(letter);
+        child.stars += 1;
+        saveAppState(appState);
+        updateHeaderChildUI();
+      }
+    }
+
+    function markNumberLearned(num) {
+      const child = getActiveChild();
+      if (!child.learnedNumbers.includes(num)) {
+        child.learnedNumbers.push(num);
+        child.stars += 1;
+        saveAppState(appState);
+        updateHeaderChildUI();
+      }
+    }
+
+    function analyzeChildSkills(child) {
+      const mastered = [];
+      const needsPractice = [];
+
+      SKILLS_CATALOG.forEach(sk => {
+        const st = child.skillStats[sk.id] || { correct: 0, wrong: 0 };
+        const attempts = st.correct + st.wrong;
+        const accuracy = attempts > 0 ? Math.round((st.correct / attempts) * 100) : 0;
+
+        if (attempts >= 2 && accuracy >= 70) {
+          mastered.push({ ...sk, accuracy, ...st });
+        } else if (attempts === 0 || accuracy < 70) {
+          needsPractice.push({ ...sk, accuracy, attempts, ...st });
+        }
+      });
+
+      return { mastered, needsPractice };
+    }
+
+    /* =========================================================================
+       ٥. التنقل وبناء الواجهة العامة والشريط العلوي
+       ========================================================================= */
+
+    const NAV_ITEMS = [
+      { id: 'home', label: 'الرئيسية', icon: '🏠' },
+      { id: 'letters', label: 'الحروف', icon: '🔤' },
+      { id: 'numbers', label: 'الأرقام', icon: '🔢' },
+      { id: 'colors', label: 'الألوان', icon: '🎨' },
+      { id: 'shapes', label: 'الأشكال', icon: '🔺' },
+      { id: 'animals', label: 'الحيوانات', icon: '🐾' },
+      { id: 'words', label: 'الكلمات', icon: '📖' },
+      { id: 'riddles', label: 'الألغاز', icon: '🧩' },
+      { id: 'games', label: 'الألعاب (٦)', icon: '🎮' },
+      { id: 'smart-eval', label: 'التقييم والشهادات', icon: '🏆' }
+    ];
+
+    function renderTopNav() {
+      const nav = document.getElementById('topNavBar');
+      if (!nav) return;
+      nav.innerHTML = NAV_ITEMS.map(item => {
+        const active = appState.currentView === item.id;
+        return `
+          <button
+            type="button"
+            onclick="navigateTo('${item.id}')"
+            class="toy-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition ${
+              active
+                ? 'bg-plumMid text-white shadow-toySm'
+                : 'bg-white text-plumDeep hover:bg-plumLight/70 border border-plumLight'
+            }"
+          >
+            <span>${item.icon}</span>
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateHeaderChildUI() {
+      const child = getActiveChild();
+      const avatarEl = document.getElementById('headerChildAvatar');
+      const nameEl = document.getElementById('headerChildName');
+      const starsEl = document.getElementById('headerChildStars');
+      if (avatarEl) avatarEl.textContent = child.avatar;
+      if (nameEl) nameEl.textContent = child.name;
+      if (starsEl) starsEl.textContent = child.stars;
+    }
+
+    function navigateTo(viewId, gameIdOverride = null) {
+      markUserInteraction();
+      playToneEffect('pop');
+      appState.currentView = viewId;
+      if (gameIdOverride) {
+        appState.activeGameId = gameIdOverride;
+      }
+      saveAppState(appState);
+
+      renderTopNav();
+      updateHeaderChildUI();
+
+      const backBtn = document.getElementById('backHomeBtn');
+      if (backBtn) {
+        backBtn.classList.toggle('hidden', viewId === 'home');
+      }
+
+      const container = document.getElementById('appContainer');
+      container.innerHTML = '';
+      container.className = 'flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 animate-pop';
+
+      const child = getActiveChild();
+
+      switch (viewId) {
+        case 'home':
+          renderHomePage(container, child);
+          speakArabic(`أهلاً بك يا ${child.name}! اختر القسم الذي تحب أن تستكشفه اليوم.`);
+          break;
+        case 'letters':
+          renderLettersSection(container);
+          speakArabic('مرحباً بك في عالم الحروف العربية! اضغط على أي حرف أو صورة لتسمع نطقها.');
+          break;
+        case 'numbers':
+          renderNumbersSection(container);
+          speakArabic('مرحباً بك في عالم الأرقام! هيا نعد من واحد إلى عشرة معاً.');
+          break;
+        case 'colors':
+          renderColorsSection(container);
+          speakArabic('مرحباً بك في عالم الألوان المبهجة! اضغط على أي لون لتتعرف عليه.');
+          break;
+        case 'shapes':
+          renderShapesSection(container);
+          speakArabic('مرحباً بك في عالم الأشكال الهندسية! لنكتشف الدائرة والمربع والمثلث والنجمة.');
+          break;
+        case 'animals':
+          renderAnimalsSection(container);
+          speakArabic('مرحباً بك في عالم الحيوانات! اضغط على الحيوان لتسمع اسمه وصوته.');
+          break;
+        case 'words':
+          renderWordsSection(container);
+          speakArabic('مرحباً بك في عالم الكلمات اليومية! اضغط على أي كلمة لتسمعها وتقرأ جملتها.');
+          break;
+        case 'riddles':
+          renderRiddlesSection(container);
+          speakArabic('مرحباً بك في عالم الألغاز! فكّر جيداً واختر الإجابة المناسبة.');
+          break;
+        case 'games':
+          renderGamesHub(container);
+          const gObj = GAMES_LIST.find(g => g.id === appState.activeGameId) || GAMES_LIST[0];
+          speakArabic(`لنلعب لعبة ${gObj.title}! ${gObj.desc}`);
+          break;
+        case 'smart-eval':
+          renderSmartEvaluationPage(container, child);
+          speakArabic(`هذا سجل إنجازاتك ونجومك يا ${child.name}! يمكننا أيضاً طباعة شهادة الإنجاز.`);
+          break;
+        case 'teacher':
+          renderTeacherDashboard(container);
+          speakArabic('مرحباً بك في لوحة المعلمة لمتابعة تقدم الأطفال وتقاريرهم.');
+          break;
+        default:
+          renderHomePage(container, child);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       ٦. الصفحة الرئيسية (الترحيب، الأقسام السبعة، الألعاب الست، لمحة التقييم)
+       ========================================================================= */
+
+    function renderHomePage(container, child) {
+      const analysis = analyzeChildSkills(child);
+
+      container.innerHTML = `
+        <!-- لافتة ترحيبية طفولية -->
+        <div class="rounded-3xl bg-gradient-to-l from-plumMid via-purple-600 to-indigo-500 text-white p-5 sm:p-8 shadow-toy mb-7 relative overflow-hidden">
+          <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div class="space-y-3 text-center lg:text-right max-w-2xl">
+              <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold">
+                <span>🌈</span>
+                <span>مرحباً يا صديقنا «${child.name}» (${child.age} سنوات)</span>
+              </div>
+              <h1 class="text-2xl sm:text-4xl font-black leading-snug">
+                تعلّم والعب واستكشف عوالم المعرفة بصوت المعلمة «نور»!
+              </h1>
+              <p class="text-sm sm:text-base text-purple-100 font-semibold leading-relaxed">
+                سبعة عوالم تعليمية شيّقة وست ألعاب تفاعلية وتقييم ذكي وشهادات إنجاز تناسب أطفال الروضة من ٣ إلى ٦ سنوات.
+              </p>
+              <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <button type="button" onclick="navigateTo('games', 'listen-pick')" class="toy-btn px-6 py-3.5 rounded-2xl bg-lemonPastel text-plumDeep font-black text-sm sm:text-base shadow-toySm">
+                  🎮 ابدأ اللعب الآن
+                </button>
+                <button type="button" onclick="navigateTo('letters')" class="toy-btn px-5 py-3.5 rounded-2xl bg-white text-plumDeep font-black text-sm sm:text-base shadow-toySm">
+                  🔤 استكشف الحروف
+                </button>
+                <button type="button" onclick="navigateTo('smart-eval')" class="toy-btn px-5 py-3.5 rounded-2xl bg-mintPastel text-mintDark font-black text-sm sm:text-base shadow-toySm">
+                  🏆 شهادتي ونجومي (${child.stars} ⭐)
+                </button>
+              </div>
+            </div>
+
+            <!-- بطاقة ملخص تقدم سريعة -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-md shrink-0">
+              <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-3.5 text-center border border-white/25">
+                <div class="text-2xl sm:text-3xl font-black">${child.stars}</div>
+                <div class="text-xs font-bold text-purple-100 mt-1">نجوم الإنجاز ⭐</div>
+              </div>
+              <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-3.5 text-center border border-white/25">
+                <div class="text-2xl sm:text-3xl font-black">${child.learnedLetters.length}</div>
+                <div class="text-xs font-bold text-purple-100 mt-1">حروف متقنة 🔤</div>
+              </div>
+              <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-3.5 text-center border border-white/25">
+                <div class="text-2xl sm:text-3xl font-black">${analysis.mastered.length}</div>
+                <div class="text-xs font-bold text-purple-100 mt-1">مهارات متقنة 🎯</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- الأقسام التعليمية السبعة -->
+        <div class="mb-9">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black text-plumDeep">✨ الأقسام التعليمية السبعة</h2>
+              <p class="text-xs sm:text-sm font-bold text-purple-900/70">اضغط على أي عالم للدخول والتفاعل بالصوت والصورة</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${buildWorldCard('letters', 'عالم الحروف العربية', 'تعلم الحروف من الألف إلى الياء مع صور وأصوات واضحة.', 'أ ب ت', 'bg-plumLight', 'border-purple-300')}
+            ${buildWorldCard('numbers', 'عالم الأرقام', 'العد التفاعلي باللمس من الرقم ١ إلى الرقم ١٠.', '١ ٢ ٣', 'bg-skyPastel', 'border-sky-300')}
+            ${buildWorldCard('colors', 'عالم الألوان', 'تعرّف على الألوان المبهجة وأمثلتها المألوفة.', '🎨', 'bg-rosePastel', 'border-pink-300')}
+            ${buildWorldCard('shapes', 'عالم الأشكال', 'الدائرة والمربع والمثلث والمستطيل والنجمة والقلب.', '🔺', 'bg-mintPastel', 'border-emerald-300')}
+            ${buildWorldCard('animals', 'عالم الحيوانات', 'صور الحيوانات وأسماؤها وأصواتها التفاعلية.', '🦁', 'bg-peachPastel', 'border-orange-300')}
+            ${buildWorldCard('words', 'عالم الكلمات', 'كلمات يومية بسيطة ومفيدة مع جمل قصيرة مسموعة.', '📖', 'bg-lemonPastel', 'border-amber-300')}
+            ${buildWorldCard('riddles', 'عالم الألغاز', 'ألغاز ذكية وتلميحات صوتية لتنمية التفكير والانتباه.', '🧩', 'bg-purple-100', 'border-violet-300')}
+            ${buildWorldCard('games', 'ركن الألعاب الست', 'ست ألعاب ممتعة لتطبيق ما تعلمته وكسب النجوم.', '🎮', 'bg-teal-100', 'border-teal-300')}
+          </div>
+        </div>
+
+        <!-- الألعاب التعليمية الست -->
+        <div class="bg-white rounded-3xl border-2 border-plumLight p-5 sm:p-6 shadow-toySm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black text-plumDeep">🎮 الألعاب التعليمية الست</h2>
+              <p class="text-xs sm:text-sm font-bold text-purple-900/70">ألعاب تفاعلية مصممة خصيصاً لرياض الأطفال</p>
+            </div>
+            <button type="button" onclick="navigateTo('games')" class="toy-btn px-4 py-2 rounded-2xl bg-plumLight text-plumDeep font-extrabold text-xs sm:text-sm">
+              عرض كل الألعاب ←
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${GAMES_LIST.map(game => `
+              <button
+                type="button"
+                onclick="navigateTo('games', '${game.id}')"
+                class="toy-btn text-right rounded-3xl ${game.bg} border-2 ${game.border} p-4 shadow-toySm flex items-start gap-3.5"
+              >
+                <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-3xl shrink-0 shadow-xs">
+                  ${game.emoji}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-base sm:text-lg font-black text-plumDeep">${game.title}</div>
+                  <p class="text-xs sm:text-sm font-semibold text-gray-700 mt-1 leading-relaxed">${game.desc}</p>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildWorldCard(viewId, title, desc, badge, bgClass, borderClass) {
+      return `
+        <button
+          type="button"
+          onclick="navigateTo('${viewId}')"
+          class="toy-btn text-right rounded-3xl ${bgClass} border-2 ${borderClass} p-5 shadow-toySm flex flex-col justify-between gap-3"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-2xl sm:text-3xl font-black text-plumDeep bg-white/85 px-3.5 py-1.5 rounded-2xl shadow-2xs">${badge}</span>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/80 text-plumDeep">دخول ←</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-black text-plumDeep">${title}</h3>
+            <p class="text-xs sm:text-sm font-semibold text-gray-700 mt-1 leading-relaxed">${desc}</p>
+          </div>
+        </button>
+      `;
+    }
+
+    /* =========================================================================
+       ٧. الأقسام التعليمية السبعة المستقلة
+       ========================================================================= */
+
+    /* --- ١. عالم الحروف العربية --- */
+    let selectedLetterObj = ALPHABET_DATA[0];
+
+    function renderLettersSection(container) {
+      const child = getActiveChild();
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black text-plumDeep">🔤 عالم الحروف العربية</h2>
+            <p class="text-xs sm:text-sm font-bold text-purple-900/75">اضغط على الحرف أو المثال المصور لتسمع نطق المعلمة نور وتسجيل إتقانك</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-plumLight text-plumDeep font-extrabold text-xs sm:text-sm">
+            الحروف المستكشفة: ${child.learnedLetters.length} / ${ALPHABET_DATA.length}
+          </div>
+        </div>
+
+        <!-- بطاقة الحرف المختار المكبرة -->
+        <div id="letterSpotlight" class="bg-white rounded-3xl border-2 border-plumLight shadow-toySm p-5 sm:p-7 mb-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          ${buildLetterSpotlightHTML(selectedLetterObj, child)}
+        </div>
+
+        <!-- شبكة جميع الحروف -->
+        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+          ${ALPHABET_DATA.map(item => {
+            const isSelected = item.letter === selectedLetterObj.letter;
+            const isLearned = child.learnedLetters.includes(item.letter);
+            return `
+              <button
+                type="button"
+                onclick="selectArabicLetter('${item.letter}')"
+                class="toy-btn relative rounded-2xl p-3.5 text-center border-2 shadow-toySm flex flex-col items-center justify-center gap-1 ${
+                  isSelected
+                    ? 'bg-plumMid text-white border-plumDeep'
+                    : 'bg-white text-plumDeep border-plumLight hover:bg-plumLight/50'
+                }"
+              >
+                ${isLearned ? `<span class="absolute top-1.5 left-1.5 text-xs" title="تم استكشافه">⭐</span>` : ''}
+                <span class="text-2xl sm:text-3xl font-black leading-none">${item.letter}</span>
+                <span class="text-[11px] font-bold opacity-85">${item.name}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function buildLetterSpotlightHTML(item, child) {
+      const learned = child.learnedLetters.includes(item.letter);
+      return `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5 bg-plumLight/55 rounded-3xl p-5 border border-purple-200">
+          <button type="button" onclick="speakLetterItem('${item.letter}')" class="toy-btn w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white border-4 border-plumMid flex flex-col items-center justify-center shadow-toySm">
+            <span class="text-5xl sm:text-6xl font-black text-plumDeep">${item.letter}</span>
+            <span class="text-xs font-extrabold text-plumMid mt-1">حرف ${item.name}</span>
+          </button>
+          <div class="text-center sm:text-right space-y-2">
+            <div class="inline-block px-3 py-1 rounded-full text-xs font-extrabold ${learned ? 'bg-mintPastel text-mintDark' : 'bg-lemonPastel text-lemonDark'}">
+              ${learned ? '✓ تم تسجيل هذا الحرف في إنجازاتك' : 'اضغط لسماع النطق'}
+            </div>
+            <h3 class="text-2xl font-black text-plumDeep">حرف الـ «${item.name}»</h3>
+            <p class="text-sm font-bold text-gray-700">${item.soundText}</p>
+            <button type="button" onclick="speakLetterItem('${item.letter}')" class="toy-btn mt-1 px-4 py-2 rounded-2xl bg-plumMid text-white font-extrabold text-xs sm:text-sm shadow-toySm">
+              🔊 اسمع الحرف والمثال
+            </button>
+          </div>
+        </div>
+
+        <button type="button" onclick="speakLetterItem('${item.letter}')" class="toy-btn flex items-center justify-between gap-4 bg-peachPastel/70 hover:bg-peachPastel rounded-3xl p-5 border-2 border-orange-200 text-right">
+          <div class="space-y-1.5">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white text-peachDark">مثال مصور</span>
+            <div class="text-2xl sm:text-3xl font-black text-plumDeep">${item.word}</div>
+            <p class="text-xs sm:text-sm font-bold text-gray-700">تبدأ كلمة «${item.word}» بحرف (${item.letter})</p>
+          </div>
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white flex items-center justify-center text-5xl sm:text-6xl shadow-sm shrink-0">
+            ${item.emoji}
+          </div>
+        </button>
+      `;
+    }
+
+    function selectArabicLetter(letterChar) {
+      markUserInteraction();
+      const found = ALPHABET_DATA.find(x => x.letter === letterChar);
+      if (!found) return;
+      selectedLetterObj = found;
+      markLetterLearned(found.letter);
+      renderLettersSection(document.getElementById('appContainer'));
+      speakArabic(`${found.soundText}. مثل كلمة ${found.word}.`);
+    }
+
+    function speakLetterItem(letterChar) {
+      markUserInteraction();
+      const found = ALPHABET_DATA.find(x => x.letter === letterChar);
+      if (!found) return;
+      markLetterLearned(found.letter);
+      updateHeaderChildUI();
+      speakArabic(`${found.soundText}. كلمة ${found.word}.`);
+    }
+
+    /* --- ٢. عالم الأرقام (١ إلى ١٠) --- */
+    let activeNumberObj = NUMBERS_DATA[0];
+    let tappedCountItems = 0;
+
+    function renderNumbersSection(container) {
+      const child = getActiveChild();
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black text-plumDeep">🔢 عالم الأرقام (١ – ١٠)</h2>
+            <p class="text-xs sm:text-sm font-bold text-purple-900/75">اضغط على كل عنصر لتعدّه مع المعلمة نور وتتعرف على الرقم</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-skyPastel text-skyDark font-extrabold text-xs sm:text-sm">
+            الأرقام المستكشفة: ${child.learnedNumbers.length} / 10
+          </div>
+        </div>
+
+        <!-- شريط اختيار الأرقام من ١ إلى ١٠ -->
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-2.5 mb-6">
+          ${NUMBERS_DATA.map(n => {
+            const selected = n.num === activeNumberObj.num;
+            return `
+              <button
+                type="button"
+                onclick="selectNumberItem(${n.num})"
+                class="toy-btn py-3 rounded-2xl font-black text-xl sm:text-2xl border-2 shadow-toySm ${
+                  selected
+                    ? 'bg-skyDark text-white border-sky-900'
+                    : 'bg-white text-plumDeep border-sky-200 hover:bg-skyPastel/60'
+                }"
+              >
+                ${n.num}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- منطقة العد التفاعلي باللمس -->
+        <div class="bg-white rounded-3xl border-2 border-plumLight shadow-toySm p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 mb-5 border-b-2 border-beigeSoft">
+            <div class="flex items-center gap-4">
+              <div class="w-20 h-20 rounded-3xl ${activeNumberObj.colorBg} border-2 ${activeNumberObj.borderColor} flex flex-col items-center justify-center">
+                <span class="text-4xl font-black text-plumDeep">${activeNumberObj.num}</span>
+                <span class="text-xs font-extrabold text-gray-700">${activeNumberObj.word}</span>
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-black text-plumDeep">الرقم ${activeNumberObj.num} (${activeNumberObj.word})</h3>
+                <p id="countProgressLabel" class="text-xs sm:text-sm font-bold text-purple-900/75 mt-1">
+                  اضغط على العناصر لتعدّها: تم عدّ ${tappedCountItems} من ${activeNumberObj.num}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="resetNumberCount()" class="toy-btn px-4 py-2.5 rounded-2xl bg-beigeSoft text-plumDeep font-extrabold text-xs sm:text-sm border border-purple-200">
+                🔄 إعادة العد
+              </button>
+              <button type="button" onclick="speakNumberSummary(${activeNumberObj.num})" class="toy-btn px-4 py-2.5 rounded-2xl bg-plumMid text-white font-extrabold text-xs sm:text-sm shadow-toySm">
+                🔊 نطق الرقم
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
+            ${Array.from({ length: activeNumberObj.num }).map((_, idx) => {
+              const isTapped = idx < tappedCountItems;
+              return `
+                <button
+                  type="button"
+                  onclick="tapCountableItem(${idx + 1})"
+                  class="toy-btn rounded-3xl p-4 border-2 flex flex-col items-center justify-center gap-2 transition ${
+                    isTapped
+                      ? 'bg-mintPastel border-emerald-400 scale-[1.02]'
+                      : `${activeNumberObj.colorBg} ${activeNumberObj.borderColor}`
+                  }"
+                >
+                  <span class="text-4xl sm:text-5xl">${activeNumberObj.emoji}</span>
+                  <span class="px-3 py-0.5 rounded-full bg-white text-plumDeep font-black text-sm shadow-2xs">
+                    ${isTapped ? `عدّينا: ${idx + 1}` : 'اضغط للعد'}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectNumberItem(numVal) {
+      markUserInteraction();
+      const found = NUMBERS_DATA.find(x => x.num === numVal);
+      if (!found) return;
+      activeNumberObj = found;
+      tappedCountItems = 0;
+      markNumberLearned(found.num);
+      renderNumbersSection(document.getElementById('appContainer'));
+      speakArabic(`هذا الرقم ${found.num}، ${found.word}. هيا نعد ${found.num} عناصر معاً!`);
+    }
+
+    function tapCountableItem(indexNum) {
+      markUserInteraction();
+      tappedCountItems = Math.max(tappedCountItems, indexNum);
+      markNumberLearned(activeNumberObj.num);
+      const label = document.getElementById('countProgressLabel');
+      if (label) {
+        label.textContent = `اضغط على العناصر لتعدّها: تم عدّ ${tappedCountItems} من ${activeNumberObj.num}`;
+      }
+      renderNumbersSection(document.getElementById('appContainer'));
+
+      if (tappedCountItems === activeNumberObj.num) {
+        playToneEffect('correct');
+        speakArabic(`أحسنت يا بطل! عددنا ${activeNumberObj.num}، ${activeNumberObj.word}!`);
+      } else {
+        playToneEffect('pop');
+        speakArabic(`${indexNum}`, { rate: 1.0 });
+      }
+    }
+
+    function resetNumberCount() {
+      markUserInteraction();
+      tappedCountItems = 0;
+      renderNumbersSection(document.getElementById('appContainer'));
+      speakArabic(`هيا نعد الرقم ${activeNumberObj.num} من جديد!`);
+    }
+
+    function speakNumberSummary(numVal) {
+      markUserInteraction();
+      const found = NUMBERS_DATA.find(x => x.num === numVal);
+      if (!found) return;
+      speakArabic(`الرقم ${found.num}، ${found.word}. هنا يوجد ${found.num} من ${found.emoji.length ? 'الرسومات الجميلة' : ''}.`);
+    }
+
+    /* --- ٣. عالم الألوان --- */
+    function renderColorsSection(container) {
+      container.innerHTML = `
+        <div class="mb-5">
+          <h2 class="text-2xl sm:text-3xl font-black text-plumDeep">🎨 عالم الألوان</h2>
+          <p class="text-xs sm:text-sm font-bold text-purple-900/75">اضغط على أي بطاقة لون لتسمع اسمه وتشاهد أشياء من حولنا بنفس اللون</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          ${COLORS_DATA.map(col => `
+            <button
+              type="button"
+              onclick="selectColorCard('${col.id}')"
+              class="toy-btn text-right rounded-3xl ${col.cardBg} border-2 ${col.border} p-5 shadow-toySm flex flex-col justify-between gap-4"
+            >
+              <div class="flex items-center justify-between gap-3">
+                <div class="w-16 h-16 rounded-2xl border-4 border-white shadow-md shrink-0" style="background-color: ${col.hex};"></div>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-white text-plumDeep shadow-2xs">🔊 اسمع اللون</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-plumDeep">اللون ${col.name}</h3>
+                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                  ${col.examples.map(ex => `
+                    <span class="text-xs font-bold bg-white/90 px-2.5 py-1 rounded-xl text-gray-800 border border-black/5">${ex}</span>
+                  `).join('')}
+                </div>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectColorCard(colorId) {
+      markUserInteraction();
+      playToneEffect('pop');
+      const col = COLORS_DATA.find(c => c.id === colorId);
+      if (!col) return;
+      const cleanExamples = col.examples.map(e => e.replace(/^[^\s]+\s/, '')).join('، و');
+      speakArabic(`هذا اللون ${col.name} الجميل! من الأمثلة عليه: ${cleanExamples}.`);
+    }
+
+    /* --- ٤. عالم الأشكال الهندسية --- */
+    function renderShapesSection(container) {
+      container.innerHTML = `
+        <div class="mb-5">
+          <h2 class="text-2xl sm:text-3xl font-black text-plumDeep">🔺 عالم الأشكال الهندسية</h2>
+          <p class="text-xs sm:text-sm font-bold text-purple-900/75">تعرّف على الأشكال حولنا واضغط على أي شكل لتسمع وصفه من أستاذة نور</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${SHAPES_DATA.map(sh => `
+            <button
+              type="button"
+              onclick="selectShapeCard('${sh.id}')"
+              class="toy-btn text-right rounded-3xl bg-white border-2 border-plumLight hover:border-plumMid p-5 shadow-toySm flex flex-col gap-4"
+            >
+              <div class="h-36 rounded-2xl bg-beigeWarm flex items-center justify-center border border-purple-100">
+                ${renderShapeSVG(sh)}
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xl font-black text-plumDeep">${sh.name}</h3>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-plumLight text-plumDeep">${sh.example}</span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-gray-700 leading-relaxed">${sh.hint}</p>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderShapeSVG(sh) {
+      const f = sh.fill;
+      if (sh.svgType === 'circle') {
+        return `<svg class="w-24 h-24" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="${f}" stroke="#1E3A8A" stroke-width="3"/></svg>`;
+      }
+      if (sh.svgType === 'square') {
+        return `<svg class="w-24 h-24" viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="10" fill="${f}" stroke="#831843" stroke-width="3"/></svg>`;
+      }
+      if (sh.svgType === 'triangle') {
+        return `<svg class="w-24 h-24" viewBox="0 0 100 100"><polygon points="50,15 88,82 12,82" fill="${f}" stroke="#92400E" stroke-width="3" stroke-linejoin="round"/></svg>`;
+      }
+      if (sh.svgType === 'rectangle') {
+        return `<svg class="w-28 h-24" viewBox="0 0 120 100"><rect x="14" y="24" width="92" height="52" rx="10" fill="${f}" stroke="#065F46" stroke-width="3"/></svg>`;
+      }
+      if (sh.svgType === 'star') {
+        return `<svg class="w-24 h-24" viewBox="0 0 100 100"><polygon points="50,10 61,36 90,39 68,58 75,86 50,71 25,86 32,58 10,39 39,36" fill="${f}" stroke="#4C1D95" stroke-width="3" stroke-linejoin="round"/></svg>`;
+      }
+      return `<svg class="w-24 h-24" viewBox="0 0 100 100"><path d="M50 84 C50 84 14 58 14 34 C14 21 24 13 35 13 C42 13 47 17 50 22 C53 17 58 13 65 13 C76 13 86 21 86 34 C86 58 50 84 50 84 Z" fill="${f}" stroke="#881337" stroke-width="3"/></svg>`;
+    }
+
+    function selectShapeCard(shapeId) {
+      markUserInteraction();
+      playToneEffect('pop');
+      const sh = SHAPES_DATA.find(s => s.id === shapeId);
+      if (!sh) return;
+      speakArabic(`هذا شكل ${sh.name}. ${sh.hint}`);
+    }
+
+    /* --- ٥. عالم الحيوانات --- */
+    function renderAnimalsSection(container) {
+      container.innerHTML = `
+        <div class="mb-5">
+          <h2 class="text-2xl sm:text-3xl font-black text-plumDeep">🐾 عالم الحيوانات</h2>
+          <p class="text-xs sm:text-sm font-bold text-purple-900/75">اضغط على الحيوان لتسمع اسمه وصوته الممتع ومعلومة لطيفة عنه</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          ${ANIMALS_DATA.map(an => `
+            <div class="rounded-3xl bg-white border-2 border-plumLight p-5 shadow-toySm flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-peachPastel text-peachDark">${an.soundLabel}</span>
+                </div>
+                <button type="button" onclick="triggerAnimalCard('${an.id}')" class="toy-btn w-full h-28 rounded-2xl bg-beigeWarm hover:bg-peachPastel/50 flex items-center justify-center text-6xl border border-orange-100">
+                  ${an.emoji}
+                </button>
+                <h3 class="text-xl font-black text-plumDeep mt-3">${an.name}</h3>
+                <p class="text-xs sm:text-sm font-semibold text-gray-700 mt-1 leading-relaxed">${an.desc}</p>
+              </div>
+
+              <button type="button" onclick="triggerAnimalCard('${an.id}')" class="toy-btn w-full py-2.5 rounded-2xl bg-plumMid text-white font-extrabold text-xs sm:text-sm shadow-toySm">
+                🔊 اسمع صوت ${an.name}
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function triggerAnimalCard(animalId) {
+      const an = ANIMALS_DATA.find(a => a.id === animalId);
+      if (!an) return;
+      playAnimalSound(an.soundType, an.name);
+    }
+
+    /* --- ٦. عالم الكلمات اليومية --- */
+    let activeWordCategory = 'الكل';
+
+    function renderWordsSection(container) {
+      const categories = ['الكل', 'عائلتي وحياتي', 'التعلم', 'الطبيعة والغذاء', 'اللعب'];
+      const filtered = activeWordCategory === 'الكل'
+        ? WORDS_DATA
+        : WORDS_DATA.filter(w => w.category === activeWordCategory);
+
+      container.innerHTML = `
+        <div class="mb-5">
+          <h2 class="text-2xl sm:text-3xl font-black text-plumDeep">📖 عالم الكلمات اليومية</h2>
+          <p class="text-xs sm:text-sm font-bold text-purple-900/75">اضغط على أي بطاقة كلمة لتسمع الكلمة وجملتها البسيطة</p>
+        </div>
+
+        <!-- فلاتر التصنيف -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar mb-5 pb-1">
+          ${categories.map(cat => {
+            const active = cat === activeWordCategory;
+            return `
+              <button
+                type="button"
+                onclick="setWordCategory('${cat}')"
+                class="toy-btn shrink-0 px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border-2 ${
+                  active ? 'bg-plumMid text-white border-plumDeep shadow-toySm' : 'bg-white text-plumDeep border-plumLight'
+                }"
+              >
+                ${cat}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${filtered.map(w => `
+            <button
+              type="button"
+              onclick="speakWordItem('${w.word}')"
+              class="toy-btn text-right rounded-3xl bg-white border-2 border-plumLight hover:border-plumMid p-5 shadow-toySm flex items-center gap-4"
+            >
+              <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-lemonPastel flex items-center justify-center text-4xl sm:text-5xl shrink-0">
+                ${w.emoji}
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-plumLight text-plumDeep">${w.category}</span>
+                <div class="text-2xl font-black text-plumDeep mt-1">${w.word}</div>
+                <p class="text-xs sm:text-sm font-semibold text-gray-700 mt-1 leading-relaxed">${w.sentence}</p>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function setWordCategory(cat) {
+      markUserInteraction();
+      playToneEffect('pop');
+      activeWordCategory = cat;
+      renderWordsSection(document.getElementById('appContainer'));
+      speakArabic(`عرض كلمات قسم ${cat}.`);
+    }
+
+    function speakWordItem(wordStr) {
+      markUserInteraction();
+      playToneEffect('pop');
+      const found = WORDS_DATA.find(w => w.word === wordStr);
+      if (!found) return;
+      speakArabic(`كلمة ${found.word}. ${found.sentence}`);
+    }
+
+    /* --- ٧. عالم الألغاز --- */
+    let currentRiddleIdx = 0;
+    let riddleFeedback = '';
+    let riddleScore = 0;
+    let riddleAnsweredCount = 0;
+
+    function renderRiddlesSection(container) {
+      const r = RIDDLES_DATA[currentRiddleIdx];
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black text-plumDeep">🧩 عالم الألغاز الممتعة</h2>
+            <p class="text-xs sm:text-sm font-bold text-purple-900/75">لغز ${currentRiddleIdx + 1} من ${RIDDLES_DATA.length} — فكّر واستمع للتلميحات</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-plumLight text-plumDeep font-extrabold text-xs sm:text-sm">
+            نقاط الألغاز الصحيحة: ${riddleScore}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border-2 border-plumLight shadow-toySm p-5 sm:p-8 max-w-3xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3.5 py-1 rounded-full bg-peachPastel text-peachDark text-xs font-extrabold">لغز ذكي</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="speakArabic('${r.question}')" class="toy-btn px-3.5 py-1.5 rounded-xl bg-plumLight text-plumDeep text-xs font-extrabold">
+                🔊 اسمع اللغز
+              </button>
+              <button type="button" onclick="speakRiddleHint()" class="toy-btn px-3.5 py-1.5 rounded-xl bg-lemonPastel text-lemonDark text-xs font-extrabold">
+                💡 تلميح صوتي
+              </button>
+            </div>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-black text-plumDeep leading-relaxed mb-6">
+            ${r.question}
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+            ${r.options.map((opt, oIdx) => `
+              <button
+                type="button"
+                onclick="answerRiddleOption(${oIdx})"
+                class="toy-btn rounded-3xl bg-beigeWarm hover:bg-plumLight/60 border-2 border-purple-200 p-5 flex flex-col items-center justify-center gap-2.5 shadow-toySm"
+              >
+                <span class="text-5xl">${opt.emoji}</span>
+                <span class="text-lg font-black text-plumDeep">${opt.label}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          ${riddleFeedback ? `
+            <div class="rounded-2xl p-4 bg-mintPastel/80 border border-emerald-300 text-plumDeep font-extrabold text-sm sm:text-base text-center mb-4">
+              ${riddleFeedback}
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between pt-2">
+            <button type="button" onclick="prevRiddle()" class="toy-btn px-4 py-2.5 rounded-2xl bg-beigeSoft text-plumDeep font-extrabold text-xs sm:text-sm">
+              → اللغز السابق
+            </button>
+            <button type="button" onclick="nextRiddle()" class="toy-btn px-5 py-2.5 rounded-2xl bg-plumMid text-white font-extrabold text-xs sm:text-sm shadow-toySm">
+              اللغز التالي ←
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function speakRiddleHint() {
+      markUserInteraction();
+      const r = RIDDLES_DATA[currentRiddleIdx];
+      speakArabic(r.hint);
+    }
+
+    function answerRiddleOption(optIdx) {
+      markUserInteraction();
+      const r = RIDDLES_DATA[currentRiddleIdx];
+      const chosen = r.options[optIdx];
+      if (!chosen) return;
+
+      riddleAnsweredCount += 1;
+      if (chosen.correct) {
+        riddleScore += 1;
+        riddleFeedback = `🌟 أحسنت يا بطل! الإجابة الصحيحة هي «${chosen.label}».`;
+        recordAnswerAttempt('riddles', true);
+      } else {
+        riddleFeedback = `💡 ليست «${chosen.label}» هذه المرة، جرّب تلميح المعلمة واختر مجدداً!`;
+        recordAnswerAttempt('riddles', false);
+      }
+      renderRiddlesSection(document.getElementById('appContainer'));
+    }
+
+    function nextRiddle() {
+      markUserInteraction();
+      playToneEffect('pop');
+      riddleFeedback = '';
+      currentRiddleIdx = (currentRiddleIdx + 1) % RIDDLES_DATA.length;
+      renderRiddlesSection(document.getElementById('appContainer'));
+      speakArabic(RIDDLES_DATA[currentRiddleIdx].question);
+    }
+
+    function prevRiddle() {
+      markUserInteraction();
+      playToneEffect('pop');
+      riddleFeedback = '';
+      currentRiddleIdx = (currentRiddleIdx - 1 + RIDDLES_DATA.length) % RIDDLES_DATA.length;
+      renderRiddlesSection(document.getElementById('appContainer'));
+      speakArabic(RIDDLES_DATA[currentRiddleIdx].question);
+    }
+
+    /* =========================================================================
+       ٨. الألعاب التعليمية الست التفاعلية الكاملة
+       ========================================================================= */
+
+    let gameSession = {
+      gameId: 'listen-pick',
+      roundIndex: 0,
+      totalRounds: 4,
+      correctCount: 0,
+      wrongCount: 0,
+      currentPrompt: '',
+      currentTarget: null,
+      options: [],
+      selectedMatchLetter: null,
+      matchedPairs: [],
+      statusMessage: ''
+    };
+
+    function renderGamesHub(container) {
+      if (appState.activeGameId) {
+        gameSession.gameId = appState.activeGameId;
+      }
+
+      container.innerHTML = `
+        <div class="mb-5">
+          <h2 class="text-2xl sm:text-3xl font-black text-plumDeep">🎮 الألعاب التعليمية التفاعلية</h2>
+          <p class="text-xs sm:text-sm font-bold text-purple-900/75">اختر اللعبة التي تحبها وتعلّم واستمتع واجمع النجوم</p>
+        </div>
+
+        <!-- شريط اختيار الألعاب الست -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
+          ${GAMES_LIST.map(g => {
+            const active = g.id === gameSession.gameId;
+            return `
+              <button
+                type="button"
+                onclick="switchActiveGame('${g.id}')"
+                class="toy-btn rounded-2xl p-3 text-center border-2 flex flex-col items-center gap-1 ${
+                  active ? 'bg-plumMid text-white border-plumDeep shadow-toySm' : `${g.bg} text-plumDeep ${g.border}`
+                }"
+              >
+                <span class="text-2xl">${g.emoji}</span>
+                <span class="text-xs font-black leading-tight">${g.title}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- ساحة اللعب -->
+        <div id="gameStage" class="bg-white rounded-3xl border-2 border-plumLight shadow-toySm p-5 sm:p-7">
+          <!-- يُملأ ديناميكياً -->
+        </div>
+      `;
+
+      initGameRound(gameSession.gameId, true);
+    }
+
+    function switchActiveGame(newGameId) {
+      markUserInteraction();
+      playToneEffect('pop');
+      appState.activeGameId = newGameId;
+      gameSession.gameId = newGameId;
+      saveAppState(appState);
+      renderGamesHub(document.getElementById('appContainer'));
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initGameRound(gameId, resetScore = false) {
+      if (resetScore) {
+        gameSession.roundIndex = 0;
+        gameSession.correctCount = 0;
+        gameSession.wrongCount = 0;
+        gameSession.statusMessage = '';
+      }
+      gameSession.selectedMatchLetter = null;
+      gameSession.matchedPairs = [];
+
+      if (gameId === 'listen-pick') {
+        const pool = shuffleArray(ALPHABET_DATA).slice(0, 4);
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        gameSession.currentTarget = target;
+        gameSession.options = pool;
+        gameSession.currentPrompt = `اسمع واختر صورة «${target.word}» التي تبدأ بحرف (${target.letter})`;
+        speakArabic(gameSession.currentPrompt);
+      } else if (gameId === 'match-letter') {
+        const pool = shuffleArray(ALPHABET_DATA).slice(0, 4);
+        gameSession.currentTarget = null;
+        gameSession.options = pool;
+        gameSession.currentPrompt = 'اختر حرفاً ثم اضغط على الصورة التي تبدأ به!';
+        speakArabic('اختر حرفاً من الأعلى ثم اضغط على الصورة التي تبدأ بنفس الحرف.');
+      } else if (gameId === 'count-items') {
+        const targetNumObj = NUMBERS_DATA[Math.floor(Math.random() * NUMBERS_DATA.length)];
+        const distractors = shuffleArray(NUMBERS_DATA.filter(n => n.num !== targetNumObj.num)).slice(0, 3);
+        const choiceNums = shuffleArray([targetNumObj, ...distractors]).map(n => n.num);
+        gameSession.currentTarget = targetNumObj;
+        gameSession.options = choiceNums;
+        gameSession.currentPrompt = `عدّ العناصر الظاهرة ثم اختر الرقم الصحيح!`;
+        speakArabic('عدّ العناصر الظاهرة أمامك بتركيز، ثم اختر الرقم الصحيح.');
+      } else if (gameId === 'find-color') {
+        const pool = shuffleArray(COLORS_DATA).slice(0, 4);
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        gameSession.currentTarget = target;
+        gameSession.options = pool;
+        gameSession.currentPrompt = `اكتشف واضغط على اللون «${target.name}»!`;
+        speakArabic(`أين اللون ${target.name}؟ اضغط على البطاقة الصحيحة.`);
+      } else if (gameId === 'choose-right') {
+        const shapePool = shuffleArray(SHAPES_DATA).slice(0, 3);
+        const target = shapePool[Math.floor(Math.random() * shapePool.length)];
+        gameSession.currentTarget = target;
+        gameSession.options = shapePool;
+        gameSession.currentPrompt = `اختر الشكل الذي يطابق: ${target.hint}`;
+        speakArabic(`اختر الشكل المناسب: ${target.hint}`);
+      } else if (gameId === 'animal-sound') {
+        const pool = shuffleArray(ANIMALS_DATA).slice(0, 4);
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        gameSession.currentTarget = target;
+        gameSession.options = pool;
+        gameSession.currentPrompt = 'استمع لصوت الحيوان ثم اختر الحيوان الصحيح!';
+        playAnimalSound(target.soundType, '');
+        setTimeout(() => {
+          speakArabic('استمع جيداً لصوت الحيوان، ثم اضغط على صورته!');
+        }, 550);
+      }
+
+      drawGameStage();
+    }
+
+    function drawGameStage() {
+      const stage = document.getElementById('gameStage');
+      if (!stage) return;
+      const gMeta = GAMES_LIST.find(g => g.id === gameSession.gameId) || GAMES_LIST[0];
+
+      stage.innerHTML = `
+        <!-- شريط معلومات الجولة -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-beigeSoft">
+          <div class="flex items-center gap-2.5">
+            <span class="text-3xl">${gMeta.emoji}</span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-black text-plumDeep">${gMeta.title}</h3>
+              <p class="text-xs font-bold text-purple-900/70">الجولة ${gameSession.roundIndex + 1} من ${gameSession.totalRounds}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-2xl bg-mintPastel text-mintDark text-xs font-black">✓ صحيح: ${gameSession.correctCount}</span>
+            <button type="button" onclick="repeatCurrentGamePrompt()" class="toy-btn px-3.5 py-2 rounded-2xl bg-plumLight text-plumDeep text-xs font-extrabold">
+              🔊 إعادة التعليمات
+            </button>
+          </div>
+        </div>
+
+        <!-- نص السؤال أو التعليمات -->
+        <div class="rounded-2xl bg-beigeWarm border border-purple-200 p-4 mb-6 text-center">
+          <p class="text-base sm:text-xl font-black text-plumDeep">${gameSession.currentPrompt}</p>
+          ${gameSession.gameId === 'animal-sound' ? `
+            <button type="button" onclick="playAnimalSound(gameSession.currentTarget.soundType, '')" class="toy-btn mt-3 px-5 py-2 rounded-2xl bg-peachPastel text-peachDark font-extrabold text-xs sm:text-sm border border-orange-300">
+              🐾 استمع لصوت الحيوان مرة أخرى
+            </button>
+          ` : ''}
+        </div>
+
+        <!-- محتوى اللعبة حسب النوع -->
+        <div id="gameInteractiveBody">
+          ${buildGameBodyHTML()}
+        </div>
+
+        ${gameSession.statusMessage ? `
+          <div class="mt-5 rounded-2xl p-3.5 text-center font-extrabold text-sm sm:text-base bg-lemonPastel text-plumDeep border border-amber-300">
+            ${gameSession.statusMessage}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function buildGameBodyHTML() {
+      if (gameSession.gameId === 'listen-pick') {
+        return `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            ${gameSession.options.map(item => `
+              <button type="button" onclick="handleListenPickChoice('${item.letter}')" class="toy-btn rounded-3xl bg-skyPastel/60 hover:bg-skyPastel border-2 border-sky-300 p-5 flex flex-col items-center gap-2.5 shadow-toySm">
+                <span class="text-5xl sm:text-6xl">${item.emoji}</span>
+                <span class="text-lg font-black text-plumDeep">${item.word}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (gameSession.gameId === 'match-letter') {
+        const shuffledImages = shuffleArray(gameSession.options);
+        return `
+          <div class="space-y-6">
+            <div>
+              <div class="text-xs font-extrabold text-plumDeep mb-2">١. اختر حرفاً:</div>
+              <div class="grid grid-cols-4 gap-3">
+                ${gameSession.options.map(item => {
+                  const matched = gameSession.matchedPairs.includes(item.letter);
+                  const selected = gameSession.selectedMatchLetter === item.letter;
+                  return `
+                    <button
+                      type="button"
+                      ${matched ? 'disabled' : ''}
+                      onclick="selectMatchLetter('${item.letter}')"
+                      class="toy-btn py-4 rounded-2xl font-black text-2xl sm:text-3xl border-2 ${
+                        matched
+                          ? 'bg-mintPastel text-mintDark border-emerald-400 opacity-75'
+                          : selected
+                          ? 'bg-plumMid text-white border-plumDeep shadow-toySm'
+                          : 'bg-plumLight text-plumDeep border-purple-300'
+                      }"
+                    >
+                      ${item.letter} ${matched ? '✓' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-extrabold text-plumDeep mb-2">٢. اضغط على الصورة التي تبدأ بنفس الحرف:</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                ${shuffledImages.map(item => {
+                  const matched = gameSession.matchedPairs.includes(item.letter);
+                  return `
+                    <button
+                      type="button"
+                      ${matched ? 'disabled' : ''}
+                      onclick="matchLetterWithImage('${item.letter}')"
+                      class="toy-btn rounded-3xl p-4 border-2 flex flex-col items-center gap-2 ${
+                        matched ? 'bg-mintPastel border-emerald-400 opacity-75' : 'bg-white hover:bg-peachPastel/50 border-orange-200 shadow-toySm'
+                      }"
+                    >
+                      <span class="text-5xl">${item.emoji}</span>
+                      <span class="text-base font-black text-plumDeep">${item.word}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (gameSession.gameId === 'count-items') {
+        const t = gameSession.currentTarget;
+        return `
+          <div class="space-y-6">
+            <div class="rounded-3xl ${t.colorBg} border-2 ${t.borderColor} p-5 flex flex-wrap items-center justify-center gap-4">
+              ${Array.from({ length: t.num }).map(() => `
+                <span class="text-4xl sm:text-5xl bg-white/85 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center shadow-2xs">${t.emoji}</span>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+              ${gameSession.options.map(numVal => `
+                <button type="button" onclick="handleCountChoice(${numVal})" class="toy-btn py-5 rounded-3xl bg-white hover:bg-mintPastel border-2 border-plumLight font-black text-3xl text-plumDeep shadow-toySm">
+                  ${numVal}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (gameSession.gameId === 'find-color') {
+        return `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            ${gameSession.options.map(col => `
+              <button type="button" onclick="handleColorChoice('${col.id}')" class="toy-btn rounded-3xl bg-white border-2 border-plumLight p-5 flex flex-col items-center gap-3 shadow-toySm">
+                <div class="w-20 h-20 rounded-3xl border-4 border-white shadow-md" style="background-color: ${col.hex};"></div>
+                <span class="text-base font-black text-plumDeep">${col.examples[0]}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (gameSession.gameId === 'choose-right') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${gameSession.options.map(sh => `
+              <button type="button" onclick="handleShapeChoice('${sh.id}')" class="toy-btn rounded-3xl bg-beigeWarm hover:bg-plumLight/50 border-2 border-purple-200 p-5 flex flex-col items-center gap-3 shadow-toySm">
+                ${renderShapeSVG(sh)}
+                <span class="text-xl font-black text-plumDeep">${sh.name}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (gameSession.gameId === 'animal-sound') {
+        return `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            ${gameSession.options.map(an => `
+              <button type="button" onclick="handleAnimalChoice('${an.id}')" class="toy-btn rounded-3xl bg-peachPastel/60 hover:bg-peachPastel border-2 border-orange-300 p-5 flex flex-col items-center gap-2.5 shadow-toySm">
+                <span class="text-5xl sm:text-6xl">${an.emoji}</span>
+                <span class="text-lg font-black text-plumDeep">${an.name}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function repeatCurrentGamePrompt() {
+      markUserInteraction();
+      if (gameSession.gameId === 'animal-sound' && gameSession.currentTarget) {
+        playAnimalSound(gameSession.currentTarget.soundType, '');
+      }
+      speakArabic(gameSession.currentPrompt);
+    }
+
+    function advanceOrFinishGameRound(wasCorrect, skillId) {
+      recordAnswerAttempt(skillId, wasCorrect);
+      if (wasCorrect) {
+        gameSession.correctCount += 1;
+        gameSession.statusMessage = '🌟 إجابة صحيحة! أحسنت يا بطل!';
+      } else {
+        gameSession.wrongCount += 1;
+        gameSession.statusMessage = '💡 لنحاول مرة أخرى أو ننتقل للجولة التالية بكل حماس!';
+      }
+
+      gameSession.roundIndex += 1;
+      if (gameSession.roundIndex >= gameSession.totalRounds) {
+        const gMeta = GAMES_LIST.find(g => g.id === gameSession.gameId) || GAMES_LIST[0];
+        recordCompletedActivity(gMeta.title, skillId, gameSession.correctCount, gameSession.totalRounds);
+        showActivityResultModal(gMeta.title, skillId, gameSession.correctCount, gameSession.totalRounds);
+        initGameRound(gameSession.gameId, true);
+      } else {
+        drawGameStage();
+        setTimeout(() => {
+          initGameRound(gameSession.gameId, false);
+        }, 1250);
+      }
+    }
+
+    function handleListenPickChoice(letterChar) {
+      markUserInteraction();
+      const isRight = gameSession.currentTarget && gameSession.currentTarget.letter === letterChar;
+      advanceOrFinishGameRound(isRight, 'letters');
+    }
+
+    function selectMatchLetter(letterChar) {
+      markUserInteraction();
+      playToneEffect('pop');
+      gameSession.selectedMatchLetter = letterChar;
+      const found = ALPHABET_DATA.find(a => a.letter === letterChar);
+      speakArabic(`اخترت حرف ${found ? found.name : letterChar}. ابحث عن صورته!`);
+      drawGameStage();
+    }
+
+    function matchLetterWithImage(imageLetterChar) {
+      markUserInteraction();
+      if (!gameSession.selectedMatchLetter) {
+        gameSession.statusMessage = '👆 اختر حرفاً أولاً من الأعلى ثم اضغط على صورته!';
+        speakArabic('اختر حرفاً أولاً من الأعلى ثم اضغط على الصورة.');
+        drawGameStage();
+        return;
+      }
+
+      const isRight = gameSession.selectedMatchLetter === imageLetterChar;
+      recordAnswerAttempt('words', isRight);
+      if (isRight) {
+        gameSession.matchedPairs.push(imageLetterChar);
+        gameSession.selectedMatchLetter = null;
+        gameSession.correctCount += 1;
+        gameSession.statusMessage = '🎉 رائع! ربطت الحرف بالصورة بشكل صحيح!';
+        if (gameSession.matchedPairs.length >= gameSession.options.length) {
+          const gMeta = GAMES_LIST.find(g => g.id === 'match-letter');
+          recordCompletedActivity(gMeta.title, 'words', gameSession.correctCount, gameSession.totalRounds);
+          showActivityResultModal(gMeta.title, 'words', gameSession.correctCount, gameSession.totalRounds);
+          initGameRound('match-letter', true);
+          return;
+        }
+      } else {
+        gameSession.wrongCount += 1;
+        gameSession.statusMessage = '🌷 هذا الحرف لا يبدأ بهذه الصورة، جرّب صورة أخرى!';
+      }
+      drawGameStage();
+    }
+
+    function handleCountChoice(numVal) {
+      markUserInteraction();
+      const isRight = gameSession.currentTarget && gameSession.currentTarget.num === numVal;
+      advanceOrFinishGameRound(isRight, 'numbers');
+    }
+
+    function handleColorChoice(colorId) {
+      markUserInteraction();
+      const isRight = gameSession.currentTarget && gameSession.currentTarget.id === colorId;
+      advanceOrFinishGameRound(isRight, 'colors');
+    }
+
+    function handleShapeChoice(shapeId) {
+      markUserInteraction();
+      const isRight = gameSession.currentTarget && gameSession.currentTarget.id === shapeId;
+      advanceOrFinishGameRound(isRight, 'shapes');
+    }
+
+    function handleAnimalChoice(animalId) {
+      markUserInteraction();
+      const isRight = gameSession.currentTarget && gameSession.currentTarget.id === animalId;
+      advanceOrFinishGameRound(isRight, 'animals');
+    }
+
+    /* =========================================================================
+       ٩. نافذة النتيجة الفورية، التقييم الذكي، وشهادة الإنجاز
+       ========================================================================= */
+
+    function showActivityResultModal(activityTitle, skillId, score, total) {
+      const modal = document.getElementById('resultModal');
+      const card = document.getElementById('resultModalCard');
+      if (!modal || !card) return;
+
+      const percent = Math.round((score / Math.max(1, total)) * 100);
+      const starsEarned = Math.max(1, Math.round((score / Math.max(1, total)) * 5));
+      const skillMeta = SKILLS_CATALOG.find(s => s.id === skillId) || SKILLS_CATALOG[0];
+      const needsMore = percent < 70;
+
+      card.innerHTML = `
+        <div class="text-5xl mb-2">${percent >= 70 ? '🏆' : '🌟'}</div>
+        <h3 class="text-2xl font-black text-plumDeep">نتيجة «${activityTitle}»</h3>
+        <p class="text-sm font-bold text-gray-600 mt-1">أجبت بشكل صحيح على ${score} من ${total} (${percent}%)</p>
+
+        <div class="my-4 py-3 px-4 rounded-2xl bg-lemonPastel border border-amber-300 flex items-center justify-center gap-2">
+          <span class="text-2xl">⭐</span>
+          <span class="font-black text-plumDeep">ربحت ${starsEarned} نجوم إضافية!</span>
+        </div>
+
+        <div class="rounded-2xl p-3.5 text-xs sm:text-sm font-bold mb-5 ${
+          needsMore ? 'bg-peachPastel text-peachDark' : 'bg-mintPastel text-mintDark'
+        }">
+          ${
+            needsMore
+              ? `💡 نصيحة التقييم الذكي: ننصح بمراجعة قسم «${skillMeta.title}» أو إعادة اللعبة لتقوية هذه المهارة بمرح!`
+              : `🎯 ممتاز! أظهرت إتقاناً جميلاً في مهارة «${skillMeta.title}».`
+          }
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          ${
+            needsMore
+              ? `<button type="button" onclick="closeResultModal(); navigateTo('${skillMeta.section}');" class="toy-btn px-4 py-2.5 rounded-2xl bg-peachPastel text-peachDark font-extrabold text-xs sm:text-sm border border-orange-300">
+                   📚 مراجعة ${skillMeta.title}
+                 </button>`
+              : ''
+          }
+          <button type="button" onclick="closeResultModal(); navigateTo('smart-eval');" class="toy-btn px-4 py-2.5 rounded-2xl bg-plumLight text-plumDeep font-extrabold text-xs sm:text-sm">
+            🏆 عرض الشهادة والتقييم
+          </button>
+          <button type="button" onclick="closeResultModal();" class="toy-btn px-5 py-2.5 rounded-2xl bg-plumMid text-white font-extrabold text-xs sm:text-sm shadow-toySm">
+            متابعة اللعب
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      speakArabic(`أنهينا نشاط ${activityTitle}! نتيجتك ${score} من ${total}، وربحت ${starsEarned} نجوم.`);
+    }
+
+    function closeResultModal() {
+      const modal = document.getElementById('resultModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderSmartEvaluationPage(container, child) {
+      const { mastered, needsPractice } = analyzeChildSkills(child);
+      const totalCorrect = Object.values(child.skillStats).reduce((acc, s) => acc + (s.correct || 0), 0);
+      const totalWrong = Object.values(child.skillStats).reduce((acc, s) => acc + (s.wrong || 0), 0);
+      const totalAttempts = totalCorrect + totalWrong;
+      const overallAccuracy = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black text-plumDeep">🏆 التقييم الذكي والمكافآت والشهادة</h2>
+            <p class="text-xs sm:text-sm font-bold text-purple-900/75">متابعة ذكية لمهارات «${child.name}» واقتراح الأنشطة المناسبة</p>
+          </div>
+          <button type="button" onclick="printCertificateArea()" class="no-print toy-btn px-4 py-2.5 rounded-2xl bg-plumMid text-white font-extrabold text-xs sm:text-sm shadow-toySm">
+            🖨️ طباعة شهادة الإنجاز
+          </button>
+        </div>
+
+        <!-- بطاقات الإحصاء الذكي -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white rounded-3xl border-2 border-plumLight p-4 shadow-toySm text-center">
+            <div class="text-3xl font-black text-amber-500">${child.stars} ⭐</div>
+            <div class="text-xs font-extrabold text-gray-600 mt-1">مجموع النجوم</div>
+          </div>
+          <div class="bg-white rounded-3xl border-2 border-plumLight p-4 shadow-toySm text-center">
+            <div class="text-3xl font-black text-mintDark">${overallAccuracy}%</div>
+            <div class="text-xs font-extrabold text-gray-600 mt-1">نسبة الإتقان العامة</div>
+          </div>
+          <div class="bg-white rounded-3xl border-2 border-plumLight p-4 shadow-toySm text-center">
+            <div class="text-3xl font-black text-plumMid">${totalCorrect}</div>
+            <div class="text-xs font-extrabold text-gray-600 mt-1">إجابات صحيحة</div>
+          </div>
+          <div class="bg-white rounded-3xl border-2 border-plumLight p-4 shadow-toySm text-center">
+            <div class="text-3xl font-black text-skyDark">${child.activityHistory.length}</div>
+            <div class="text-xs font-extrabold text-gray-600 mt-1">أنشطة مكتملة</div>
+          </div>
+        </div>
+
+        <!-- المهارات المتقنة والأنشطة المقترحة -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-7">
+          <div class="bg-mintPastel/65 rounded-3xl border-2 border-emerald-300 p-5 shadow-toySm">
+            <h3 class="text-lg font-black text-mintDark mb-3">🎯 مهارات أتقنها «${child.name}»</h3>
+            ${
+              mastered.length
+                ? `<div class="space-y-2.5">
+                    ${mastered.map(m => `
+                      <div class="bg-white rounded-2xl p-3.5 flex items-center justify-between border border-emerald-200">
+                        <span class="font-extrabold text-plumDeep">${m.title}</span>
+                        <span class="px-3 py-1 rounded-full bg-mintPastel text-mintDark text-xs font-black">إتقان ${m.accuracy}%</span>
+                      </div>
+                    `).join('')}
+                   </div>`
+                : `<p class="text-sm font-bold text-gray-700 bg-white/80 rounded-2xl p-4">هيا نلعب بعض الألعاب لتظهر المهارات المتقنة هنا!</p>`
+            }
+          </div>
+
+          <div class="bg-peachPastel/65 rounded-3xl border-2 border-orange-300 p-5 shadow-toySm">
+            <h3 class="text-lg font-black text-peachDark mb-3">💡 أنشطة مقترحة لمزيد من التدريب</h3>
+            <div class="space-y-2.5">
+              ${needsPractice.slice(0, 4).map(np => `
+                <div class="bg-white rounded-2xl p-3.5 flex items-center justify-between gap-2 border border-orange-200">
+                  <div>
+                    <div class="font-extrabold text-plumDeep text-sm">${np.title}</div>
+                    <div class="text-xs font-semibold text-gray-600">الدقة الحالية: ${np.accuracy}%</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="navigateTo('${np.section}')" class="toy-btn px-3 py-1.5 rounded-xl bg-beigeSoft text-plumDeep text-xs font-extrabold">تعلم</button>
+                    <button type="button" onclick="navigateTo('games', '${np.game}')" class="toy-btn px-3 py-1.5 rounded-xl bg-plumMid text-white text-xs font-extrabold">العب</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- شهادة إنجاز افتراضية قابلة للطباعة -->
+        <div id="certificateCard" class="print-only-container bg-white rounded-3xl border-4 border-plumMid p-6 sm:p-10 shadow-toy text-center relative overflow-hidden">
+          <div class="inline-block px-4 py-1 rounded-full bg-plumLight text-plumDeep text-xs font-black mb-3">
+            🏅 شهادة إنجاز وتفوق — مستكشف الصغار
+          </div>
+          <h3 class="text-2xl sm:text-4xl font-black text-plumDeep">شهادة تقدير للبطل الصغير</h3>
+          <p class="text-sm sm:text-base font-bold text-gray-600 mt-3">تُمنح هذه الشهادة بكل فخر ومحبة إلى:</p>
+          <div class="my-4 py-3 px-6 inline-block rounded-2xl bg-beigeWarm border-2 border-amber-300">
+            <span class="text-3xl sm:text-4xl font-black text-plumDeep">${child.avatar} ${child.name}</span>
+            <span class="text-sm font-extrabold text-gray-600 mr-2">(العمر: ${child.age} سنوات)</span>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-gray-700 max-w-2xl mx-auto leading-relaxed">
+            لتفاعله المتميز في الأنشطة التعليمية والألعاب الصوتية، وحصوله على <strong class="text-plumMid">${child.stars} نجوم</strong> وإتقانه لعدد من المهارات الأساسية في مرحلة رياض الأطفال.
+          </p>
+          <div class="mt-6 pt-5 border-t border-dashed border-purple-200 flex flex-wrap items-center justify-around gap-4 text-xs sm:text-sm font-extrabold text-plumDeep">
+            <div>منصة «مستكشف الصغار» 🌈</div>
+            <div>معلمتك الافتراضية: أستاذة نور 👩‍🏫</div>
+            <div>التاريخ: ${new Date().toLocaleDateString('ar-SA')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function printCertificateArea() {
+      markUserInteraction();
+      playToneEffect('pop');
+      window.print();
+    }
+
+    /* =========================================================================
+       ١٠. لوحة المعلمة الخاصة وإدارة ملفات الأطفال والتقارير القابلة للطباعة
+       ========================================================================= */
+
+    function renderTeacherDashboard(container) {
+      const activeChild = getActiveChild();
+      const analysis = analyzeChildSkills(activeChild);
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black text-plumDeep">👩‍🏫 لوحة المعلمة ومتابعة الأطفال</h2>
+            <p class="text-xs sm:text-sm font-bold text-purple-900/75">إضافة الأطفال (٣–٦ سنوات)، متابعة الإنجاز، وإصدار تقارير مبسطة للطباعة</p>
+          </div>
+          <button type="button" onclick="printTeacherReport()" class="no-print toy-btn px-4 py-2.5 rounded-2xl bg-skyDark text-white font-extrabold text-xs sm:text-sm shadow-toySm">
+            🖨️ طباعة تقرير الطفل
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-7">
+          <!-- نموذج إضافة طفل جديد -->
+          <div class="no-print bg-white rounded-3xl border-2 border-plumLight p-5 shadow-toySm">
+            <h3 class="text-lg font-black text-plumDeep mb-3">➕ إضافة طفل جديد</h3>
+            <form onsubmit="handleAddChildSubmit(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-extrabold text-gray-700 mb-1">اسم الطفل</label>
+                <input id="newChildNameInput" type="text" required maxlength="30" placeholder="مثال: لين أو يوسف" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-purple-200 focus:border-plumMid outline-none text-sm font-bold" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-gray-700 mb-1">العمر (من ٣ إلى ٦ سنوات)</label>
+                <select id="newChildAgeInput" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-purple-200 focus:border-plumMid outline-none text-sm font-bold bg-white">
+                  <option value="3">٣ سنوات</option>
+                  <option value="4" selected>٤ سنوات</option>
+                  <option value="5">٥ سنوات</option>
+                  <option value="6">٦ سنوات</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-gray-700 mb-1">الرمز الكرتوني</label>
+                <div class="grid grid-cols-6 gap-2">
+                  ${['🦁', '🦋', '🐼', '🐰', '🦊', '🌟'].map((av, idx) => `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="newChildAvatar" value="${av}" ${idx === 0 ? 'checked' : ''} class="sr-only peer" />
+                      <div class="py-2 rounded-xl border-2 border-purple-100 peer-checked:border-plumMid peer-checked:bg-plumLight text-center text-xl">
+                        ${av}
+                      </div>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <button type="submit" class="w-full toy-btn py-3 rounded-2xl bg-plumMid text-white font-black text-sm shadow-toySm">
+                حفظ وإضافة الطفل
+              </button>
+            </form>
+          </div>
+
+          <!-- قائمة الأطفال المسجلين -->
+          <div class="no-print lg:col-span-2 bg-white rounded-3xl border-2 border-plumLight p-5 shadow-toySm">
+            <h3 class="text-lg font-black text-plumDeep mb-3">👶 الأطفال المسجلون (${appState.children.length})</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              ${appState.children.map(ch => {
+                const isCurrent = ch.id === activeChild.id;
+                return `
+                  <div class="rounded-2xl p-4 border-2 flex items-center justify-between gap-3 ${
+                    isCurrent ? 'bg-plumLight/60 border-plumMid' : 'bg-beigeWarm border-purple-100'
+                  }">
+                    <button type="button" onclick="selectChildProfile('${ch.id}')" class="flex items-center gap-3 text-right flex-1 min-w-0">
+                      <span class="text-3xl bg-white w-12 h-12 rounded-2xl flex items-center justify-center shadow-2xs shrink-0">${ch.avatar}</span>
+                      <div class="min-w-0">
+                        <div class="font-black text-plumDeep truncate">${ch.name} <span class="text-xs font-bold text-gray-600">(${ch.age} سنوات)</span></div>
+                        <div class="text-xs font-extrabold text-amber-700 mt-0.5">
+                          ⭐ ${ch.stars} نجمة • 🔤 ${ch.learnedLetters.length} حروف • 🔢 ${ch.learnedNumbers.length} أرقام
+                        </div>
+                      </div>
+                    </button>
+                    ${appState.children.length > 1 ? `
+                      <button type="button" onclick="deleteChildProfile('${ch.id}')" class="px-2.5 py-1.5 rounded-xl bg-rosePastel text-roseDark text-xs font-black hover:bg-pink-200" title="حذف الملف">
+                        حذف
+                      </button>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- تقرير التقدم التفصيلي المبسط للطفل النشط -->
+        <div class="print-only-container bg-white rounded-3xl border-2 border-plumLight p-6 shadow-toySm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-beigeSoft">
+            <div class="flex items-center gap-3">
+              <span class="text-4xl bg-plumLight w-16 h-16 rounded-2xl flex items-center justify-center">${activeChild.avatar}</span>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-black text-plumDeep">تقرير التقدم التربوي: ${activeChild.name}</h3>
+                <p class="text-xs sm:text-sm font-bold text-gray-600">العمر: ${activeChild.age} سنوات • إجمالي النجوم: ${activeChild.stars} ⭐</p>
+              </div>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-mintPastel text-mintDark text-xs font-black">تقرير مبسط لرياض الأطفال</span>
+          </div>
+
+          <!-- الحروف والأرقام المتعلمة -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-beigeWarm p-4 border border-purple-100">
+              <div class="text-sm font-black text-plumDeep mb-2">🔤 الحروف التي استكشفها (${activeChild.learnedLetters.length})</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${
+                  activeChild.learnedLetters.length
+                    ? activeChild.learnedLetters.map(l => `<span class="px-2.5 py-1 rounded-xl bg-white font-black text-plumDeep border border-purple-200">${l}</span>`).join('')
+                    : '<span class="text-xs font-bold text-gray-500">لم يتم تسجيل حروف بعد</span>'
+                }
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-beigeWarm p-4 border border-purple-100">
+              <div class="text-sm font-black text-plumDeep mb-2">🔢 الأرقام التي استكشفها (${activeChild.learnedNumbers.length})</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${
+                  activeChild.learnedNumbers.length
+                    ? activeChild.learnedNumbers.map(n => `<span class="px-2.5 py-1 rounded-xl bg-white font-black text-plumDeep border border-sky-200">${n}</span>`).join('')
+                    : '<span class="text-xs font-bold text-gray-500">لم يتم تسجيل أرقام بعد</span>'
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- جدول المهارات والنتائج -->
+          <div>
+            <h4 class="text-base font-black text-plumDeep mb-3">📊 أداء الطفل في المهارات التعليمية</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${SKILLS_CATALOG.map(sk => {
+                const st = activeChild.skillStats[sk.id] || { correct: 0, wrong: 0 };
+                const total = st.correct + st.wrong;
+                const acc = total > 0 ? Math.round((st.correct / total) * 100) : 0;
+                return `
+                  <div class="rounded-2xl border border-purple-100 p-3.5 bg-white">
+                    <div class="flex items-center justify-between font-extrabold text-sm text-plumDeep">
+                      <span>${sk.title}</span>
+                      <span class="text-plumMid">${acc}%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-beigeSoft rounded-full overflow-hidden my-2">
+                      <div class="h-full bg-plumMid rounded-full" style="width: ${acc}%;"></div>
+                    </div>
+                    <div class="text-xs font-bold text-gray-600">صحيح: ${st.correct} • محاولات أخرى: ${st.wrong}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- ملاحظات المعلمة والتوصية الذكية -->
+          <div class="rounded-2xl bg-mintPastel/60 border border-emerald-200 p-4 text-xs sm:text-sm font-bold text-plumDeep">
+            📌 توصية تربوية: ${
+              analysis.needsPractice.length
+                ? `ننصح بتخصيص أنشطة ممتعة في «${analysis.needsPractice[0].title}» مع الاستمرار في تشجيع الطفل بالنجوم.`
+                : 'أداء متميز ومتوازن عبر مختلف المهارات التعليمية!'
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddChildSubmit(event) {
+      event.preventDefault();
+      markUserInteraction();
+      const nameInput = document.getElementById('newChildNameInput');
+      const ageInput = document.getElementById('newChildAgeInput');
+      const avatarChecked = document.querySelector('input[name="newChildAvatar"]:checked');
+
+      const cleanName = (nameInput?.value || '').trim();
+      if (!cleanName) return;
+
+      const newChild = {
+        id: 'child-' + Date.now(),
+        name: cleanName,
+        age: Number(ageInput?.value || 4),
+        avatar: avatarChecked ? avatarChecked.value : '🌟',
+        stars: 3,
+        learnedLetters: ['أ'],
+        learnedNumbers: [1],
+        skillStats: {
+          letters: { correct: 0, wrong: 0 },
+          numbers: { correct: 0, wrong: 0 },
+          colors: { correct: 0, wrong: 0 },
+          shapes: { correct: 0, wrong: 0 },
+          animals: { correct: 0, wrong: 0 },
+          words: { correct: 0, wrong: 0 },
+          riddles: { correct: 0, wrong: 0 }
+        },
+        activityHistory: []
+      };
+
+      appState.children.push(newChild);
+      appState.activeChildId = newChild.id;
+      saveAppState(appState);
+      updateHeaderChildUI();
+      playToneEffect('correct');
+      renderTeacherDashboard(document.getElementById('appContainer'));
+      speakArabic(`تمت إضافة ملف البطل ${cleanName} بنجاح! أهلاً بك يا ${cleanName}.`);
+    }
+
+    function selectChildProfile(childId) {
+      markUserInteraction();
+      playToneEffect('pop');
+      appState.activeChildId = childId;
+      saveAppState(appState);
+      updateHeaderChildUI();
+      const child = getActiveChild();
+      renderTeacherDashboard(document.getElementById('appContainer'));
+      speakArabic(`تم التبديل إلى ملف ${child.name}.`);
+    }
+
+    function deleteChildProfile(childId) {
+      markUserInteraction();
+      if (appState.children.length <= 1) return;
+      appState.children = appState.children.filter(c => c.id !== childId);
+      if (appState.activeChildId === childId) {
+        appState.activeChildId = appState.children[0].id;
+      }
+      saveAppState(appState);
+      updateHeaderChildUI();
+      playToneEffect('pop');
+      renderTeacherDashboard(document.getElementById('appContainer'));
+    }
+
+    function printTeacherReport() {
+      markUserInteraction();
+      playToneEffect('pop');
+      window.print();
+    }
+
+    /* =========================================================================
+       ١١. نافذة تبديل الطفل السريعة من الشريط العلوي
+       ========================================================================= */
+
+    function openChildSwitcherModal() {
+      markUserInteraction();
+      playToneEffect('pop');
+      const modal = document.getElementById('childSwitcherModal');
+      const list = document.getElementById('switcherChildrenList');
+      if (!modal || !list) return;
+
+      list.innerHTML = appState.children.map(ch => {
+        const active = ch.id === appState.activeChildId;
+        return `
+          <button
+            type="button"
+            onclick="quickSelectChild('${ch.id}')"
+            class="toy-btn w-full flex items-center justify-between p-3.5 rounded-2xl border-2 text-right ${
+              active ? 'bg-plumLight border-plumMid' : 'bg-beigeWarm border-purple-100 hover:bg-plumLight/40'
+            }"
+          >
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">${ch.avatar}</span>
+              <div>
+                <div class="font-black text-plumDeep text-sm">${ch.name}</div>
+                <div class="text-xs font-bold text-gray-600">${ch.age} سنوات</div>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-white text-amber-700 font-black text-xs">⭐ ${ch.stars}</span>
+          </button>
+        `;
+      }).join('');
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeChildSwitcherModal() {
+      const modal = document.getElementById('childSwitcherModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function quickSelectChild(childId) {
+      appState.activeChildId = childId;
+      saveAppState(appState);
+      updateHeaderChildUI();
+      closeChildSwitcherModal();
+      const child = getActiveChild();
+      speakArabic(`أهلاً يا ${child.name}! هيا نواصل التعلم واللعب.`);
+      if (appState.currentView === 'home' || appState.currentView === 'smart-eval' || appState.currentView === 'teacher') {
+        navigateTo(appState.currentView);
+      }
+    }
+
+    /* =========================================================================
+       ١٢. تهيئة المنصة عند التحميل
+       ========================================================================= */
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSoundToggleUI();
+      updateHeaderChildUI();
+      renderTopNav();
+
+      const container = document.getElementById('appContainer');
+      const child = getActiveChild();
+      renderHomePage(container, child);
+
+      // إظهار لافتة إرشادية لطيفة دون تشغيل أي صوت قبل تفاعل المستخدم
+      showBanner('مرحباً بك في «مستكشف الصغار»! اضغط على أي زر أو صورة لسماع صوت المعلمة «نور».');
+    });
+  </script>
+</body>
+</html>
